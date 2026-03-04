@@ -1,0 +1,43 @@
+<!-- Copy this files content to a file named hibernate.cfg.xml and change the db configs below -->
+
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <property name="hibernate.connection.provider_class">
+            org.hibernate.hikaricp.internal.HikariCPConnectionProvider
+        </property>
+
+        <property name="hibernate.hikari.driverClassName">
+            com.mysql.cj.jdbc.Driver
+        </property>
+
+        <!-- Replace with your DB -->
+        <property name="hibernate.hikari.jdbcUrl">
+            jdbc:mysql://localhost:3306/your_db_name
+        </property>
+
+        <!-- Replace with your DB credentials-->
+        <property name="hibernate.hikari.username">your_username</property>
+        <property name="hibernate.hikari.password">your_password</property>
+
+        <!-- Hikari Pool Settings -->
+        <property name="hibernate.hikari.maximumPoolSize">10</property>
+        <property name="hibernate.hikari.minimumIdle">5</property>
+        <property name="hibernate.hikari.idleTimeout">30000</property>
+        <property name="hibernate.hikari.poolName">EcommercePool</property>
+
+        <property name="hibernate.dialect">
+            org.hibernate.dialect.MySQLDialect
+        </property>
+
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+    </session-factory>
+</hibernate-configuration>
