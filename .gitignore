@@ -2,7 +2,3 @@
 .vscode
 target/
 src/main/resources/hibernate.cfg.xml
-package-lock.json
-package.json
-output.css
-node_modules/
