@@ -18,6 +18,9 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <hibernate.version>6.4.4.Final</hibernate.version>
         <jakarta.servlet.version>6.0.0</jakarta.servlet.version>
+        <tomcat.port>${env.TOMCAT_PORT}</tomcat.port>
+        <tomcat.username>${env.TOMCAT_USERNAME}</tomcat.username>
+        <tomcat.password>${env.TOMCAT_PASSWORD}</tomcat.password>
     </properties>
 
     <dependencies>
@@ -71,10 +74,16 @@
             <version>8.0.1.Final</version>
         </dependency>
 
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-hikaricp</artifactId>
+            <version>${hibernate.version}</version>
+        </dependency>
+
     </dependencies>
 
     <build>
-        <finalName>ecommerce-project</finalName>
+        <finalName>SunGlaze</finalName>
 
         <plugins>
             <plugin>
@@ -110,6 +119,18 @@
                         </configuration>
                     </execution>
                 </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.tomcat.maven</groupId>
+                <artifactId>tomcat7-maven-plugin</artifactId>
+                <version>2.2</version>
+                <configuration>
+                    <url>http://localhost:${tomcat.port}/manager/text</url>
+                    <server>TomcatServer</server>
+                    <path>/SunGlaze</path>
+                    <username>${tomcat.username}</username>
+                    <password>${tomcat.password}</password>
+                </configuration>
             </plugin>
         </plugins>
     </build>
