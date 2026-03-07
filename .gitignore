@@ -1,5 +1,5 @@
 .idea/
-.vscode
+.vscode/
 target/
 src/main/resources/hibernate.cfg.xml
 package-lock.json
