@@ -1,0 +1,58 @@
+<!-- Copy this file's content to src/main/resources/META-INF/persistence.xml
+     and change the DB configs below -->
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             version="3.0"
+             xsi:schemaLocation="
+             https://jakarta.ee/xml/ns/persistence
+             https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+
+    <persistence-unit name="ecommercePU" transaction-type="RESOURCE_LOCAL">
+
+        <!-- JPA Provider -->
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <properties>
+
+            <!-- JDBC Configuration -->
+            <property name="jakarta.persistence.jdbc.driver"
+                      value="com.mysql.cj.jdbc.Driver"/>
+
+            <!-- Replace with your DB -->
+            <property name="jakarta.persistence.jdbc.url"
+                      value="jdbc:mysql://localhost:3306/your_db_name"/>
+
+            <!-- Replace with your DB credentials -->
+            <property name="jakarta.persistence.jdbc.user"
+                      value="your_username"/>
+
+            <property name="jakarta.persistence.jdbc.password"
+                      value="your_password"/>
+
+
+            <!-- Hibernate Properties -->
+            <property name="hibernate.dialect"
+                      value="org.hibernate.dialect.MySQLDialect"/>
+
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="true"/>
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+
+
+            <!-- HikariCP Connection Pool -->
+            <property name="hibernate.connection.provider_class"
+                      value="org.hibernate.hikaricp.internal.HikariCPConnectionProvider"/>
+
+            <property name="hibernate.hikari.maximumPoolSize" value="10"/>
+            <property name="hibernate.hikari.minimumIdle" value="5"/>
+            <property name="hibernate.hikari.idleTimeout" value="30000"/>
+            <property name="hibernate.hikari.poolName" value="EcommercePool"/>
+
+        </properties>
+
+    </persistence-unit>
+
+</persistence>

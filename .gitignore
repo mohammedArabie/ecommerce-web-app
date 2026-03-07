@@ -1,7 +1,7 @@
 .idea/
 .vscode/
 target/
-src/main/resources/hibernate.cfg.xml
+src/main/resources/META-INF/persistence.xml
 package-lock.json
 package.json
 output.css
