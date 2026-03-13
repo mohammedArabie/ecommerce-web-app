@@ -1,0 +1,17 @@
+package com.store.ecommerce.repository;
+
+import com.store.ecommerce.entity.Product;
+
+import java.util.List;
+
+public interface ProductRepository extends Repository<Product, Integer> {
+    List<Product> findByCategory(Integer categoryId);
+
+    List<Product> findByNameContaining(String name);
+
+    List<Product> findByPriceBetween(Double minPrice, Double maxPrice);
+
+    List<Product> findByAvailable(Boolean available);
+
+    List<Product> findAllOrderByPrice(boolean ascending);
+}

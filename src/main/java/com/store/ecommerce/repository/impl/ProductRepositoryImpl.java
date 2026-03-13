@@ -1,0 +1,60 @@
+package com.store.ecommerce.repository.impl;
+
+import com.store.ecommerce.entity.Product;
+import com.store.ecommerce.persistence.EntityManagerContext;
+import com.store.ecommerce.repository.ProductRepository;
+
+import java.util.List;
+
+public class ProductRepositoryImpl extends JpaRepository<Product, Integer> implements ProductRepository {
+    public ProductRepositoryImpl(EntityManagerContext entityManagerContext) {
+        super(entityManagerContext, Product.class);
+    }
+
+    @Override
+    public List<Product> findByCategory(Integer categoryId) {
+        return em().createQuery(
+                        "SELECT p FROM Product p WHERE p.category.id = :categoryId", Product.class)
+                .setParameter("categoryId", categoryId)
+                .getResultList();
+    }
+
+    @Override
+    public List<Product> findByNameContaining(String name) {
+        return em().createQuery(
+                        "SELECT p FROM Product p WHERE p.name LIKE :name", Product.class)
+                .setParameter("name", "%" + name + "%")
+                .getResultList();
+    }
+
+    @Override
+    public List<Product> findByPriceBetween(Double minPrice, Double maxPrice) {
+        return em().createQuery(
+                        "SELECT p FROM Product p WHERE p.price BETWEEN :minPrice AND :maxPrice"
+                        , Product.class)
+                .setParameter("minPrice", minPrice)
+                .setParameter("maxPrice", maxPrice)
+                .getResultList();
+    }
+
+    @Override
+    public List<Product> findByAvailable(Boolean available) {
+        final int inStockThreshold = 0;
+        String stockCondition = available
+                ? "p.stockQuantity > " + inStockThreshold
+                : "p.stockQuantity = " + inStockThreshold;
+
+        String jpql = "SELECT p FROM Product p WHERE " + stockCondition;
+
+        return em().createQuery(jpql, Product.class)
+                .getResultList();
+    }
+
+    @Override
+    public List<Product> findAllOrderByPrice(boolean ascending) {
+        return em().createQuery(
+                        "SELECT p FROM Product p ORDER BY p.price "
+                                + (ascending ? "ASC" : "DESC"), Product.class)
+                .getResultList();
+    }
+}
