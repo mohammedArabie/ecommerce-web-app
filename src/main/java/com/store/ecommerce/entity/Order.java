@@ -82,20 +82,12 @@ public class Order {
         this.totalAmount = totalAmount;
     }
 
-    public String getStatus() {
-        return status.toString();
+    public OrderStatus getStatus() {
+        return status;
     }
 
-    public void setStatus(String status) {
-        boolean validStatus = false;
-        for(OrderStatus st : OrderStatus.values()){
-            if(status.equalsIgnoreCase(st.toString())){
-                this.status = st;
-                validStatus = true;
-            }
-        }
-        if(!validStatus)
-            throw new RuntimeException("Invalid Status");
+    public void setStatus(OrderStatus status) {
+        this.status = status;
     }
 
     public Instant getCreatedAt() {
