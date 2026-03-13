@@ -1,19 +1,19 @@
 package com.store.ecommerce.repository.impl;
 
 import com.store.ecommerce.entity.Product;
+import com.store.ecommerce.persistence.EntityManagerContext;
 import com.store.ecommerce.repository.ProductRepository;
-import jakarta.persistence.EntityManager;
 
 import java.util.List;
 
 public class ProductRepositoryImpl extends JpaRepository<Product, Integer> implements ProductRepository {
-    public ProductRepositoryImpl(EntityManager entityManager) {
-        super(entityManager, Product.class);
+    public ProductRepositoryImpl(EntityManagerContext entityManagerContext) {
+        super(entityManagerContext, Product.class);
     }
 
     @Override
     public List<Product> findByCategory(Integer categoryId) {
-        return entityManager.createQuery(
+        return em().createQuery(
                         "SELECT p FROM Product p WHERE p.category.id = :categoryId", Product.class)
                 .setParameter("categoryId", categoryId)
                 .getResultList();
@@ -21,21 +21,40 @@ public class ProductRepositoryImpl extends JpaRepository<Product, Integer> imple
 
     @Override
     public List<Product> findByNameContaining(String name) {
-        return List.of();
+        return em().createQuery(
+                        "SELECT p FROM Product p WHERE p.name LIKE :name", Product.class)
+                .setParameter("name", "%" + name + "%")
+                .getResultList();
     }
 
     @Override
     public List<Product> findByPriceBetween(Double minPrice, Double maxPrice) {
-        return List.of();
+        return em().createQuery(
+                        "SELECT p FROM Product p WHERE p.price BETWEEN :minPrice AND :maxPrice"
+                        , Product.class)
+                .setParameter("minPrice", minPrice)
+                .setParameter("maxPrice", maxPrice)
+                .getResultList();
     }
 
     @Override
     public List<Product> findByAvailable(Boolean available) {
-        return List.of();
+        final int inStockThreshold = 0;
+        String stockCondition = available
+                ? "p.stockQuantity > " + inStockThreshold
+                : "p.stockQuantity = " + inStockThreshold;
+
+        String jpql = "SELECT p FROM Product p WHERE " + stockCondition;
+
+        return em().createQuery(jpql, Product.class)
+                .getResultList();
     }
 
     @Override
     public List<Product> findAllOrderByPrice(boolean ascending) {
-        return List.of();
+        return em().createQuery(
+                        "SELECT p FROM Product p ORDER BY p.price "
+                                + (ascending ? "ASC" : "DESC"), Product.class)
+                .getResultList();
     }
 }

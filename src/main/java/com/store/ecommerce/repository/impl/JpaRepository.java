@@ -1,28 +1,32 @@
 package com.store.ecommerce.repository.impl;
 
+import com.store.ecommerce.persistence.EntityManagerContext;
 import com.store.ecommerce.repository.Repository;
 import jakarta.persistence.EntityManager;
 
 import java.util.List;
 
 public abstract class JpaRepository<T, ID> implements Repository<T, ID> {
-    protected final EntityManager entityManager;
+    private final EntityManagerContext entityManagerContext;
     private final Class<T> entityClass;
 
-    public JpaRepository(EntityManager entityManager, Class<T> entityClass) {
-        this.entityManager = entityManager;
+    public JpaRepository(EntityManagerContext entityManagerContext, Class<T> entityClass) {
+        this.entityManagerContext = entityManagerContext;
         this.entityClass = entityClass;
     }
 
+    protected EntityManager em() {
+        return entityManagerContext.get();
+    }
     @Override
     public T save(T entity) {
-        entityManager.persist(entity);
+        em().persist(entity);
         return entity;
     }
 
     @Override
     public T findById(ID id) {
-        return entityManager.find(entityClass, id);
+        return em().find(entityClass, id);
     }
 
     @Override
@@ -33,18 +37,18 @@ public abstract class JpaRepository<T, ID> implements Repository<T, ID> {
             return false;
         }
 
-        entityManager.remove(entity);
+        em().remove(entity);
         return true;
     }
 
     @Override
     public T update(T entity) {
-        return entityManager.merge(entity);
+        return em().merge(entity);
     }
 
     @Override
     public List<T> findAll() {
-        return entityManager.createQuery(
+        return em().createQuery(
                         "SELECT e FROM " + entityClass.getSimpleName() + " e", entityClass)
                 .getResultList();
     }
