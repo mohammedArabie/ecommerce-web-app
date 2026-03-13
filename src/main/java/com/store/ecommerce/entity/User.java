@@ -8,7 +8,7 @@ import java.time.LocalDate;
 
 @Entity
 @Table(name = "users")
-public class Users {
+public class User {
 
 
     @Id
@@ -42,7 +42,7 @@ public class Users {
     @CreationTimestamp
     private LocalDate createdAt;
 
-    public Users() {
+    public User() {
     }
 
     public void setUserId(Integer userId) {

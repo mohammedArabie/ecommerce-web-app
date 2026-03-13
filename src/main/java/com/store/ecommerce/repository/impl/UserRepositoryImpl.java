@@ -1,32 +1,31 @@
 package com.store.ecommerce.repository.impl;
 
-import com.store.ecommerce.entity.Users;
+import com.store.ecommerce.entity.User;
 import com.store.ecommerce.entity.enums.Role;
 import com.store.ecommerce.persistence.EntityManagerContext;
 import com.store.ecommerce.repository.UsersRepository;
-import jakarta.persistence.EntityManager;
 
 import java.util.List;
 
-public class UserRepositoryImpl extends FullRepositoryImpl<Users,Integer>
-implements UsersRepository  {
+public class UserRepositoryImpl extends FullRepositoryImpl<User, Integer>
+        implements UsersRepository {
 
-    public UserRepositoryImpl(EntityManagerContext entityManagerContext, Class<Users> entityClass) {
+    public UserRepositoryImpl(EntityManagerContext entityManagerContext, Class<User> entityClass) {
         super(entityManagerContext, entityClass);
     }
 
     @Override
-    public Users findByEmail(String email) {
-        return em().createQuery("SELECT u FROM Users u WHERE u.email = :email",Users.class)
-                .setParameter("email",email)
+    public User findByEmail(String email) {
+        return em().createQuery("SELECT u FROM User u WHERE u.email = :email", User.class)
+                .setParameter("email", email)
                 .getSingleResult();
 
     }
 
     @Override
-    public List<Users> findByRole(Role role) {
-        return em().createQuery("select u from Users u where u.role = :role",Users.class)
-                .setParameter("role",role)
+    public List<User> findByRole(Role role) {
+        return em().createQuery("select u from User u where u.role = :role", User.class)
+                .setParameter("role", role)
                 .getResultList();
     }
 }
