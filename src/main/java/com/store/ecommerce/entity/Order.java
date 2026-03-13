@@ -1,5 +1,6 @@
 package com.store.ecommerce.entity;
 
+import com.store.ecommerce.entity.enums.OrderStatus;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
 import org.hibernate.annotations.ColumnDefault;
@@ -28,7 +29,7 @@ public class Order {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status", columnDefinition = "ENUM('PENDING','SHIPPED','DELIVERED','CANCELLED')")
-    @ColumnDefault("'PENyesDING'")
+    @ColumnDefault("'PENDING'")
     private OrderStatus status = OrderStatus.PENDING;
 
     @ColumnDefault("CURRENT_TIMESTAMP")
