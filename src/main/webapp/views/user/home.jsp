@@ -7,7 +7,7 @@
 </head>
  <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/output.css">
 <body class="bg-gray-50">
- <%@ include file="navbar.jsp" %>
+ <%@ include file="../common/navbar.jsp" %>
 
 <section class="bg-gradient-to-r from-orange-700 to-orange-900 text-white">
 
@@ -95,7 +95,7 @@
 
     </div>
 </section>
- <%@ include file="footer.jsp" %>
+ <%@ include file="../common/footer.jsp" %>
 
 
 
