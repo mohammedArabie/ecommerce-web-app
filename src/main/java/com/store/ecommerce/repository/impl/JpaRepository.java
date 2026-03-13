@@ -4,8 +4,6 @@ import com.store.ecommerce.persistence.EntityManagerContext;
 import com.store.ecommerce.repository.Repository;
 import jakarta.persistence.EntityManager;
 
-import java.util.List;
-
 public abstract class JpaRepository<T, ID> implements Repository<T, ID> {
     private final EntityManagerContext entityManagerContext;
     protected Class<T> entityClass;
@@ -18,6 +16,7 @@ public abstract class JpaRepository<T, ID> implements Repository<T, ID> {
     protected EntityManager em() {
         return entityManagerContext.get();
     }
+
     @Override
     public T save(T entity) {
         em().persist(entity);

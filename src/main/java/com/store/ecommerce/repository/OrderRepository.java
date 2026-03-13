@@ -4,6 +4,6 @@ import com.store.ecommerce.entity.Order;
 
 import java.util.List;
 
-public interface OrderRepository extends Repository<Order, Integer> {
+public interface OrderRepository extends FullRepository<Order, Integer> {
     List<Order> findOrdersByUserId(Integer userId);
 }

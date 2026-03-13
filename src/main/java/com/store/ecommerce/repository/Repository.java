@@ -1,7 +1,5 @@
 package com.store.ecommerce.repository;
 
-import java.util.List;
-
 public interface Repository<T, ID> {
     T save(T entity);
 
@@ -10,5 +8,4 @@ public interface Repository<T, ID> {
     boolean deleteById(ID id);
 
     T update(T entity);
-
 }
