@@ -8,7 +8,7 @@ import java.util.List;
 
 public abstract class JpaRepository<T, ID> implements Repository<T, ID> {
     private final EntityManagerContext entityManagerContext;
-    private final Class<T> entityClass;
+    protected Class<T> entityClass;
 
     public JpaRepository(EntityManagerContext entityManagerContext, Class<T> entityClass) {
         this.entityManagerContext = entityManagerContext;
@@ -44,12 +44,5 @@ public abstract class JpaRepository<T, ID> implements Repository<T, ID> {
     @Override
     public T update(T entity) {
         return em().merge(entity);
-    }
-
-    @Override
-    public List<T> findAll() {
-        return em().createQuery(
-                        "SELECT e FROM " + entityClass.getSimpleName() + " e", entityClass)
-                .getResultList();
     }
 }

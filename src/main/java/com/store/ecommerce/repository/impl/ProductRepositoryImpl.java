@@ -6,7 +6,7 @@ import com.store.ecommerce.repository.ProductRepository;
 
 import java.util.List;
 
-public class ProductRepositoryImpl extends JpaRepository<Product, Integer> implements ProductRepository {
+public class ProductRepositoryImpl extends FullRepositoryImpl<Product, Integer> implements ProductRepository {
     public ProductRepositoryImpl(EntityManagerContext entityManagerContext) {
         super(entityManagerContext, Product.class);
     }

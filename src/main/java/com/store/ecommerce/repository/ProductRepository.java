@@ -4,7 +4,7 @@ import com.store.ecommerce.entity.Product;
 
 import java.util.List;
 
-public interface ProductRepository extends Repository<Product, Integer> {
+public interface ProductRepository extends FullRepository<Product, Integer> {
     List<Product> findByCategory(Integer categoryId);
 
     List<Product> findByNameContaining(String name);

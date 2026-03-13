@@ -11,5 +11,4 @@ public interface Repository<T, ID> {
 
     T update(T entity);
 
-    List<T> findAll();
 }

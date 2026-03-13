@@ -4,7 +4,7 @@ import com.store.ecommerce.entity.Category;
 import com.store.ecommerce.persistence.EntityManagerContext;
 import com.store.ecommerce.repository.CategoryRepository;
 
-public class CategoryRepositoryImpl extends JpaRepository<Category, Integer> implements CategoryRepository {
+public class CategoryRepositoryImpl extends FullRepositoryImpl<Category, Integer> implements CategoryRepository {
     public CategoryRepositoryImpl(EntityManagerContext entityManagerContext) {
         super(entityManagerContext, Category.class);
     }
