@@ -18,7 +18,13 @@ public class ApplicationContext {
 
     private final Map<Class<?>, Object>  diContainer = new ConcurrentHashMap<>();
 
-    private ApplicationContext(){
+    private boolean isInitialized = false;
+
+    private ApplicationContext(){}
+
+    public synchronized  void initialize(){
+        if(isInitialized)
+            return;
         EntityManagerFactory factoryProvider = EntityManagerFactoryProvider
                 .getInstance()
                 .getEntityManagerFactory();
@@ -40,6 +46,18 @@ public class ApplicationContext {
         diContainer.put(OrderRepository.class, orderRepository);
         diContainer.put(ProductRepository.class, productRepository);
         diContainer.put(UsersRepository.class, usersRepository);
+        isInitialized = true;
+    }
+
+    public synchronized void shutdown(){
+        if(!isInitialized) return;
+
+        EntityManagerFactory factory = EntityManagerFactoryProvider.getInstance().getEntityManagerFactory();
+        if(factory != null && factory.isOpen()){
+            factory.close();
+        }
+        diContainer.clear();
+        isInitialized = false;
     }
 
     public static ApplicationContext getInstance(){
@@ -54,6 +72,7 @@ public class ApplicationContext {
     }
 
     public <T> T getBean(Class<T> T){
+        if(!isInitialized) throw new RuntimeException("ApplicationContext need to be initialized first");
         Object obj = diContainer.get(T);
         if(obj == null){
             throw new RuntimeException("wrong class");
