@@ -15,6 +15,13 @@
         <p class="text-gray-500 mt-2">Sign in to your SunGlaze account</p>
     </div>
 
+
+    <% if (request.getAttribute("errorMessage") != null) { %>
+    <div class="bg-red-50 border border-red-200 text-red-700 text-sm px-4 py-3 rounded-md mb-6">
+        <%= request.getAttribute("errorMessage") %>
+    </div>
+    <% } %>
+
     <form id="loginForm" action="login" method="POST" novalidate>
         <div class="mb-5">
             <div class="flex justify-between items-center mb-1">
@@ -22,13 +29,14 @@
                 <span id="emailError" class="hidden text-xs font-medium text-red-600">Please enter a valid email</span>
             </div>
             <input type="email" id="email" name="email" placeholder="you@example.com"
+                   value="<%= request.getParameter("email") != null ? request.getParameter("email") : "" %>"
                    class="w-full px-4 py-3 rounded-md bg-gray-100 border-transparent focus:border-gray-500 focus:bg-white focus:ring-0 text-sm transition duration-200">
         </div>
 
         <div class="mb-6">
             <div class="flex justify-between items-center mb-1">
-                <label for="password" class="block text-sm font-semibold text-gray-700 mb-1">Password</label>
-                <span id="passEmpty" class="hidden text-xs font-medium text-red-600">Password in empty</span>
+                <label for="password" class="block text-sm font-semibold text-gray-700">Password</label>
+                <span id="passEmpty" class="hidden text-xs font-medium text-red-600">Password is empty</span>
             </div>
             <input type="password" id="password" name="password" placeholder="••••••••"
                    class="w-full px-4 py-3 rounded-md bg-gray-100 border-transparent focus:border-gray-500 focus:bg-white focus:ring-0 text-sm transition duration-200">
@@ -45,7 +53,7 @@
     </div>
 
     <p class="text-center text-sm text-gray-500">
-        Don't have an account? <a href="signup.jsp" class="text-[#8B2E00] font-bold hover:underline">Create One</a>
+        Don't have an account? <a href="signup" class="text-[#8B2E00] font-bold hover:underline">Create One</a>
     </p>
 </div>
 
@@ -53,54 +61,48 @@
     const form = document.getElementById('loginForm');
     const emailInput = document.getElementById('email');
     const emailError = document.getElementById('emailError');
+    const passwordInput = document.getElementById('password');
+    const passwordEmpty = document.getElementById('passEmpty');
 
-    const passwordInput = document.getElementById('password')
-    const passwordEmpty = document.getElementById('passEmpty')
-
-    form.addEventListener('submit', function(event) {
-
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        let isValid = true;
-        if (!emailRegex.test(emailInput.value)) {
-            isValid = false
-            emailError.classList.remove('hidden');
-
-            emailInput.classList.add('border-red-500', 'bg-red-50');
-            emailInput.classList.remove('bg-gray-100');
+    const setUI = (input, errorEl, isInvalid) => {
+        if (isInvalid) {
+            errorEl.classList.remove('hidden');
+            input.classList.add('border-red-500', 'bg-red-50');
+            input.classList.remove('bg-gray-100');
         } else {
-            emailError.classList.add('hidden');
-            emailInput.classList.remove('border-red-500', 'bg-red-50');
-            emailInput.classList.add('bg-gray-100');
+            errorEl.classList.add('hidden');
+            input.classList.remove('border-red-500', 'bg-red-50');
+            input.classList.add('bg-gray-100');
         }
+    };
 
-        if(passwordInput.value.trim() === ""){
-            isValid =false
-            passwordEmpty.classList.remove('hidden');
-            passwordInput.classList.add('border-red-500', 'bg-red-50');
-            passwordInput.classList.remove('bg-gray-100');
-        }else {
-            passwordEmpty.classList.add('hidden');
-            passwordInput.classList.remove('border-red-500', 'bg-red-50');
-            passwordInput.classList.add('bg-gray-100');
-        }
 
-        if (!isValid) {
-            event.preventDefault();
-        }
+    emailInput.addEventListener('blur', () => {
+        const invalid = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+        setUI(emailInput, emailError, invalid);
+    });
 
+    passwordInput.addEventListener('blur', () => {
+        setUI(passwordInput, passwordEmpty, passwordInput.value.trim() === '');
     });
 
 
-    emailInput.addEventListener('input', () => {
-        emailError.classList.add('hidden');
-        emailInput.classList.remove('border-red-500', 'bg-red-50');
-        emailInput.classList.add('bg-gray-100');
+    form.addEventListener('submit', function(e) {
+        let isValid = true;
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) {
+            setUI(emailInput, emailError, true); isValid = false;
+        }
+        if (passwordInput.value.trim() === '') {
+            setUI(passwordInput, passwordEmpty, true); isValid = false;
+        }
+
+        if (!isValid) e.preventDefault();
     });
-    passwordInput.addEventListener('input', () => {
-        passwordEmpty.classList.add('hidden');
-        passwordInput.classList.remove('border-red-500', 'bg-red-50');
-        passwordInput.classList.add('bg-gray-100');
-    });
+
+
+    emailInput.addEventListener('input', () => setUI(emailInput, emailError, false));
+    passwordInput.addEventListener('input', () => setUI(passwordInput, passwordEmpty, false));
 </script>
 </body>
 </html>
