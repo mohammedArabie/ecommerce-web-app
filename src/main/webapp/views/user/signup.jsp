@@ -15,6 +15,12 @@
         <p class="text-gray-500 mt-2">Join SunGlaze today</p>
     </div>
 
+    <% if (request.getAttribute("errorMessage") != null) { %>
+    <div class="bg-red-50 text-red-700 text-sm px-4 py-3 rounded-md mb-4">
+        <%= request.getAttribute("errorMessage") %>
+    </div>
+    <% } %>
+
     <form id="signupForm" action="signup" method="POST" novalidate class="space-y-4">
 
         <div>
@@ -30,6 +36,7 @@
             <div class="flex justify-between items-center mb-1">
                 <label for="email" class="block text-sm font-semibold text-gray-700">Email Address</label>
                 <span id="emailError" class="hidden text-xs font-medium text-red-600">Invalid email</span>
+                <span id="emailTaken" class="hidden text-xs font-medium text-red-600">Email already registered</span>
             </div>
             <input type="email" id="email" name="email" placeholder="you@example.com"
                    class="w-full px-4 py-3 rounded-md bg-gray-100 border-transparent focus:border-gray-500 focus:bg-white focus:ring-0 text-sm transition duration-200">
@@ -37,11 +44,11 @@
 
         <div>
             <div class="flex justify-between items-center mb-1">
-                <label for="birthday" class="block text-sm font-semibold text-gray-700">Birthday</label>
-                <span id="dateError" class="hidden text-xs font-medium text-red-600">Must be 16+ years old</span>
+                <label for="phone" class="block text-sm font-semibold text-gray-700">Phone Number</label>
+                <span id="phoneError" class="hidden text-xs font-medium text-red-600">Invalid phone number</span>
             </div>
-            <input type="date" id="birthday" name="birthday"
-                   class="w-full px-4 py-3 rounded-md bg-gray-100 border-transparent focus:border-gray-500 focus:bg-white focus:ring-0 text-sm transition duration-200 text-gray-500">
+            <input type="tel" id="phone" name="phone" placeholder="+1 234 567 8900"
+                   class="w-full px-4 py-3 rounded-md bg-gray-100 border-transparent focus:border-gray-500 focus:bg-white focus:ring-0 text-sm transition duration-200">
         </div>
 
         <div>
@@ -56,7 +63,7 @@
         <div>
             <div class="flex justify-between items-center mb-1">
                 <label for="password" class="block text-sm font-semibold text-gray-700">Password</label>
-                <span id="passError" class="hidden text-xs font-medium text-red-600 text-right">8+ chars, 1 Cap, 1 Symbol</span>
+                <span id="passError" class="hidden text-xs font-medium text-red-600">8+ chars, 1 Cap, 1 Symbol</span>
             </div>
             <input type="password" id="password" name="password" placeholder="••••••••"
                    class="w-full px-4 py-3 rounded-md bg-gray-100 border-transparent focus:border-gray-500 focus:bg-white focus:ring-0 text-sm transition duration-200">
@@ -86,22 +93,25 @@
     const form = document.getElementById('signupForm');
 
     const inputs = {
-        name: document.getElementById('fullName'),
-        email: document.getElementById('email'),
-        date: document.getElementById('birthday'),
+        name:    document.getElementById('fullName'),
+        email:   document.getElementById('email'),
+        phone:   document.getElementById('phone'),
         address: document.getElementById('address'),
-        pass: document.getElementById('password'),
+        pass:    document.getElementById('password'),
         confirm: document.getElementById('confirmPassword')
     };
 
     const errors = {
-        name: document.getElementById('nameError'),
-        email: document.getElementById('emailError'),
-        date: document.getElementById('dateError'),
+        name:    document.getElementById('nameError'),
+        email:   document.getElementById('emailError'),
+        phone:   document.getElementById('phoneError'),
         address: document.getElementById('addressError'),
-        pass: document.getElementById('passError'),
-        match: document.getElementById('matchError')
+        pass:    document.getElementById('passError'),
+        match:   document.getElementById('matchError')
     };
+
+    const emailTakenEl = document.getElementById('emailTaken');
+    let emailIsTaken = false;
 
     const setUI = (input, errorEl, isInvalid) => {
         if (isInvalid) {
@@ -115,62 +125,75 @@
         }
     };
 
+    const validateName    = () => !/^[A-Za-z\s]+$/.test(inputs.name.value) || inputs.name.value.trim() === '';
+    const validateEmail   = () => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inputs.email.value.trim());
+    const validatePhone   = () => !/^[\d\s\+\-\(\)]{7,20}$/.test(inputs.phone.value.trim());
+    const validateAddress = () => inputs.address.value.trim() === '';
+    const validatePass    = () => !/^(?=.*[A-Z])(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/.test(inputs.pass.value);
+    const validateMatch   = () => inputs.confirm.value !== inputs.pass.value || inputs.confirm.value === '';
+
+
+    inputs.name.addEventListener('blur', () => {
+        setUI(inputs.name, errors.name, validateName());
+    });
+
+    inputs.email.addEventListener('blur', () => {
+        const invalid = validateEmail();
+        setUI(inputs.email, errors.email, invalid);
+
+        if (!invalid) {
+            const email = inputs.email.value.trim();
+            fetch("${pageContext.request.contextPath}/check-email?email=" + encodeURIComponent(email))
+                .then(res => res.json())
+                .then(data => {
+                    emailIsTaken = data.taken;
+                    emailTakenEl.classList.toggle('hidden', !data.taken);
+                    if (data.taken) {
+                        inputs.email.classList.add('border-red-500', 'bg-red-50');
+                        inputs.email.classList.remove('bg-gray-100');
+                    }
+                });
+        }
+    });
+
+    inputs.phone.addEventListener('blur', () => {
+        setUI(inputs.phone, errors.phone, validatePhone());
+    });
+
+    inputs.pass.addEventListener('blur', () => {
+        setUI(inputs.pass, errors.pass, validatePass());
+    });
+
+    inputs.confirm.addEventListener('blur', () => {
+        setUI(inputs.confirm, errors.match, validateMatch());
+    });
+
+
     form.addEventListener('submit', function(e) {
         let isValid = true;
 
-
-        if (!/^[A-Za-z\s]+$/.test(inputs.name.value) || inputs.name.value.trim() === "") {
-            setUI(inputs.name, errors.name, true);
-            isValid = false;
-        }
-
-
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inputs.email.value)) {
-            setUI(inputs.email, errors.email, true);
-            isValid = false;
-        }
-
-
-        const birth = new Date(inputs.date.value);
-        const now = new Date();
-        let age = now.getFullYear() - birth.getFullYear();
-        if (now.getMonth() < birth.getMonth() || (now.getMonth() === birth.getMonth() && now.getDate() < birth.getDate())) {
-            age--;
-        }
-        if (isNaN(birth.getTime()) || age < 16 || birth > now) {
-            setUI(inputs.date, errors.date, true);
-            isValid = false;
-        }
-
-
-        if (inputs.address.value.trim() === "") {
-            setUI(inputs.address, errors.address, true);
-            isValid = false;
-        }
-
-
-        const passRegex = /^(?=.*[A-Z])(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/;
-        if (!passRegex.test(inputs.pass.value)) {
-            setUI(inputs.pass, errors.pass, true);
-            isValid = false;
-        }
-
-
-        if (inputs.confirm.value !== inputs.pass.value || inputs.confirm.value === "") {
-            setUI(inputs.confirm, errors.match, true);
-            isValid = false;
-        }
+        if (validateName())    { setUI(inputs.name,    errors.name,    true); isValid = false; }
+        if (validateEmail())   { setUI(inputs.email,   errors.email,   true); isValid = false; }
+        if (emailIsTaken)      { isValid = false; }
+        if (validatePhone())   { setUI(inputs.phone,   errors.phone,   true); isValid = false; }
+        if (validateAddress()) { setUI(inputs.address, errors.address, true); isValid = false; }
+        if (validatePass())    { setUI(inputs.pass,    errors.pass,    true); isValid = false; }
+        if (validateMatch())   { setUI(inputs.confirm, errors.match,   true); isValid = false; }
 
         if (!isValid) e.preventDefault();
     });
 
 
-    Object.keys(inputs).forEach(key => {
-        inputs[key].addEventListener('input', () => {
-            let err = errors[key] || (key === 'confirm' ? errors.match : null);
-            if (err) setUI(inputs[key], err, false);
-        });
+    inputs.name.addEventListener('input',    () => setUI(inputs.name,    errors.name,    false));
+    inputs.email.addEventListener('input',   () => {
+        setUI(inputs.email, errors.email, false);
+        emailIsTaken = false;
+        emailTakenEl.classList.add('hidden');
     });
+    inputs.phone.addEventListener('input',   () => setUI(inputs.phone,   errors.phone,   false));
+    inputs.address.addEventListener('input', () => setUI(inputs.address, errors.address, false));
+    inputs.pass.addEventListener('input',    () => setUI(inputs.pass,    errors.pass,    false));
+    inputs.confirm.addEventListener('input', () => setUI(inputs.confirm, errors.match,   false));
 </script>
 </body>
 </html>
