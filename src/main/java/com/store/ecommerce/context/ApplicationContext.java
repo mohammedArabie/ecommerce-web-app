@@ -8,6 +8,7 @@ import com.store.ecommerce.persistence.transaction.JpaTransactionManager;
 import com.store.ecommerce.persistence.transaction.TransactionManager;
 import com.store.ecommerce.repository.*;
 import com.store.ecommerce.repository.impl.*;
+import com.store.ecommerce.service.UserService;
 import jakarta.persistence.EntityManagerFactory;
 
 import java.util.Map;
@@ -46,6 +47,9 @@ public class ApplicationContext {
         diContainer.put(OrderRepository.class, orderRepository);
         diContainer.put(ProductRepository.class, productRepository);
         diContainer.put(UsersRepository.class, usersRepository);
+
+        UserService userService = new UserService(usersRepository, transactionManager);
+        diContainer.put(UserService.class, userService);
         isInitialized = true;
     }
 
