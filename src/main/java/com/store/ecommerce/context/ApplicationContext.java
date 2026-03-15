@@ -1,0 +1,82 @@
+package com.store.ecommerce.context;
+
+import com.store.ecommerce.entity.User;
+import com.store.ecommerce.persistence.EntityManagerContext;
+import com.store.ecommerce.persistence.ThreadLocalEntityManagerContext;
+import com.store.ecommerce.persistence.provider.EntityManagerFactoryProvider;
+import com.store.ecommerce.persistence.transaction.JpaTransactionManager;
+import com.store.ecommerce.persistence.transaction.TransactionManager;
+import com.store.ecommerce.repository.*;
+import com.store.ecommerce.repository.impl.*;
+import jakarta.persistence.EntityManagerFactory;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+public class ApplicationContext {
+    private static volatile ApplicationContext Instance;
+
+    private final Map<Class<?>, Object>  diContainer = new ConcurrentHashMap<>();
+
+    private boolean isInitialized = false;
+
+    private ApplicationContext(){}
+
+    public synchronized  void initialize(){
+        if(isInitialized)
+            return;
+        EntityManagerFactory factoryProvider = EntityManagerFactoryProvider
+                .getInstance()
+                .getEntityManagerFactory();
+
+        TransactionManager transactionManager = new JpaTransactionManager(factoryProvider);
+        EntityManagerContext entityManagerContext = new ThreadLocalEntityManagerContext();
+
+        diContainer.put(TransactionManager.class, transactionManager);
+        diContainer.put(EntityManagerContext.class, entityManagerContext);
+
+        CartItemRepository cartItemRepository = new CartItemRepositoryImpl(entityManagerContext);
+        CategoryRepository categoryRepository = new CategoryRepositoryImpl(entityManagerContext);
+        OrderRepository orderRepository = new OrderRepositoryImpl(entityManagerContext);
+        ProductRepository productRepository = new ProductRepositoryImpl(entityManagerContext);
+        UsersRepository usersRepository = new UserRepositoryImpl(entityManagerContext, User.class);
+
+        diContainer.put(CategoryRepository.class, categoryRepository);
+        diContainer.put(CartItemRepository.class, cartItemRepository);
+        diContainer.put(OrderRepository.class, orderRepository);
+        diContainer.put(ProductRepository.class, productRepository);
+        diContainer.put(UsersRepository.class, usersRepository);
+        isInitialized = true;
+    }
+
+    public synchronized void shutdown(){
+        if(!isInitialized) return;
+
+        EntityManagerFactory factory = EntityManagerFactoryProvider.getInstance().getEntityManagerFactory();
+        if(factory != null && factory.isOpen()){
+            factory.close();
+        }
+        diContainer.clear();
+        isInitialized = false;
+    }
+
+    public static ApplicationContext getInstance(){
+        if(Instance == null){
+            synchronized (ApplicationContext.class){
+                if(Instance == null){
+                    Instance = new ApplicationContext();
+                }
+            }
+        }
+        return Instance;
+    }
+
+    public <T> T getBean(Class<T> T){
+        if(!isInitialized) throw new RuntimeException("ApplicationContext need to be initialized first");
+        Object obj = diContainer.get(T);
+        if(obj == null){
+            throw new RuntimeException("wrong class");
+        }
+        return T.cast(obj);
+    }
+}
