@@ -1,6 +1,6 @@
 package com.store.ecommerce.entity.enums;
 
-public enum Role {
+public enum UserRole {
     ADMIN,
     CUSTOMER
 }

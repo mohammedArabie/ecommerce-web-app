@@ -1,6 +1,6 @@
 package com.store.ecommerce.dto;
 
-import com.store.ecommerce.entity.enums.Role;
+import com.store.ecommerce.entity.enums.UserRole;
 
 import java.io.Serializable;
 import java.util.Objects;
@@ -10,10 +10,10 @@ public class UserDto implements Serializable {
     private final String lastName;
     private final String address;
     private final String phone;
-    private final Role role;
+    private final UserRole role;
     private final Integer id;
 
-    public UserDto(String firstName, String lastName, String address, String phone, Role role, Integer id) {
+    public UserDto(String firstName, String lastName, String address, String phone, UserRole role, Integer id) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.address = address;
@@ -38,7 +38,7 @@ public class UserDto implements Serializable {
         return phone;
     }
 
-    public Role getRole() {
+    public UserRole getRole() {
         return role;
     }
 
