@@ -1,12 +1,9 @@
 package com.store.ecommerce.service.impl;
 
-import com.store.ecommerce.Dto.ProductDTO;
+import com.store.ecommerce.dto.ProductDTO;
 import com.store.ecommerce.entity.Product;
-import com.store.ecommerce.persistence.EntityManagerContext;
-import com.store.ecommerce.persistence.ThreadLocalEntityManagerContext;
 import com.store.ecommerce.persistence.transaction.TransactionManager;
 import com.store.ecommerce.repository.ProductRepository;
-import com.store.ecommerce.repository.impl.ProductRepositoryImpl;
 import com.store.ecommerce.service.ProductService;
 
 import java.util.List;

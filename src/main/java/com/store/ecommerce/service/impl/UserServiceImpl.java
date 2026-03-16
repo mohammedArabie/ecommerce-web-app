@@ -2,7 +2,7 @@ package com.store.ecommerce.service.impl;
 
 import com.store.ecommerce.dto.UserDto;
 import com.store.ecommerce.entity.User;
-import com.store.ecommerce.entity.enums.Role;
+import com.store.ecommerce.entity.enums.UserRole;
 import com.store.ecommerce.persistence.transaction.TransactionManager;
 import com.store.ecommerce.repository.UserRepository;
 import com.store.ecommerce.service.UserService;
@@ -51,7 +51,7 @@ public class UserServiceImpl implements UserService {
             user.setPasswordHash(BCrypt.hashpw(pass, BCrypt.gensalt()));
             user.setAddress(address);
             user.setPhone(phone);
-            user.setRole(Role.CUSTOMER);
+            user.setRole(UserRole.CUSTOMER);
             userRepository.save(user);
         });
        if(user.getFirstName() == null) return null;

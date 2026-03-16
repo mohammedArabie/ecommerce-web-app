@@ -1,4 +1,4 @@
-package com.store.ecommerce.Dto;
+package com.store.ecommerce.dto;
 
 import java.math.BigDecimal;
 
