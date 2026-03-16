@@ -1,6 +1,6 @@
 package com.store.ecommerce.entity;
 
-import com.store.ecommerce.entity.enums.Role;
+import com.store.ecommerce.entity.enums.UserRole;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -36,7 +36,7 @@ public class User {
 
     @Enumerated(EnumType.STRING)
     @Column(name = "role")
-    private Role role;
+    private UserRole userRole;
 
     @Column(name = "created_at")
     @CreationTimestamp
@@ -101,12 +101,12 @@ public class User {
         return phone;
     }
 
-    public void setRole(Role role) {
-        this.role = role;
+    public void setRole(UserRole userRole) {
+        this.userRole = userRole;
     }
 
-    public Role getRole() {
-        return role;
+    public UserRole getRole() {
+        return userRole;
     }
 
     public void setCreatedAt(LocalDate createdAt) {
