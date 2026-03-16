@@ -28,7 +28,7 @@ public class LoginServlet extends HttpServlet {
         HttpSession session = req.getSession(false);
         if (session != null && session.getAttribute("user") != null){
             // TODO: Home Servlet
-            resp.sendRedirect(req.getContextPath() + "/views/user/home.jsp");
+            resp.sendRedirect(req.getContextPath() + "/home");
             return;
         }
         req.getRequestDispatcher("/views/user/login.jsp").forward(req, resp);
@@ -54,8 +54,8 @@ public class LoginServlet extends HttpServlet {
             session.setAttribute("user", user);
             session.setAttribute("userId", user.getId());
             session.setAttribute("role", user.getRole().name());
-            // TODO: home, cart Session
-            resp.sendRedirect(req.getContextPath() + "/home.jsp");
+            // TODO: cart Session
+            resp.sendRedirect(req.getContextPath() + "/home");
         } else {
             req.setAttribute("errorMessage", "Invalid email or password.");
             req.getRequestDispatcher("/views/user/login.jsp").forward(req, resp);

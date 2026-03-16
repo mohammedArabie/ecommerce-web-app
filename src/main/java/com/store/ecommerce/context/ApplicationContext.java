@@ -9,7 +9,7 @@ import com.store.ecommerce.persistence.transaction.JpaTransactionManager;
 import com.store.ecommerce.persistence.transaction.TransactionManager;
 import com.store.ecommerce.repository.*;
 import com.store.ecommerce.repository.impl.*;
-import com.store.ecommerce.service.imp.UserServiceImpl;
+import com.store.ecommerce.service.impl.UserServiceImpl;
 import com.store.ecommerce.service.UserService;
 import jakarta.persistence.EntityManagerFactory;
 
@@ -44,15 +44,15 @@ public class ApplicationContext {
         CategoryRepository categoryRepository = new CategoryRepositoryImpl(entityManagerContext);
         OrderRepository orderRepository = new OrderRepositoryImpl(entityManagerContext);
         ProductRepository productRepository = new ProductRepositoryImpl(entityManagerContext);
-        UsersRepository usersRepository = new UserRepositoryImpl(entityManagerContext, User.class);
+        UserRepository userRepository = new UserRepositoryImpl(entityManagerContext, User.class);
 
         diContainer.put(CategoryRepository.class, categoryRepository);
         diContainer.put(CartItemRepository.class, cartItemRepository);
         diContainer.put(OrderRepository.class, orderRepository);
         diContainer.put(ProductRepository.class, productRepository);
-        diContainer.put(UsersRepository.class, usersRepository);
+        diContainer.put(UserRepository.class, userRepository);
 
-        UserService userService = new UserServiceImpl(usersRepository, transactionManager);
+        UserService userService = new UserServiceImpl(userRepository, transactionManager);
         diContainer.put(UserService.class, userService);
         isInitialized = true;
     }

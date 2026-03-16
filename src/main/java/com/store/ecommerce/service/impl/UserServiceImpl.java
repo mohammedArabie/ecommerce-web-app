@@ -1,31 +1,30 @@
-package com.store.ecommerce.service.imp;
+package com.store.ecommerce.service.impl;
 
 import com.store.ecommerce.dto.UserDto;
 import com.store.ecommerce.entity.User;
 import com.store.ecommerce.entity.enums.Role;
-import com.store.ecommerce.mapper.UserToUserDto;
 import com.store.ecommerce.persistence.transaction.TransactionManager;
-import com.store.ecommerce.repository.UsersRepository;
+import com.store.ecommerce.repository.UserRepository;
 import com.store.ecommerce.service.UserService;
 import org.mindrot.jbcrypt.BCrypt;
 
 public class UserServiceImpl implements UserService {
-    private final UsersRepository usersRepository;
+    private final UserRepository userRepository;
     private  final TransactionManager transactionManager;
 
-    public UserServiceImpl(UsersRepository usersRepository, TransactionManager transactionManager){
-        this.usersRepository = usersRepository;
+    public UserServiceImpl(UserRepository userRepository, TransactionManager transactionManager){
+        this.userRepository = userRepository;
         this.transactionManager = transactionManager;
     }
 
     @Override
     public UserDto login(String email, String password){
         return transactionManager.executeReadOnly(() ->{
-            User user = usersRepository.findByEmail(email);
+            User user = userRepository.findByEmail(email);
             if(user != null){
                 String hashedPass = user.getPasswordHash();
                 if(BCrypt.checkpw(password, hashedPass)){
-                    return UserToUserDto.toUserDto(user);
+                    return toUserDto(user);
                 }
             }
             return null;
@@ -35,7 +34,7 @@ public class UserServiceImpl implements UserService {
     @Override
     public boolean isEmailTaken(String email){
         return transactionManager.executeReadOnly(() -> {
-            User user = usersRepository.findByEmail(email);
+            User user = userRepository.findByEmail(email);
             if(user == null) return false;
             else return true;
         });
@@ -45,7 +44,7 @@ public class UserServiceImpl implements UserService {
     public UserDto signup(String firstName, String lastName, String email, String pass, String address, String phone){
         User user = new User();
         transactionManager.execute(() -> {
-            if(usersRepository.findByEmail(email) != null) return;
+            if(userRepository.findByEmail(email) != null) return;
             user.setFirstName(firstName);
             user.setLastName(lastName);
             user.setEmail(email);
@@ -53,10 +52,23 @@ public class UserServiceImpl implements UserService {
             user.setAddress(address);
             user.setPhone(phone);
             user.setRole(Role.CUSTOMER);
-            usersRepository.save(user);
+            userRepository.save(user);
         });
        if(user.getFirstName() == null) return null;
-       return UserToUserDto.toUserDto(user);
+       return toUserDto(user);
+    }
+
+    public static UserDto toUserDto(User entity){
+        UserDto dto = new UserDto(
+                entity.getFirstName(),
+                entity.getLastName(),
+                entity.getAddress(),
+                entity.getPhone(),
+                entity.getRole(),
+                entity.getUserId()
+        );
+
+        return dto;
     }
 
 }

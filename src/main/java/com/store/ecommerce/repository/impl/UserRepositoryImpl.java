@@ -3,12 +3,12 @@ package com.store.ecommerce.repository.impl;
 import com.store.ecommerce.entity.User;
 import com.store.ecommerce.entity.enums.Role;
 import com.store.ecommerce.persistence.EntityManagerContext;
-import com.store.ecommerce.repository.UsersRepository;
+import com.store.ecommerce.repository.UserRepository;
 
 import java.util.List;
 
 public class UserRepositoryImpl extends FullRepositoryImpl<User, Integer>
-        implements UsersRepository {
+        implements UserRepository {
 
     public UserRepositoryImpl(EntityManagerContext entityManagerContext, Class<User> entityClass) {
         super(entityManagerContext, entityClass);

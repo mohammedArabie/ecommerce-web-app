@@ -32,7 +32,6 @@ public class CheckEmailServlet extends HttpServlet {
         if (email != null && !email.trim().isEmpty()) {
             isTaken = userService.isEmailTaken(email.trim());
         }
-        resp.setContentType("application/json");
         resp.setCharacterEncoding("UTF-8");
         resp.getWriter().write(gson.toJson(Map.of("taken", isTaken)));
     }

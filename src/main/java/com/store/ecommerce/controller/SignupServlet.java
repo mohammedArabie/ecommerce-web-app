@@ -46,8 +46,8 @@ public class SignupServlet extends HttpServlet {
             session.setAttribute("user", user);
             session.setAttribute("userId", user.getId());
             session.setAttribute("role", user.getRole().name());
-            //TODO: home , cart Session
-            resp.sendRedirect(req.getContextPath() + "/index.jsp");
+            //TODO: cart Session
+            resp.sendRedirect(req.getContextPath() + "/home");
         } else {
             req.setAttribute("errorMessage", "Email is already registered.");
             req.setAttribute("firstName", firstName);
