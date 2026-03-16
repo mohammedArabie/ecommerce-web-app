@@ -55,7 +55,7 @@ public class SignupServlet extends HttpServlet {
             req.setAttribute("email",     email);
             req.setAttribute("address",   address);
             req.setAttribute("phone",     phone);
-            req.getRequestDispatcher("/signup.jsp").forward(req, resp);
+            req.getRequestDispatcher("/views/user/signup.jsp").forward(req, resp);
         }
     }
 }
