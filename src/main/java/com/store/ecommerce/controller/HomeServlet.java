@@ -1,13 +1,8 @@
 package com.store.ecommerce.controller;
 
-import com.store.ecommerce.Dto.ProductDTO;
 import com.store.ecommerce.context.ApplicationContext;
-import com.store.ecommerce.persistence.provider.EntityManagerFactoryProvider;
-import com.store.ecommerce.persistence.transaction.JpaTransactionManager;
-import com.store.ecommerce.persistence.transaction.TransactionManager;
-import com.store.ecommerce.service.impl.ProductServiceImpl;
+import com.store.ecommerce.dto.ProductDTO;
 import com.store.ecommerce.service.ProductService;
-import jakarta.persistence.EntityManagerFactory;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;

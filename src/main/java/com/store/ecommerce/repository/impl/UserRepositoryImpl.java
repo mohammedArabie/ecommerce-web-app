@@ -1,7 +1,7 @@
 package com.store.ecommerce.repository.impl;
 
 import com.store.ecommerce.entity.User;
-import com.store.ecommerce.entity.enums.Role;
+import com.store.ecommerce.entity.enums.UserRole;
 import com.store.ecommerce.persistence.EntityManagerContext;
 import com.store.ecommerce.repository.UserRepository;
 
@@ -25,9 +25,9 @@ public class UserRepositoryImpl extends FullRepositoryImpl<User, Integer>
     }
 
     @Override
-    public List<User> findByRole(Role role) {
+    public List<User> findByRole(UserRole userRole) {
         return em().createQuery("select u from User u where u.role = :role", User.class)
-                .setParameter("role", role)
+                .setParameter("role", userRole)
                 .getResultList();
     }
 }
