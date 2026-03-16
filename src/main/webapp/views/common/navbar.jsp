@@ -59,7 +59,7 @@
 
                     <c:otherwise>
                     <div class="hidden md:flex items-center space-x-4">
-                        <a href="signin.jsp"
+                        <a href="login.jsp"
                            class="text-black font-medium hover:text-orange-200 transition duration-300">
                             Sign In
                         </a>

@@ -7,7 +7,7 @@
 </head>
  <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/output.css">
 <body class="bg-gray-50">
- <%@ include file="navbar.jsp" %>
+ <%@ include file="../common/navbar.jsp" %>
 
 <section class="bg-gradient-to-r from-orange-700 to-orange-900 text-white">
 
@@ -56,35 +56,23 @@
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
 
-        <!-- Product -->
-        <div class="bg-white shadow-lg rounded-xl p-6 text-center hover:shadow-xl transition">
-            <img src="images/product1.png" class="w-48 mx-auto mb-4">
-            <h3 class="font-semibold text-lg">Classic Black</h3>
-            <p class="text-orange-600 font-bold mt-2">$89</p>
-            <button class="mt-4 bg-orange-600 text-white px-5 py-2 rounded-lg hover:bg-orange-700 transition">
-                Add to Cart
-            </button>
-        </div>
+        <c:forEach items="${products}" var="product">
+            <div class="bg-white shadow-lg rounded-xl p-6 text-center hover:shadow-xl transition">
+                <img src="${pageContext.request.contextPath}/images/${product.imageURL}"
+                     class="w-48 mx-auto mb-4"
+                     alt="${product.name}">
 
-        <!-- Product -->
-        <div class="bg-white shadow-lg rounded-xl p-6 text-center hover:shadow-xl transition">
-            <img src="images/product2.png" class="w-48 mx-auto mb-4">
-            <h3 class="font-semibold text-lg">Ocean Blue</h3>
-            <p class="text-orange-600 font-bold mt-2">$99</p>
-            <button class="mt-4 bg-orange-600 text-white px-5 py-2 rounded-lg hover:bg-orange-700 transition">
-                Add to Cart
-            </button>
-        </div>
+                <h3 class="font-semibold text-lg">${product.name}</h3>
 
-        <!-- Product -->
-        <div class="bg-white shadow-lg rounded-xl p-6 text-center hover:shadow-xl transition">
-            <img src="images/product3.png" class="w-48 mx-auto mb-4">
-            <h3 class="font-semibold text-lg">Golden Frame</h3>
-            <p class="text-orange-600 font-bold mt-2">$119</p>
-            <button class="mt-4 bg-orange-600 text-white px-5 py-2 rounded-lg hover:bg-orange-700 transition">
-                Add to Cart
-            </button>
-        </div>
+                <p class="text-orange-600 font-bold mt-2">$${product.price}</p>
+
+                <button onclick="addToCart(${product.id})"
+                        class="mt-4 bg-orange-600 text-white px-5 py-2 rounded-lg hover:bg-orange-700 transition">
+                    Add to Cart
+                </button>
+            </div>
+        </c:forEach>
+    </div>
 
       <div class="flex justify-center my-8">
 
@@ -95,7 +83,7 @@
 
     </div>
 </section>
- <%@ include file="footer.jsp" %>
+ <%@ include file="../common/footer.jsp" %>
 
 
 

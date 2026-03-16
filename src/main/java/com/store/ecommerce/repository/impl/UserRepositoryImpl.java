@@ -10,8 +10,8 @@ import java.util.List;
 public class UserRepositoryImpl extends FullRepositoryImpl<User, Integer>
         implements UserRepository {
 
-    public UserRepositoryImpl(EntityManagerContext entityManagerContext, Class<User> entityClass) {
-        super(entityManagerContext, entityClass);
+    public UserRepositoryImpl(EntityManagerContext entityManagerContext) {
+        super(entityManagerContext, User.class);
     }
 
     @Override
