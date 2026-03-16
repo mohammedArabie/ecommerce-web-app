@@ -1,5 +1,6 @@
 package com.store.ecommerce.context;
 
+import com.google.gson.Gson;
 import com.store.ecommerce.entity.User;
 import com.store.ecommerce.persistence.EntityManagerContext;
 import com.store.ecommerce.persistence.ThreadLocalEntityManagerContext;
@@ -8,6 +9,8 @@ import com.store.ecommerce.persistence.transaction.JpaTransactionManager;
 import com.store.ecommerce.persistence.transaction.TransactionManager;
 import com.store.ecommerce.repository.*;
 import com.store.ecommerce.repository.impl.*;
+import com.store.ecommerce.service.impl.UserServiceImpl;
+import com.store.ecommerce.service.UserService;
 import jakarta.persistence.EntityManagerFactory;
 
 import java.util.Map;
@@ -31,21 +34,26 @@ public class ApplicationContext {
 
         TransactionManager transactionManager = new JpaTransactionManager(factoryProvider);
         EntityManagerContext entityManagerContext = new ThreadLocalEntityManagerContext();
+        Gson gson = new Gson();
 
         diContainer.put(TransactionManager.class, transactionManager);
         diContainer.put(EntityManagerContext.class, entityManagerContext);
+        diContainer.put(Gson.class, gson);
 
         CartItemRepository cartItemRepository = new CartItemRepositoryImpl(entityManagerContext);
         CategoryRepository categoryRepository = new CategoryRepositoryImpl(entityManagerContext);
         OrderRepository orderRepository = new OrderRepositoryImpl(entityManagerContext);
         ProductRepository productRepository = new ProductRepositoryImpl(entityManagerContext);
-        UsersRepository usersRepository = new UserRepositoryImpl(entityManagerContext, User.class);
+        UserRepository userRepository = new UserRepositoryImpl(entityManagerContext, User.class);
 
         diContainer.put(CategoryRepository.class, categoryRepository);
         diContainer.put(CartItemRepository.class, cartItemRepository);
         diContainer.put(OrderRepository.class, orderRepository);
         diContainer.put(ProductRepository.class, productRepository);
-        diContainer.put(UsersRepository.class, usersRepository);
+        diContainer.put(UserRepository.class, userRepository);
+
+        UserService userService = new UserServiceImpl(userRepository, transactionManager);
+        diContainer.put(UserService.class, userService);
         isInitialized = true;
     }
 
