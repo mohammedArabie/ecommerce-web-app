@@ -2,7 +2,7 @@ package com.store.ecommerce.controller;
 
 import com.google.gson.Gson;
 import com.store.ecommerce.context.ApplicationContext;
-import com.store.ecommerce.service.UserServiceImpl;
+import com.store.ecommerce.service.UserService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -15,12 +15,13 @@ import java.util.Map;
 @WebServlet("/check-email")
 public class CheckEmailServlet extends HttpServlet {
 
-    private UserServiceImpl userServiceImpl;
+    private UserService userService;
+    private Gson gson;
 
     @Override
     public void init() {
-        ApplicationContext.getInstance().initialize();
-        userServiceImpl = ApplicationContext.getInstance().getBean(UserServiceImpl.class);
+        userService = ApplicationContext.getInstance().getBean(UserService.class);
+        gson = ApplicationContext.getInstance().getBean(Gson.class);
     }
 
     @Override
@@ -29,11 +30,10 @@ public class CheckEmailServlet extends HttpServlet {
         String email = req.getParameter("email");
         boolean isTaken = false;
         if (email != null && !email.trim().isEmpty()) {
-            isTaken = userServiceImpl.isEmailTaken(email.trim());
+            isTaken = userService.isEmailTaken(email.trim());
         }
         resp.setContentType("application/json");
         resp.setCharacterEncoding("UTF-8");
-        resp.getWriter().write(ApplicationContext.getInstance()
-                .getBean(Gson.class).toJson(Map.of("taken", isTaken)));
+        resp.getWriter().write(gson.toJson(Map.of("taken", isTaken)));
     }
 }

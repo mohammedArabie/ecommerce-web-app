@@ -6,11 +6,11 @@ import jakarta.servlet.ServletContextListener;
 public class AppConf implements ServletContextListener {
     @Override
     public void contextDestroyed(ServletContextEvent sce) {
-        ApplicationContext.getInstance().initialize();
+        ApplicationContext.getInstance().shutdown();
     }
 
     @Override
     public void contextInitialized(ServletContextEvent sce) {
-        ApplicationContext.getInstance().shutdown();
+        ApplicationContext.getInstance().initialize();
     }
 }

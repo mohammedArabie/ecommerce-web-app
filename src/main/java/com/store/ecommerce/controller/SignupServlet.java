@@ -1,8 +1,8 @@
 package com.store.ecommerce.controller;
 
 import com.store.ecommerce.context.ApplicationContext;
-import com.store.ecommerce.entity.User;
-import com.store.ecommerce.service.UserServiceImpl;
+import com.store.ecommerce.dto.UserDto;
+import com.store.ecommerce.service.UserService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -15,11 +15,11 @@ import java.io.IOException;
 @WebServlet("/signup")
 public class SignupServlet extends HttpServlet {
 
-    private UserServiceImpl userServiceImpl;
+    private UserService userService;
 
     @Override
     public void init() {
-        userServiceImpl = ApplicationContext.getInstance().getBean(UserServiceImpl.class);
+        userService = ApplicationContext.getInstance().getBean(UserService.class);
     }
 
     @Override
@@ -39,12 +39,12 @@ public class SignupServlet extends HttpServlet {
         String address   = req.getParameter("address");
         String phone     = req.getParameter("phone");
 
-        User user = userServiceImpl.signup(firstName, lastName, email, password, address, phone);
+        UserDto user = userService.signup(firstName, lastName, email, password, address, phone);
 
         if (user != null) {
             HttpSession session = req.getSession();
             session.setAttribute("user", user);
-            session.setAttribute("userId", user.getUserId());
+            session.setAttribute("userId", user.getId());
             session.setAttribute("role", user.getRole().name());
             //TODO: home , cart Session
             resp.sendRedirect(req.getContextPath() + "/index.jsp");

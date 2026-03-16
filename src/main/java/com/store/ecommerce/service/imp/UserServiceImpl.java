@@ -1,10 +1,12 @@
-package com.store.ecommerce.service;
+package com.store.ecommerce.service.imp;
 
+import com.store.ecommerce.dto.UserDto;
 import com.store.ecommerce.entity.User;
 import com.store.ecommerce.entity.enums.Role;
+import com.store.ecommerce.mapper.UserToUserDto;
 import com.store.ecommerce.persistence.transaction.TransactionManager;
 import com.store.ecommerce.repository.UsersRepository;
-import com.store.ecommerce.service.imp.UserService;
+import com.store.ecommerce.service.UserService;
 import org.mindrot.jbcrypt.BCrypt;
 
 public class UserServiceImpl implements UserService {
@@ -17,13 +19,13 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User login(String email, String password){
+    public UserDto login(String email, String password){
         return transactionManager.executeReadOnly(() ->{
             User user = usersRepository.findByEmail(email);
             if(user != null){
                 String hashedPass = user.getPasswordHash();
                 if(BCrypt.checkpw(password, hashedPass)){
-                    return user;
+                    return UserToUserDto.toUserDto(user);
                 }
             }
             return null;
@@ -40,7 +42,7 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User signup(String firstName, String lastName, String email, String pass, String address, String phone){
+    public UserDto signup(String firstName, String lastName, String email, String pass, String address, String phone){
         User user = new User();
         transactionManager.execute(() -> {
             if(usersRepository.findByEmail(email) != null) return;
@@ -54,7 +56,7 @@ public class UserServiceImpl implements UserService {
             usersRepository.save(user);
         });
        if(user.getFirstName() == null) return null;
-       return user;
+       return UserToUserDto.toUserDto(user);
     }
 
 }
