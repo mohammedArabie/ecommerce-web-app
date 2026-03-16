@@ -1,7 +1,6 @@
 package com.store.ecommerce.context;
 
 import com.google.gson.Gson;
-import com.store.ecommerce.entity.User;
 import com.store.ecommerce.persistence.EntityManagerContext;
 import com.store.ecommerce.persistence.ThreadLocalEntityManagerContext;
 import com.store.ecommerce.persistence.provider.EntityManagerFactoryProvider;
@@ -9,8 +8,10 @@ import com.store.ecommerce.persistence.transaction.JpaTransactionManager;
 import com.store.ecommerce.persistence.transaction.TransactionManager;
 import com.store.ecommerce.repository.*;
 import com.store.ecommerce.repository.impl.*;
-import com.store.ecommerce.service.impl.UserServiceImpl;
+import com.store.ecommerce.service.ProductService;
 import com.store.ecommerce.service.UserService;
+import com.store.ecommerce.service.impl.ProductServiceImpl;
+import com.store.ecommerce.service.impl.UserServiceImpl;
 import jakarta.persistence.EntityManagerFactory;
 
 import java.util.Map;
@@ -44,7 +45,7 @@ public class ApplicationContext {
         CategoryRepository categoryRepository = new CategoryRepositoryImpl(entityManagerContext);
         OrderRepository orderRepository = new OrderRepositoryImpl(entityManagerContext);
         ProductRepository productRepository = new ProductRepositoryImpl(entityManagerContext);
-        UserRepository userRepository = new UserRepositoryImpl(entityManagerContext, User.class);
+        UserRepository userRepository = new UserRepositoryImpl(entityManagerContext);
 
         diContainer.put(CategoryRepository.class, categoryRepository);
         diContainer.put(CartItemRepository.class, cartItemRepository);
@@ -53,7 +54,9 @@ public class ApplicationContext {
         diContainer.put(UserRepository.class, userRepository);
 
         UserService userService = new UserServiceImpl(userRepository, transactionManager);
+        ProductService productService = new ProductServiceImpl(productRepository, transactionManager);
         diContainer.put(UserService.class, userService);
+        diContainer.put(ProductService.class, productService);
         isInitialized = true;
     }
 
