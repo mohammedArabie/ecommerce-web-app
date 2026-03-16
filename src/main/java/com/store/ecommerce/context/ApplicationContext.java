@@ -1,5 +1,6 @@
 package com.store.ecommerce.context;
 
+import com.google.gson.Gson;
 import com.store.ecommerce.entity.User;
 import com.store.ecommerce.persistence.EntityManagerContext;
 import com.store.ecommerce.persistence.ThreadLocalEntityManagerContext;
@@ -8,7 +9,8 @@ import com.store.ecommerce.persistence.transaction.JpaTransactionManager;
 import com.store.ecommerce.persistence.transaction.TransactionManager;
 import com.store.ecommerce.repository.*;
 import com.store.ecommerce.repository.impl.*;
-import com.store.ecommerce.service.UserService;
+import com.store.ecommerce.service.UserServiceImpl;
+import com.store.ecommerce.service.imp.UserService;
 import jakarta.persistence.EntityManagerFactory;
 
 import java.util.Map;
@@ -32,9 +34,11 @@ public class ApplicationContext {
 
         TransactionManager transactionManager = new JpaTransactionManager(factoryProvider);
         EntityManagerContext entityManagerContext = new ThreadLocalEntityManagerContext();
+        Gson gson = new Gson();
 
         diContainer.put(TransactionManager.class, transactionManager);
         diContainer.put(EntityManagerContext.class, entityManagerContext);
+        diContainer.put(Gson.class, gson);
 
         CartItemRepository cartItemRepository = new CartItemRepositoryImpl(entityManagerContext);
         CategoryRepository categoryRepository = new CategoryRepositoryImpl(entityManagerContext);
@@ -48,8 +52,8 @@ public class ApplicationContext {
         diContainer.put(ProductRepository.class, productRepository);
         diContainer.put(UsersRepository.class, usersRepository);
 
-        UserService userService = new UserService(usersRepository, transactionManager);
-        diContainer.put(UserService.class, userService);
+        UserService userService = new UserServiceImpl(usersRepository, transactionManager);
+        diContainer.put(UserServiceImpl.class, userService);
         isInitialized = true;
     }
 

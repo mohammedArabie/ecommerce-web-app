@@ -4,17 +4,19 @@ import com.store.ecommerce.entity.User;
 import com.store.ecommerce.entity.enums.Role;
 import com.store.ecommerce.persistence.transaction.TransactionManager;
 import com.store.ecommerce.repository.UsersRepository;
+import com.store.ecommerce.service.imp.UserService;
 import org.mindrot.jbcrypt.BCrypt;
 
-public class UserService {
+public class UserServiceImpl implements UserService {
     private final UsersRepository usersRepository;
     private  final TransactionManager transactionManager;
 
-    public UserService(UsersRepository usersRepository, TransactionManager transactionManager){
+    public UserServiceImpl(UsersRepository usersRepository, TransactionManager transactionManager){
         this.usersRepository = usersRepository;
         this.transactionManager = transactionManager;
     }
 
+    @Override
     public User login(String email, String password){
         return transactionManager.executeReadOnly(() ->{
             User user = usersRepository.findByEmail(email);
@@ -28,6 +30,7 @@ public class UserService {
         });
     }
 
+    @Override
     public boolean isEmailTaken(String email){
         return transactionManager.executeReadOnly(() -> {
             User user = usersRepository.findByEmail(email);
@@ -36,13 +39,11 @@ public class UserService {
         });
     }
 
-    public User signup(String fullName, String email, String pass, String address, String phone){
+    @Override
+    public User signup(String firstName, String lastName, String email, String pass, String address, String phone){
         User user = new User();
         transactionManager.execute(() -> {
             if(usersRepository.findByEmail(email) != null) return;
-            String[] parts = fullName.trim().split("\\s+", 2);
-            String firstName = parts[0];
-            String lastName  = parts.length > 1 ? parts[1] : "";
             user.setFirstName(firstName);
             user.setLastName(lastName);
             user.setEmail(email);

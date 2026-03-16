@@ -2,7 +2,7 @@ package com.store.ecommerce.controller;
 
 import com.store.ecommerce.context.ApplicationContext;
 import com.store.ecommerce.entity.User;
-import com.store.ecommerce.service.UserService;
+import com.store.ecommerce.service.UserServiceImpl;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -15,12 +15,11 @@ import java.io.IOException;
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
 
-    private UserService userService;
+    private UserServiceImpl userServiceImpl;
 
     @Override
     public void init() {
-        ApplicationContext.getInstance().initialize();
-        userService = ApplicationContext.getInstance().getBean(UserService.class);
+        userServiceImpl = ApplicationContext.getInstance().getBean(UserServiceImpl.class);
     }
 
     @Override
@@ -28,6 +27,7 @@ public class LoginServlet extends HttpServlet {
             throws ServletException, IOException {
         HttpSession session = req.getSession(false);
         if (session != null && session.getAttribute("user") != null){
+            // TODO: Home Servlet
             resp.sendRedirect(req.getContextPath() + "/views/user/home.jsp");
             return;
         }
@@ -47,13 +47,14 @@ public class LoginServlet extends HttpServlet {
             return;
         }
 
-        User user = userService.login(email, password);
+        User user = userServiceImpl.login(email, password);
 
         if (user != null) {
             HttpSession session = req.getSession();
             session.setAttribute("user", user);
             session.setAttribute("userId", user.getUserId());
             session.setAttribute("role", user.getRole().name());
+            // TODO: cart
             resp.sendRedirect(req.getContextPath() + "/home.jsp");
         } else {
             req.setAttribute("errorMessage", "Invalid email or password.");
