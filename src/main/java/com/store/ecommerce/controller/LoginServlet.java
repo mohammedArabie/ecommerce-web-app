@@ -46,8 +46,6 @@ public class LoginServlet extends HttpServlet {
         if (user != null) {
             HttpSession session = req.getSession();
             session.setAttribute("user", user);
-            session.setAttribute("userId", user.getId());
-            session.setAttribute("role", user.getRole().name());
             // TODO: cart Session
             resp.sendRedirect(req.getContextPath() + "/home");
         } else {
