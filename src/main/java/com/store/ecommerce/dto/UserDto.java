@@ -46,6 +46,8 @@ public class UserDto implements Serializable {
         return id;
     }
 
+    public String getName(){return this.firstName + " " + this.lastName;}
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
