@@ -5,6 +5,8 @@ import com.store.ecommerce.dto.OrderItemDto;
 import com.store.ecommerce.dto.ProductDTO;
 
 import com.store.ecommerce.entity.Order;
+import com.store.ecommerce.entity.OrderItem;
+import com.store.ecommerce.entity.Product;
 import com.store.ecommerce.persistence.transaction.TransactionManager;
 import com.store.ecommerce.repository.OrderRepository;
 import com.store.ecommerce.service.OrderService;
@@ -34,13 +36,7 @@ public class OrderServiceImpl implements OrderService {
                     order.getCreatedAt(),
                     order.getOrderItems().stream().map(item -> new OrderItemDto(
                             item.getId(),
-                            new ProductDTO(
-                                    item.getProduct().getId(),
-                                    item.getProduct().getName(),
-                                    item.getProduct().getDescription(),
-                                    item.getProduct().getImageUrl(),
-                                    item.getProduct().getPrice()
-                            ),
+                            fromOrderItemToProductDto(item),
                             item.getQuantity(),
                             item.getPriceAtPurchase()
 
@@ -48,5 +44,17 @@ public class OrderServiceImpl implements OrderService {
 
             )).collect(Collectors.toList());
         });
+    }
+
+    public static ProductDTO fromOrderItemToProductDto(OrderItem item){
+
+        Product product = item.getProduct();
+        return new ProductDTO(
+                product.getId(),
+                product.getName(),
+                product.getDescription(),
+                product.getImageUrl(),
+                product.getPrice()
+        );
     }
 }
