@@ -64,17 +64,17 @@ public class ApplicationContext {
             EntityManagerFactory factory = EntityManagerFactoryProvider.getInstance().getEntityManagerFactory();
             if (factory != null && factory.isOpen()) {
                 factory.close();
-                System.out.println("✅ Hibernate EntityManagerFactory closed safely.");
+                System.out.println("Hibernate EntityManagerFactory closed safely.");
             }
         } catch (Exception e) {
-            System.err.println("⚠️ Error closing EntityManagerFactory: " + e.getMessage());
+            System.err.println("Error closing EntityManagerFactory: " + e.getMessage());
         }
 
         try {
             com.mysql.cj.jdbc.AbandonedConnectionCleanupThread.checkedShutdown();
-            System.out.println("✅ MySQL connection cleanup thread stopped safely.");
+            System.out.println("MySQL connection cleanup thread stopped safely.");
         } catch (Exception e) {
-            System.err.println("⚠️ Error shutting down MySQL thread: " + e.getMessage());
+            System.err.println("Error shutting down MySQL thread: " + e.getMessage());
         }
 
         diContainer.clear();
