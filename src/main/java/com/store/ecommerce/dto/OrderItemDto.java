@@ -47,15 +47,12 @@ public class OrderItemDto implements Serializable {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         OrderItemDto entity = (OrderItemDto) o;
-        return Objects.equals(this.id, entity.id) &&
-                Objects.equals(this.product, entity.product) &&
-                Objects.equals(this.quantity, entity.quantity) &&
-                Objects.equals(this.priceAtPurchase, entity.priceAtPurchase);
+        return Objects.equals(this.id, entity.id);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, product, quantity, priceAtPurchase);
+        return Objects.hash(id);
     }
 
     @Override

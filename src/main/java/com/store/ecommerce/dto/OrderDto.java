@@ -7,6 +7,7 @@ import jakarta.validation.constraints.NotNull;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -26,7 +27,7 @@ public class OrderDto implements Serializable {
         this.totalAmount = totalAmount;
         this.status = status;
         this.createdAt = createdAt;
-        this.orderItems = orderItems;
+        this.orderItems = new ArrayList<>(orderItems);
     }
 
     public Integer getId() {
@@ -65,17 +66,12 @@ public class OrderDto implements Serializable {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         OrderDto entity = (OrderDto) o;
-        return Objects.equals(this.id, entity.id) &&
-                Objects.equals(this.user, entity.user) &&
-                Objects.equals(this.totalAmount, entity.totalAmount) &&
-                Objects.equals(this.status, entity.status) &&
-                Objects.equals(this.createdAt, entity.createdAt) &&
-                Objects.equals(this.orderItems, entity.orderItems);
+        return Objects.equals(this.id, entity.id);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, user, totalAmount, status, createdAt, orderItems);
+        return Objects.hash(id);
     }
 
     @Override

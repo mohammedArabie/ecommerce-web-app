@@ -58,7 +58,7 @@ public class UserDto implements Serializable {
 
     @Override
     public int hashCode() {
-        return Objects.hash(firstName, lastName, address, phone, role, id);
+        return Objects.hash(id);
     }
 
     @Override

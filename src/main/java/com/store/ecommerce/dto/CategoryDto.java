@@ -4,6 +4,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -20,7 +21,7 @@ public class CategoryDto implements Serializable {
         this.id = id;
         this.name = name;
         this.description = description;
-        this.products = products;
+        this.products = new ArrayList<>(products);
     }
 
     public Integer getId() {
@@ -44,15 +45,12 @@ public class CategoryDto implements Serializable {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         CategoryDto entity = (CategoryDto) o;
-        return Objects.equals(this.id, entity.id) &&
-                Objects.equals(this.name, entity.name) &&
-                Objects.equals(this.description, entity.description) &&
-                Objects.equals(this.products, entity.products);
+        return Objects.equals(this.id, entity.id);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, name, description, products);
+        return Objects.hash(id);
     }
 
     @Override
