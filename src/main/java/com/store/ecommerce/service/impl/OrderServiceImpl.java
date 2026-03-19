@@ -26,24 +26,22 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public List<OrderDto> getOrderHistory(Integer userId) {
-        return transactionManager.executeReadOnly(() -> {
-            List<Order> rawOrders = orderRepository.findOrdersByUserId(userId);
-            return rawOrders.stream().map(order -> new OrderDto(
-                    order.getId(),
-                    null,
-                    order.getTotalAmount(),
-                    order.getStatus(),
-                    order.getCreatedAt(),
-                    order.getOrderItems().stream().map(item -> new OrderItemDto(
-                            item.getId(),
-                            fromOrderItemToProductDto(item),
-                            item.getQuantity(),
-                            item.getPriceAtPurchase()
-
-                    )).collect(Collectors.toList())
-
-            )).collect(Collectors.toList());
+        List<Order> rawOrders = transactionManager.executeReadOnly(() -> {
+            return orderRepository.findOrdersByUserId(userId);
         });
+        return rawOrders.stream().map(order -> new OrderDto(
+                order.getId(),
+                null,
+                order.getTotalAmount(),
+                order.getStatus(),
+                order.getCreatedAt(),
+                order.getOrderItems().stream().map(item -> new OrderItemDto(
+                        item.getId(),
+                        fromOrderItemToProductDto(item),
+                        item.getQuantity(),
+                        item.getPriceAtPurchase()
+                )).collect(Collectors.toList())
+        )).collect(Collectors.toList());
     }
 
     public static ProductDTO fromOrderItemToProductDto(OrderItem item){
