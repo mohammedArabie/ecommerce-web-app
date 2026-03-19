@@ -15,7 +15,11 @@ public class OrderRepositoryImpl extends FullRepositoryImpl<Order, Integer>
     @Override
     public List<Order> findOrdersByUserId(Integer userId) {
         return em().createQuery(
-                        "SELECT o FROM Order o WHERE o.user.id = :userId", Order.class)
+                        "SELECT DISTINCT o FROM Order o " +
+                                "JOIN FETCH o.orderItems oi " +
+                                "JOIN FETCH oi.product p " +
+                                "WHERE o.user.id = :userId " +
+                                "ORDER BY o.createdAt DESC", Order.class)
                 .setParameter("userId", userId)
                 .getResultList();
     }
