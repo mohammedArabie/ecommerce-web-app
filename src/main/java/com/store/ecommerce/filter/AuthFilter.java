@@ -8,7 +8,7 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 
-@WebFilter({"/checkout", "/checkout/*"})
+@WebFilter({"/checkout", "/checkout/*", "/order-history"})
 public class AuthFilter implements Filter {
 
     public void doFilter(ServletRequest request,

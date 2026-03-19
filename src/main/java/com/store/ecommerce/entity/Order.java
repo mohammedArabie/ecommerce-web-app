@@ -35,7 +35,7 @@ public class Order {
     private OrderStatus status = OrderStatus.PENDING;
 
     @ColumnDefault("CURRENT_TIMESTAMP")
-    @Column(name = "created_at")
+    @Column(name = "created_at", columnDefinition = "TIMESTAMP")
     private Instant createdAt;
 
     @OneToMany(
