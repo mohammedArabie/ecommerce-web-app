@@ -1,19 +1,64 @@
 package com.store.ecommerce.dto;
 
-public class CategoryDto {
-    private Integer id;
-    private String name;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
-    public CategoryDto(Integer id, String name) {
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+
+public class CategoryDto implements Serializable {
+    private final Integer id;
+    @Size(max = 100)
+    @NotBlank
+    private final String name;
+    private final String description;
+    private final List<ProductDTO> products;
+
+    public CategoryDto(Integer id, String name, String description, List<ProductDTO> products) {
         this.id = id;
         this.name = name;
+        this.description = description;
+        this.products = new ArrayList<>(products);
     }
 
-    public Integer getId() {return id;}
+    public Integer getId() {
+        return id;
+    }
 
-    public void setId(Integer id) {this.id = id;}
+    public String getName() {
+        return name;
+    }
 
-    public String getName() {return name;}
+    public String getDescription() {
+        return description;
+    }
 
-    public void setName(String name) {this.name = name;}
+    public List<ProductDTO> getProducts() {
+        return products;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        CategoryDto entity = (CategoryDto) o;
+        return Objects.equals(this.id, entity.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
+
+    @Override
+    public String toString() {
+        return getClass().getSimpleName() + "(" +
+                "id = " + id + ", " +
+                "name = " + name + ", " +
+                "description = " + description + ", " +
+                "products = " + products + ")";
+    }
 }
