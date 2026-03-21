@@ -1,9 +1,13 @@
 package com.store.ecommerce.service;
 
-import com.store.ecommerce.dto.ProductDTO;
+import com.store.ecommerce.dto.ProductDto;
 
 import java.util.List;
 
 public interface ProductService {
-    List<ProductDTO> getAllProducts();
+    List<ProductDto> getAllProducts();
+    void addProduct(ProductDto dto);
+    void updateProduct(ProductDto dto);
+    ProductDto getProductById(Integer id);
+    void deleteProduct(Integer id);
 }

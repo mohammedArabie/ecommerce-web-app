@@ -2,17 +2,17 @@ package com.store.ecommerce.dto;
 
 import java.math.BigDecimal;
 
-public class ProductDTO {
+public class ProductDto {
     private Integer id;
     private String name;
     private String description;
     private String imageURL;
     private BigDecimal price;
 
-    public ProductDTO() {
+    public ProductDto() {
     }
 
-    public ProductDTO(Integer id, String name, String description, String imageURL,BigDecimal price) {
+    public ProductDto(Integer id, String name, String description, String imageURL, BigDecimal price) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -59,4 +59,5 @@ public class ProductDTO {
     public void setPrice(BigDecimal price) {
         this.price = price;
     }
+
 }

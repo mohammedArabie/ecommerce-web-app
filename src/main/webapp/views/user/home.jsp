@@ -57,23 +57,37 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
 
         <c:forEach items="${products}" var="product">
-            <div class="bg-white shadow-lg rounded-xl p-6 text-center hover:shadow-xl transition">
-                <img src="${pageContext.request.contextPath}/images/${product.imageURL}"
-                     class="w-48 mx-auto mb-4"
-                     alt="${product.name}">
+            <div class="bg-white shadow-lg rounded-xl p-6 text-center hover:shadow-xl transition flex flex-col h-[350px]">
 
-                <h3 class="font-semibold text-lg">${product.name}</h3>
+                <!-- Image -->
+                <div class="h-40 flex items-center justify-center">
+                    <img src="${pageContext.request.contextPath}/uploads/${product.imageURL}"
+                         class="h-full object-contain"
+                         alt="${product.name}">
+                </div>
 
-                <p class="text-orange-600 font-bold mt-2">$${product.price}</p>
+                <!-- Title -->
+                <h3 class="font-semibold text-lg mt-3 line-clamp-2">
+                        ${product.name}
+                </h3>
 
-                <button onclick="addToCart(${product.id})"
-                        class="mt-4 bg-orange-600 text-white px-5 py-2 rounded-lg hover:bg-orange-700 transition">
-                    Add to Cart
-                </button>
+                <!-- Price -->
+                <p class="text-orange-600 font-bold mt-2">
+                    $${product.price}
+                </p>
+
+                <!-- Button (pushed to bottom) -->
+                <div class="mt-auto">
+                    <button onclick="addToCart(${product.id})"
+                            class="mt-4 bg-orange-600 text-white px-5 py-2 rounded-lg hover:bg-orange-700 transition">
+                        Add to Cart
+                    </button>
+                </div>
+
             </div>
         </c:forEach>
-    </div>
 
+    </div>
       <div class="flex justify-center my-8">
 
         <button class="border-2 border-orange-700 text-orange-700 px-6 py-3 rounded-lg hover:bg-orange-700 hover:text-white transition">

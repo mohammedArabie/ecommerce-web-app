@@ -1,7 +1,7 @@
 package com.store.ecommerce.controller;
 
 import com.store.ecommerce.context.ApplicationContext;
-import com.store.ecommerce.dto.ProductDTO;
+import com.store.ecommerce.dto.ProductDto;
 import com.store.ecommerce.service.ProductService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -27,7 +27,7 @@ public class HomeServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        List<ProductDTO> products = productService.getAllProducts();
+        List<ProductDto> products = productService.getAllProducts();
         request.setAttribute("products", products);
         request.getRequestDispatcher("/views/user/home.jsp").forward(request, response);
     }
