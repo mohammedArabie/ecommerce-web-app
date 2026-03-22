@@ -8,8 +8,12 @@ import com.store.ecommerce.persistence.transaction.JpaTransactionManager;
 import com.store.ecommerce.persistence.transaction.TransactionManager;
 import com.store.ecommerce.repository.*;
 import com.store.ecommerce.repository.impl.*;
+import com.store.ecommerce.service.CartService;
+import com.store.ecommerce.service.OrderService;
 import com.store.ecommerce.service.ProductService;
 import com.store.ecommerce.service.UserService;
+import com.store.ecommerce.service.impl.CartServiceImpl;
+import com.store.ecommerce.service.impl.OrderServiceImpl;
 import com.store.ecommerce.service.impl.ProductServiceImpl;
 import com.store.ecommerce.service.impl.UserServiceImpl;
 import jakarta.persistence.EntityManagerFactory;
@@ -20,14 +24,15 @@ import java.util.concurrent.ConcurrentHashMap;
 public class ApplicationContext {
     private static volatile ApplicationContext Instance;
 
-    private final Map<Class<?>, Object>  diContainer = new ConcurrentHashMap<>();
+    private final Map<Class<?>, Object> diContainer = new ConcurrentHashMap<>();
 
     private boolean isInitialized = false;
 
-    private ApplicationContext(){}
+    private ApplicationContext() {
+    }
 
-    public synchronized  void initialize(){
-        if(isInitialized)
+    public synchronized void initialize() {
+        if (isInitialized)
             return;
         EntityManagerFactory factoryProvider = EntityManagerFactoryProvider
                 .getInstance()
@@ -55,26 +60,31 @@ public class ApplicationContext {
 
         UserService userService = new UserServiceImpl(userRepository, transactionManager);
         ProductService productService = new ProductServiceImpl(productRepository, transactionManager);
+        CartService cartService = new CartServiceImpl(cartItemRepository, productRepository,
+                userRepository, transactionManager);
+        OrderService orderService = new OrderServiceImpl(orderRepository, cartItemRepository, userRepository, transactionManager);
         diContainer.put(UserService.class, userService);
         diContainer.put(ProductService.class, productService);
+        diContainer.put(CartService.class, cartService);
+        diContainer.put(OrderService.class, orderService);
         isInitialized = true;
     }
 
-    public synchronized void shutdown(){
-        if(!isInitialized) return;
+    public synchronized void shutdown() {
+        if (!isInitialized) return;
 
         EntityManagerFactory factory = EntityManagerFactoryProvider.getInstance().getEntityManagerFactory();
-        if(factory != null && factory.isOpen()){
+        if (factory != null && factory.isOpen()) {
             factory.close();
         }
         diContainer.clear();
         isInitialized = false;
     }
 
-    public static ApplicationContext getInstance(){
-        if(Instance == null){
-            synchronized (ApplicationContext.class){
-                if(Instance == null){
+    public static ApplicationContext getInstance() {
+        if (Instance == null) {
+            synchronized (ApplicationContext.class) {
+                if (Instance == null) {
                     Instance = new ApplicationContext();
                 }
             }
@@ -82,10 +92,10 @@ public class ApplicationContext {
         return Instance;
     }
 
-    public <T> T getBean(Class<T> T){
-        if(!isInitialized) throw new RuntimeException("ApplicationContext need to be initialized first");
+    public <T> T getBean(Class<T> T) {
+        if (!isInitialized) throw new RuntimeException("ApplicationContext need to be initialized first");
         Object obj = diContainer.get(T);
-        if(obj == null){
+        if (obj == null) {
             throw new RuntimeException("wrong class");
         }
         return T.cast(obj);

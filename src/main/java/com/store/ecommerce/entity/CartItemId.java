@@ -19,6 +19,14 @@ public class CartItemId implements Serializable {
     @Column(name = "product_id", nullable = false)
     private Integer productId;
 
+    public CartItemId() {
+    }
+
+    public CartItemId(Integer userId, Integer productId) {
+        this.userId = userId;
+        this.productId = productId;
+    }
+
     public Integer getUserId() {
         return userId;
     }
