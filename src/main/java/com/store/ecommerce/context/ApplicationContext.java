@@ -1,11 +1,9 @@
 package com.store.ecommerce.context;
 
 import com.google.gson.Gson;
-import com.store.ecommerce.persistence.EntityManagerContext;
-import com.store.ecommerce.persistence.ThreadLocalEntityManagerContext;
+import com.store.ecommerce.persistence.*;
 import com.store.ecommerce.persistence.provider.EntityManagerFactoryProvider;
-import com.store.ecommerce.persistence.transaction.JpaTransactionManager;
-import com.store.ecommerce.persistence.transaction.TransactionManager;
+import com.store.ecommerce.persistence.transaction.*;
 import com.store.ecommerce.repository.*;
 import com.store.ecommerce.repository.impl.*;
 import com.store.ecommerce.service.CartService;
@@ -16,6 +14,9 @@ import com.store.ecommerce.service.impl.CartServiceImpl;
 import com.store.ecommerce.service.impl.OrderServiceImpl;
 import com.store.ecommerce.service.impl.ProductServiceImpl;
 import com.store.ecommerce.service.impl.UserServiceImpl;
+import com.store.ecommerce.service.impl.*;
+import com.store.ecommerce.service.*;
+
 import jakarta.persistence.EntityManagerFactory;
 
 import java.util.Map;
@@ -71,12 +72,23 @@ public class ApplicationContext {
     }
 
     public synchronized void shutdown() {
-        if (!isInitialized) return;
-
-        EntityManagerFactory factory = EntityManagerFactoryProvider.getInstance().getEntityManagerFactory();
-        if (factory != null && factory.isOpen()) {
-            factory.close();
+        try {
+            EntityManagerFactory factory = EntityManagerFactoryProvider.getInstance().getEntityManagerFactory();
+            if (factory != null && factory.isOpen()) {
+                factory.close();
+                System.out.println("Hibernate EntityManagerFactory closed safely.");
+            }
+        } catch (Exception e) {
+            System.err.println("Error closing EntityManagerFactory: " + e.getMessage());
         }
+
+        try {
+            com.mysql.cj.jdbc.AbandonedConnectionCleanupThread.checkedShutdown();
+            System.out.println("MySQL connection cleanup thread stopped safely.");
+        } catch (Exception e) {
+            System.err.println("Error shutting down MySQL thread: " + e.getMessage());
+        }
+
         diContainer.clear();
         isInitialized = false;
     }
