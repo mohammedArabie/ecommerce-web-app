@@ -14,11 +14,11 @@
             </div>
 
             <div class="hidden md:flex items-center space-x-10 text-black font-medium">
-                <a href="shop.jsp" class="hover:text-orange-200 transition duration-300">
+                <a href="shop" class="hover:text-orange-200 transition duration-300">
                     Shop
                 </a>
 
-                <a href="about.jsp" class="hover:text-orange-200 transition duration-300">
+                <a href="about" class="hover:text-orange-200 transition duration-300">
                     About
                 </a>
             </div>
@@ -83,9 +83,9 @@
         <!-- Mobile menu -->
         <div id="mobile-menu" class="hidden bg-grey-800 md:hidden">
             <nav class="px-4 pt-2 pb-4 space-y-1">
-                <a href="shop.jsp"
+                <a href="shop"
                    class="block px-3 py-2 rounded-md text-black hover:bg-orange-500 hover:text-white font-medium">Shop</a>
-                <a href="about.jsp"
+                <a href="about"
                    class="block px-3 py-2 rounded-md text-black hover:bg-orange-500 hover:text-white font-medium">About</a>
 
                 <c:choose>
