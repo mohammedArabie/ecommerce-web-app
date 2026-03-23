@@ -40,7 +40,7 @@ public class CheckoutServlet extends HttpServlet {
         request.setAttribute("cartItems", summary.getItems());
         request.setAttribute("itemCount", summary.getItemCount());
         request.setAttribute("subtotal", summary.getSubtotal());
-        request.setAttribute("shipping", summary.getShipping() == 0 ? "Free" : summary.getShipping());
+        request.setAttribute("shipping", summary.getShipping());
         request.setAttribute("tax", summary.getTax());
         request.setAttribute("total", summary.getTotal());
 

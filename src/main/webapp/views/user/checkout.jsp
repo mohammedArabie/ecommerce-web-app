@@ -76,11 +76,12 @@
         }
     </style>
 </head>
-<body class="bg-gray-50 min-h-screen text-gray-800">
+<body class="bg-gray-50 min-h-screen text-gray-800 flex flex-col">
+<div>
+    <%@ include file="../common/navbar.jsp" %>
+</div>
 
-<%@ include file="../common/navbar.jsp" %>
-
-<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1">
 
     <!-- Heading -->
     <div class="mb-8 fade-up">
@@ -88,7 +89,6 @@
         <p class="text-gray-500 text-sm mt-1">Review your order and confirm</p>
     </div>
 
-    <!-- Error banner -->
     <c:if test="${not empty errorMessage}">
         <div class="mb-6 bg-red-50 border border-red-200 text-red-700 px-5 py-4 rounded-xl fade-up">
                 ${errorMessage}
@@ -210,8 +210,8 @@
 
     </div>
 </main>
-
-<%@ include file="../common/footer.jsp" %>
-
+<div>
+    <%@ include file="../common/footer.jsp" %>
+</div>
 </body>
 </html>
