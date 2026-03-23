@@ -1,7 +1,7 @@
 package com.store.ecommerce.controller;
 
 import com.store.ecommerce.context.ApplicationContext;
-import com.store.ecommerce.dto.ProductDto;
+import com.store.ecommerce.dto.ProductDTO;
 import com.store.ecommerce.service.ProductService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
@@ -14,66 +14,85 @@ import jakarta.servlet.http.Part;
 import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.nio.file.Paths;
+import java.util.UUID;
 
 @MultipartConfig
 @WebServlet("/edit")
 public class EditProductServlet extends HttpServlet {
 
-    private static final String UPLOAD_DIR = "C:/ecommerce-uploads/";
-
     private ProductService productService;
 
     @Override
-    public void init() {
+    public void init() throws ServletException {
         productService = ApplicationContext.getInstance().getBean(ProductService.class);
-
-        File dir = new File(UPLOAD_DIR);
-        if (!dir.exists()) dir.mkdirs();
     }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-
-        int id = Integer.parseInt(req.getParameter("id"));
-        ProductDto product = productService.getProductById(id);
-        req.setAttribute("product", product);
-        req.getRequestDispatcher("/views/admin/edit-product.jsp").forward(req, resp);
+        try {
+            int id = Integer.parseInt(req.getParameter("id"));
+            ProductDTO product = productService.getProductById(id);
+            req.setAttribute("product", product);
+            req.getRequestDispatcher("/views/admin/edit-product.jsp").forward(req, resp);
+        } catch (NumberFormatException e) {
+            resp.sendRedirect(req.getContextPath() + "/product?error=invalid-id");
+        }
     }
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
 
-        Integer id          = Integer.parseInt(req.getParameter("id"));
-        String name         = req.getParameter("name");
-        String description  = req.getParameter("description");
-        BigDecimal price    = new BigDecimal(req.getParameter("price"));
+        int id = Integer.parseInt(req.getParameter("id"));
+        String name = req.getParameter("name");
+        String description = req.getParameter("description");
+        BigDecimal price;
 
-        ProductDto existing = productService.getProductById(id);
-        String imagePath    = existing.getImageURL();
+        try {
+            price = new BigDecimal(req.getParameter("price"));
+        } catch (NumberFormatException e) {
+            resp.sendRedirect(req.getContextPath() + "/edit-product?id=" + id + "&error=invalid-price");
+            return;
+        }
+
+        ProductDTO existingProduct = productService.getProductById(id);
+        String imagePathToStore = existingProduct.getImageURL();
 
         Part filePart = req.getPart("imageFile");
 
         if (filePart != null && filePart.getSize() > 0) {
-
             if (!filePart.getContentType().startsWith("image/")) {
-                req.setAttribute("product", existing);
+                req.setAttribute("product", existingProduct);
                 req.setAttribute("error", "Only image files are allowed.");
                 req.getRequestDispatcher("/views/admin/edit-product.jsp").forward(req, resp);
                 return;
             }
 
-            String newFileName = System.currentTimeMillis() + "_" + filePart.getSubmittedFileName();
-            filePart.write(UPLOAD_DIR + newFileName);
+            String uploadDir = getUploadDir();
+            File uploadFolder = new File(uploadDir);
+            if (!uploadFolder.exists()) uploadFolder.mkdirs();
 
-            imagePath = newFileName;
+            String originalName = Paths.get(filePart.getSubmittedFileName()).getFileName().toString();
+            String extension = originalName.contains(".") ? originalName.substring(originalName.lastIndexOf(".")) : ".jpg";
+            String fileName = UUID.randomUUID().toString() + extension;
+
+            filePart.write(uploadDir + File.separator + fileName);
+
+            imagePathToStore = "/images/products/" + fileName;
+
         }
 
-        ProductDto updated = new ProductDto(id, name, description, imagePath, price);
-        productService.updateProduct(updated);
+        ProductDTO updatedProduct = new ProductDTO(id, name, description, imagePathToStore, price);
+        productService.updateProduct(updatedProduct);
 
         resp.sendRedirect(req.getContextPath() + "/product");
     }
-}
 
+    private String getUploadDir() {
+        return System.getProperty("catalina.home")
+                + File.separator + "uploads"
+                + File.separator + "products";
+    }
+}

@@ -59,12 +59,12 @@
 
                     <c:otherwise>
                     <div class="hidden md:flex items-center space-x-4">
-                        <a href="login.jsp"
+                        <a href="${pageContext.request.contextPath}/login"
                            class="text-black font-medium hover:text-orange-200 transition duration-300">
                             Sign In
                         </a>
 
-                        <a href="signup.jsp"
+                        <a href="${pageContext.request.contextPath}/signup"
                            class="bg-orange text-white-800 px-4 py-1 rounded-lg font-medium hover:bg-orange-100 transition duration-300">
                             Sign Up
                         </a>
@@ -90,8 +90,8 @@
                       <a href="logout" class="block px-3 py-2 rounded-md bg-orange-500 text-black font-medium hover:bg-orange-600">Logout</a>
                   </c:when>
                   <c:otherwise>
-                      <a href="signin.jsp" class="block px-3 py-2 rounded-md text-black hover:bg-orange-500 font-medium">Sign In</a>
-                      <a href="signup.jsp" class="block px-3 py-2 rounded-md bg-orange-500 text-black font-medium hover:bg-orange-600">Sign Up</a>
+                      <a href="${pageContext.request.contextPath}/views/user/login.jsp" class="block px-3 py-2 rounded-md text-black hover:bg-orange-500 font-medium">Sign In</a>
+                      <a href="${pageContext.request.contextPath}/views/user/signup.jsp" class="block px-3 py-2 rounded-md bg-orange-500 text-black font-medium hover:bg-orange-600">Sign Up</a>
                   </c:otherwise>
               </c:choose>
           </nav>

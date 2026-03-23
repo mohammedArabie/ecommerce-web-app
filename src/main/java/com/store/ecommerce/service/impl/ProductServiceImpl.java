@@ -1,16 +1,13 @@
 package com.store.ecommerce.service.impl;
 
 import com.store.ecommerce.dto.CategoryDto;
-import com.store.ecommerce.dto.ProductDto;
+import com.store.ecommerce.dto.ProductDTO;
 import com.store.ecommerce.entity.Category;
 import com.store.ecommerce.entity.Product;
 import com.store.ecommerce.persistence.transaction.TransactionManager;
 import com.store.ecommerce.repository.ProductRepository;
 import com.store.ecommerce.service.ProductService;
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
 import java.util.List;
 
 public class ProductServiceImpl implements ProductService {
@@ -22,7 +19,7 @@ public class ProductServiceImpl implements ProductService {
         this.transactionManager = transactionManager;
     }
     @Override
-    public List<ProductDto> getAllProducts() {
+    public List<ProductDTO> getAllProducts() {
         return transactionManager.executeReadOnly(() -> {
             List<Product> products = productRepository.findAll();
 
@@ -33,7 +30,7 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public void addProduct(ProductDto dto) {
+    public void addProduct(ProductDTO dto) {
         transactionManager.execute(() -> {
             Product product = new Product();
             product.setName(dto.getName());
@@ -48,7 +45,7 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public void updateProduct(ProductDto dto) {
+    public void updateProduct(ProductDTO dto) {
         transactionManager.execute(() -> {
             Product product = productRepository.findById(dto.getId());
             product.setName(dto.getName());
@@ -67,7 +64,7 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public ProductDto getProductById(Integer id) {
+    public ProductDTO getProductById(Integer id) {
         return transactionManager.executeReadOnly(() -> {
             Product product = productRepository.findById(id);
             if (product == null) {
@@ -77,22 +74,13 @@ public class ProductServiceImpl implements ProductService {
         });
     }
 
-    private ProductDto mapToCardDto(Product product) {
-        return new ProductDto(
+    private ProductDTO mapToCardDto(Product product) {
+        return new ProductDTO(
                 product.getId(),
                 product.getName(),
                 product.getDescription(),
                 product.getImageUrl(),
                 product.getPrice()
-        );
-    }
-
-    private CategoryDto mapToCategoryDto(Category category) {
-        if (category == null) return null;
-
-        return new CategoryDto(
-                category.getId(),
-                category.getName()
         );
     }
 }

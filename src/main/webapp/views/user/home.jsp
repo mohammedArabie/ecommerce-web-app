@@ -61,7 +61,7 @@
 
                 <!-- Image -->
                 <div class="h-40 flex items-center justify-center">
-                    <img src="${pageContext.request.contextPath}/uploads/${product.imageURL}"
+                    <img src="${pageContext.request.contextPath}${product.imageURL}"
                          class="h-full object-contain"
                          alt="${product.name}">
                 </div>

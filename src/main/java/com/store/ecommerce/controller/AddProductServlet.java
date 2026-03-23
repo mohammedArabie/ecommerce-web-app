@@ -1,7 +1,7 @@
 package com.store.ecommerce.controller;
 
 import com.store.ecommerce.context.ApplicationContext;
-import com.store.ecommerce.dto.ProductDto;
+import com.store.ecommerce.dto.ProductDTO;
 import com.store.ecommerce.service.ProductService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
@@ -14,12 +14,12 @@ import jakarta.servlet.http.Part;
 import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.nio.file.Paths;
+import java.util.UUID;
 
 @MultipartConfig
 @WebServlet("/add-product")
 public class AddProductServlet extends HttpServlet {
-
-    private static final String UPLOAD_DIR = "C:/ecommerce-uploads/";
 
     private ProductService productService;
 
@@ -31,6 +31,7 @@ public class AddProductServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
+        req.setAttribute("products", productService.getAllProducts());
         req.getRequestDispatcher("/views/admin/add-product.jsp").forward(req, resp);
     }
 
@@ -40,36 +41,41 @@ public class AddProductServlet extends HttpServlet {
 
         String name = req.getParameter("name");
         String description = req.getParameter("description");
-        BigDecimal price = new BigDecimal(req.getParameter("price"));
+
+        BigDecimal price;
+        try {
+            price = new BigDecimal(req.getParameter("price"));
+        } catch (NumberFormatException e) {
+            resp.sendRedirect(req.getContextPath() + "/add-product?error=invalid-price");
+            return;
+        }
+
+        String newImagePath=null;
         Part filePart = req.getPart("imageFile");
-        String fileName = filePart.getSubmittedFileName();
 
-        if (fileName == null || fileName.isBlank() || filePart.getSize() == 0) {
-            resp.sendRedirect(req.getContextPath() + "/add-product?error=no-image");
-            return;
+        if (filePart != null && filePart.getSize() > 0) {
+            String uploadDir = getUploadDir();
+            File uploadFolder = new File(uploadDir);
+            if (!uploadFolder.exists()) uploadFolder.mkdirs();
+
+            String originalName = Paths.get(filePart.getSubmittedFileName()).getFileName().toString();
+
+            String extension = originalName.contains(".") ? originalName.substring(originalName.lastIndexOf(".")) : ".jpg";
+            String fileName = UUID.randomUUID().toString() + extension;
+
+            filePart.write(uploadDir + File.separator + fileName);
+
+            newImagePath ="/images/products/"+ fileName;
         }
-        if (!filePart.getContentType().startsWith("image/")) {
-            resp.sendRedirect(req.getContextPath() + "/add-product?error=not-image");
-            return;
-        }
-
-        String uploadPath = getServletContext().getRealPath("/uploads");
-        File uploadDir = new File(UPLOAD_DIR);
-        if (!uploadDir.exists()) uploadDir.mkdirs();
-
-        String newFileName = System.currentTimeMillis() + "_" + fileName;
-        filePart.write(uploadPath + File.separator + newFileName);
-
-        File savedFile = new File(uploadPath + File.separator + newFileName);
-        if (!savedFile.exists()) {
-            req.setAttribute("error", "File failed to save. Try again.");
-            req.getRequestDispatcher("/views/admin/add-product.jsp").forward(req, resp);
-            return;
-        }
-
-        ProductDto productDto = new ProductDto(null, name, description, newFileName, price);
+        ProductDTO productDto = new ProductDTO(null, name, description, newImagePath, price);
         productService.addProduct(productDto);
 
         resp.sendRedirect(req.getContextPath() + "/product");
+    }
+
+    private String getUploadDir() {
+        return System.getProperty("catalina.home")
+                + File.separator + "uploads"
+                + File.separator + "products";
     }
 }

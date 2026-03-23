@@ -14,7 +14,7 @@
 <div class="flex min-h-screen">
 
     <!-- Sidebar -->
-    <%@ include file="../common/sidebar.jsp" %>
+    <%@ include file="sidebar.jsp" %>
 
     <!-- Main -->
     <main class="flex-1 p-6">

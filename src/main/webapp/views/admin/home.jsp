@@ -8,7 +8,7 @@
 <body class="bg-orange-90 font-sans">
 
 <div class="flex h-screen">
-    <%@ include file="../common/sidebar.jsp" %>
+    <%@ include file="sidebar.jsp" %>
 
     <button onclick="toggleSidebar()"
             class="md:hidden fixed top-4 left-4 z-50 bg-orange-800 text-white p-2 rounded-lg shadow-lg">

@@ -24,8 +24,8 @@
         <h2 class="text-xl font-bold mb-10 mt-8 md:mt-0">Sunglaze</h2>
 
         <nav class="space-y-4">
-            <a href="../admin/home.jsp" class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Home</a>
-            <a href="../admin/product.jsp" class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Products</a>
+            <a href="home.jsp" class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Home</a>
+            <a href="${pageContext.request.contextPath}/product" class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Products</a>
             <a href="#" class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Customers</a>
             <a href="#" class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Orders</a>
             <a href="#" class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Categories</a>
