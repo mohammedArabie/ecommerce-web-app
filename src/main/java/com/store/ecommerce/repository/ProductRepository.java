@@ -2,6 +2,7 @@ package com.store.ecommerce.repository;
 
 import com.store.ecommerce.entity.Product;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface ProductRepository extends FullRepository<Product, Integer> {
@@ -14,4 +15,5 @@ public interface ProductRepository extends FullRepository<Product, Integer> {
     List<Product> findByAvailable(Boolean available);
 
     List<Product> findAllOrderByPrice(boolean ascending);
+    BigDecimal findMaxPrice();
 }
