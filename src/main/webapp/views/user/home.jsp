@@ -40,7 +40,7 @@
 
         <!-- right image -->
         <div class="md:w-1/2 mt-10 md:mt-0 flex justify-center">
-            <img src="images/sunglasses.png"
+            <img src="${pageContext.request.contextPath}/images/sunglasses.png"
                  alt="Sunglasses"
                  class="w-80 drop-shadow-2xl">
         </div>
@@ -86,8 +86,8 @@
 
             </div>
         </c:forEach>
-
     </div>
+
       <div class="flex justify-center my-8">
 
         <button class="border-2 border-orange-700 text-orange-700 px-6 py-3 rounded-lg hover:bg-orange-700 hover:text-white transition">
