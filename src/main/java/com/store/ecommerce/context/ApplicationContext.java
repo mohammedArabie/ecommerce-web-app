@@ -64,10 +64,13 @@ public class ApplicationContext {
         CartService cartService = new CartServiceImpl(cartItemRepository, productRepository,
                 userRepository, transactionManager);
         OrderService orderService = new OrderServiceImpl(orderRepository, cartItemRepository, userRepository, transactionManager);
+        CategoryService categoryService = new CategoryServiceImpl(categoryRepository, transactionManager);
+
         diContainer.put(UserService.class, userService);
         diContainer.put(ProductService.class, productService);
         diContainer.put(CartService.class, cartService);
         diContainer.put(OrderService.class, orderService);
+        diContainer.put(CategoryService.class, categoryService);
         isInitialized = true;
     }
 
