@@ -198,7 +198,7 @@
 
                         <!-- Product image -->
                         <div class="w-24 h-24 bg-gray-100 rounded-lg overflow-hidden shrink-0">
-                            <img src="${pageContext.request.contextPath}/images/${item.imageUrl}"
+                            <img src="${pageContext.request.contextPath}/images/products/${item.imageUrl}"
                                  alt="${item.name}"
                                  class="w-full h-full object-cover"
                                  onerror="this.src='https://placehold.co/96x96/8B2500/white?text=IMG'">
