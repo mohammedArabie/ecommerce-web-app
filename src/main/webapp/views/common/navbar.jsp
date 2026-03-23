@@ -47,7 +47,7 @@
                 <c:choose>
 
                     <c:when test="${not empty sessionScope.user}">
-                        <div class="flex items-center space-x-4 text-orange font-medium">
+                        <div class="items-center space-x-4 font-medium hidden md:flex">
                             <span>
                                 Hello, ${sessionScope.user.firstName}
                             </span>
@@ -90,6 +90,7 @@
 
                 <c:choose>
                     <c:when test="${not empty sessionScope.user}">
+
                         <span class="block px-3 py-2 text-orange-500 font-medium">Hello, ${sessionScope.user.firstName}</span>
                         <a href="logout"
                            class="block px-3 py-2 rounded-md bg-orange-500 text-black font-medium hover:bg-orange-600">Logout</a>

@@ -143,7 +143,7 @@
         }
     </style>
 </head>
-<body class="bg-gray-50 min-h-screen text-gray-800">
+<body class="bg-gray-50 min-h-screen text-gray-800 flex flex-col">
 
 <%@ include file="../common/navbar.jsp" %>
 
@@ -153,7 +153,7 @@
     <span id="toast-text"></span>
 </div>
 
-<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+<main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-1">
 
     <!-- Page heading -->
     <div class="mb-8 fade-up">
@@ -324,7 +324,6 @@
     </c:if>
 
 </main>
-
 <%@ include file="../common/footer.jsp" %>
 
 <script>
