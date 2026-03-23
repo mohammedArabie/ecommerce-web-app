@@ -57,19 +57,26 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
 
         <c:forEach items="${products}" var="product">
-            <div class="bg-white shadow-lg rounded-xl p-6 text-center hover:shadow-xl transition">
-                <img src="${pageContext.request.contextPath}/images/products/${product.imageURL}"
-                     class="w-48 mx-auto mb-4"
-                     alt="${product.name}">
+            <div class="bg-white shadow-lg rounded-xl p-6 text-center hover:shadow-xl transition flex flex-col h-full">
+
+                <div class="w-full mb-4 flex items-center justify-center overflow-hidden rounded-lg bg-gray-50"
+                     style="height: 240px;">
+                    <img src="${pageContext.request.contextPath}/images/products/${product.imageURL}"
+                         alt="${product.name}"
+                         class="w-full h-full mix-blend-multiply"
+                         style="object-fit: contain;">
+                </div>
 
                 <h3 class="font-semibold text-lg">${product.name}</h3>
 
-                <p class="text-orange-600 font-bold mt-2">$${product.price}</p>
+                <div class="mt-auto">
+                    <p class="text-orange-600 font-bold mt-2">$${product.price}</p>
+                    <button onclick="addToCart(${product.id})"
+                            class="mt-4 w-full bg-orange-600 text-white px-5 py-2 rounded-lg hover:bg-orange-700 transition">
+                        Add to Cart
+                    </button>
+                </div>
 
-                <button onclick="addToCart(${product.id})"
-                        class="mt-4 bg-orange-600 text-white px-5 py-2 rounded-lg hover:bg-orange-700 transition">
-                    Add to Cart
-                </button>
             </div>
         </c:forEach>
     </div>
