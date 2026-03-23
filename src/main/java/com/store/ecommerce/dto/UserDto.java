@@ -3,6 +3,8 @@ package com.store.ecommerce.dto;
 import com.store.ecommerce.entity.enums.UserRole;
 
 import java.io.Serializable;
+import java.time.LocalDate;
+import java.util.List;
 import java.util.Objects;
 
 public class UserDto implements Serializable {
@@ -12,14 +14,19 @@ public class UserDto implements Serializable {
     private final String phone;
     private final UserRole role;
     private final Integer id;
+    private final LocalDate createdAt;
+    private final String email;
+    private List<OrderDto> orders;
 
-    public UserDto(String firstName, String lastName, String address, String phone, UserRole role, Integer id) {
+    public UserDto(String firstName, String lastName, String address, String phone, UserRole role, Integer id, LocalDate createdAt, String email) {
         this.firstName = firstName;
         this.lastName = lastName;
         this.address = address;
         this.phone = phone;
         this.role = role;
         this.id = id;
+        this.createdAt = createdAt;
+        this.email = email;
     }
 
     public String getFirstName() {
@@ -47,6 +54,22 @@ public class UserDto implements Serializable {
     }
 
     public String getName(){return this.firstName + " " + this.lastName;}
+
+    public LocalDate getCreatedAt() {
+        return createdAt;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public List<OrderDto> getOrders() {
+        return orders;
+    }
+
+    public void setOrders(List<OrderDto> orders) {
+        this.orders = orders;
+    }
 
     @Override
     public boolean equals(Object o) {
