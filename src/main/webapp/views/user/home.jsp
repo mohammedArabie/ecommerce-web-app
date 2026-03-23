@@ -40,7 +40,7 @@
 
         <!-- right image -->
         <div class="md:w-1/2 mt-10 md:mt-0 flex justify-center">
-            <img src="images/sunglasses.png"
+            <img src="${pageContext.request.contextPath}/images/sunglasses.png"
                  alt="Sunglasses"
                  class="w-80 drop-shadow-2xl">
         </div>
@@ -58,7 +58,7 @@
 
         <c:forEach items="${products}" var="product">
             <div class="bg-white shadow-lg rounded-xl p-6 text-center hover:shadow-xl transition">
-                <img src="${pageContext.request.contextPath}/images/${product.imageURL}"
+                <img src="${pageContext.request.contextPath}/images/products/${product.imageURL}"
                      class="w-48 mx-auto mb-4"
                      alt="${product.name}">
 
