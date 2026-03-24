@@ -24,7 +24,8 @@
         <c:forEach var="product" items="${products}">
             <div class="bg-white rounded-lg shadow hover:shadow-lg transition duration-300 overflow-hidden">
                 <div class="h-40 w-full bg-gray-200 flex items-center justify-center overflow-hidden">
-                    <img src="${pageContext.request.contextPath}${product.imageURL}" alt="${product.name}" class="object-cover h-full w-full">
+                    <img src="${pageContext.request.contextPath}${product.imageURL}" alt="${product.name}"
+                         class="object-cover h-full w-full">
                 </div>
 
                 <div class="p-4">

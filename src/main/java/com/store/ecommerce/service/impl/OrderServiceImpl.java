@@ -129,7 +129,6 @@ public class OrderServiceImpl implements OrderService {
         });
     }
 
-    // private helper — replaces the inline mapping scattered above
     private OrderDto mapToOrderDto(Order order) {
         UserDto userDto = order.getUser() != null
                 ? new UserDto(order.getUser().getUserId(), order.getUser().getEmail())

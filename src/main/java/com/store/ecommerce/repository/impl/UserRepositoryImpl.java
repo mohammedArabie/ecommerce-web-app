@@ -30,4 +30,10 @@ public class UserRepositoryImpl extends FullRepositoryImpl<User, Integer>
                 .setParameter("role", userRole)
                 .getResultList();
     }
+
+    @Override
+    public Long countAllUsers() {
+        String jpql = "SELECT COUNT(u) FROM User u";
+        return em().createQuery(jpql, Long.class).getSingleResult();
+    }
 }

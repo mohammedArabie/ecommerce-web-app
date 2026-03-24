@@ -10,4 +10,10 @@ public interface OrderRepository extends FullRepository<Order, Integer> {
     List<Order> findAllOrders();
 
     List<Order> findByUserEmail(String email);
+
+    Double getTotalSales();
+
+    Long countTotalOrders();
+
+    List<Object[]> getSalesPerformance();
 }

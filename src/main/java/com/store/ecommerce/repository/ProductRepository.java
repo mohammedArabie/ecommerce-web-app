@@ -15,5 +15,6 @@ public interface ProductRepository extends FullRepository<Product, Integer> {
     List<Product> findByAvailable(Boolean available);
 
     List<Product> findAllOrderByPrice(boolean ascending);
+
     BigDecimal findMaxPrice();
 }

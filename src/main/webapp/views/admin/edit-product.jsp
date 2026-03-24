@@ -97,7 +97,7 @@
 
 <!-- Image Preview Script -->
 <script>
-    document.getElementById("imageInput").addEventListener("change", function(e) {
+    document.getElementById("imageInput").addEventListener("change", function (e) {
         const file = e.target.files[0];
         const preview = document.getElementById("preview");
 

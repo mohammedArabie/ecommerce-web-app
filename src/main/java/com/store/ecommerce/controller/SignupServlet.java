@@ -33,11 +33,11 @@ public class SignupServlet extends HttpServlet {
             throws ServletException, IOException {
 
         String firstName = req.getParameter("firstName");
-        String lastName  = req.getParameter("lastName");
-        String email     = req.getParameter("email");
-        String password  = req.getParameter("password");
-        String address   = req.getParameter("address");
-        String phone     = req.getParameter("phone");
+        String lastName = req.getParameter("lastName");
+        String email = req.getParameter("email");
+        String password = req.getParameter("password");
+        String address = req.getParameter("address");
+        String phone = req.getParameter("phone");
 
         UserDto user = userService.signup(firstName, lastName, email, password, address, phone);
 
@@ -49,10 +49,10 @@ public class SignupServlet extends HttpServlet {
         } else {
             req.setAttribute("errorMessage", "Email is already registered.");
             req.setAttribute("firstName", firstName);
-            req.setAttribute("lastName",  lastName);
-            req.setAttribute("email",     email);
-            req.setAttribute("address",   address);
-            req.setAttribute("phone",     phone);
+            req.setAttribute("lastName", lastName);
+            req.setAttribute("email", email);
+            req.setAttribute("address", address);
+            req.setAttribute("phone", phone);
             req.getRequestDispatcher("/views/user/signup.jsp").forward(req, resp);
         }
     }

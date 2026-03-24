@@ -12,7 +12,7 @@
 
 <div class="flex bg-white-100 min-h-screen">
 
-    <jsp:include page="sidebar.jsp" />
+    <jsp:include page="sidebar.jsp"/>
 
     <div class="flex-1 p-8">
 
@@ -22,7 +22,7 @@
 
             <div class="bg-white shadow-md rounded-lg p-6">
                 <h2 class="text-xl font-semibold text-gray-800 mb-4">Personal Information</h2>
-                <hr class="my-6 border-gray-300" />
+                <hr class="my-6 border-gray-300"/>
                 <div class="space-y-3 text-gray-700">
                     <p><span class="font-semibold">Full Name:</span> ${user.firstName} ${user.lastName}</p>
                     <p><span class="font-semibold">Email Address:</span> ${user.email}</p>
@@ -33,10 +33,11 @@
 
             <div class="bg-white shadow-md rounded-lg p-6">
                 <h2 class="text-xl font-semibold text-gray-800 mb-4">Account Information</h2>
-                <hr class="my-6 border-gray-300" />
+                <hr class="my-6 border-gray-300"/>
                 <div class="space-y-3 text-gray-700">
                     <p><span class="font-semibold">Registration Date:</span> ${user.createdAt}</p>
-                    <p><span class="font-semibold">Account Type:</span> <span class="text-blue-600 font-semibold">${user.role}</span></p>
+                    <p><span class="font-semibold">Account Type:</span> <span
+                            class="text-blue-600 font-semibold">${user.role}</span></p>
 
                 </div>
             </div>
@@ -48,18 +49,22 @@
             <table class="min-w-full divide-y divide-gray-200">
                 <thead class="bg-orange-100">
                 <tr>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Order ID</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Order
+                        ID
+                    </th>
                     <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Date</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Total</th>
-                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Status</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Total
+                    </th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">Status
+                    </th>
                 </tr>
                 </thead>
                 <tbody class="bg-white divide-y divide-gray-200">
                 <c:forEach var="order" items="${user.orders}">
                     <tr class="hover:bg-gray-50">
                         <td class="px-6 py-4">${order.id}</td>
-                        <td class="px-6 py-4">${order.date}</td>
-                        <td class="px-6 py-4">${order.total}</td>
+                        <td class="px-6 py-4">${order.createdAt}</td>
+                        <td class="px-6 py-4">${order.totalAmount}</td>
                         <td class="px-6 py-4">${order.status}</td>
                     </tr>
                 </c:forEach>
