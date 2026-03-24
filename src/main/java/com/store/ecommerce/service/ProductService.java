@@ -4,6 +4,7 @@ import com.store.ecommerce.dto.ProductDTO;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface ProductService {
@@ -16,4 +17,8 @@ public interface ProductService {
     ProductDTO getProductById(Integer id);
 
     void deleteProduct(Integer id);
+
+    List<ProductDTO> getFilteredProducts(Integer categoryId, Double minPrice, Double maxPrice, String search);
+
+    BigDecimal getMaxPrice();
 }

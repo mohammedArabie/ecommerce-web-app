@@ -17,11 +17,20 @@ public class AuthFilter implements Filter {
             throws IOException, ServletException {
 
         HttpServletRequest req = (HttpServletRequest) request;
+        HttpServletResponse resp = (HttpServletResponse) response;
         HttpSession session = req.getSession(false);
 
         if (session == null || session.getAttribute("user") == null) {
-            ((HttpServletResponse) response)
-                    .sendRedirect(req.getContextPath() + "/login");
+
+            String originalUrl = req.getRequestURI();
+            String query = req.getQueryString();
+            if (query != null) {
+                originalUrl += "?" + query;
+            }
+
+            req.getSession(true).setAttribute("redirectAfterLogin", originalUrl);
+
+            resp.sendRedirect(req.getContextPath() + "/login");
             return;
         }
 

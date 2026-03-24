@@ -2,6 +2,7 @@ package com.store.ecommerce.controller;
 
 import com.store.ecommerce.context.ApplicationContext;
 import com.store.ecommerce.dto.UserDto;
+import com.store.ecommerce.service.CartService;
 import com.store.ecommerce.service.UserService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -11,15 +12,18 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
+import java.util.Map;
 
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
 
     private UserService userService;
+    private CartService cartService;
 
     @Override
     public void init() {
         userService = ApplicationContext.getInstance().getBean(UserService.class);
+        cartService = ApplicationContext.getInstance().getBean(CartService.class);
     }
 
     @Override
@@ -32,7 +36,7 @@ public class LoginServlet extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
 
-        String email    = req.getParameter("email");
+        String email = req.getParameter("email");
         String password = req.getParameter("password");
 
         if (email == null || password == null || email.trim().isEmpty() || password.trim().isEmpty()) {
@@ -46,8 +50,25 @@ public class LoginServlet extends HttpServlet {
         if (user != null) {
             HttpSession session = req.getSession();
             session.setAttribute("user", user);
-            // TODO: cart Session
-            resp.sendRedirect(req.getContextPath() + "/home");
+            session.setAttribute("userId", user.getId());
+            session.setAttribute("role", user.getRole().name());
+
+            @SuppressWarnings("unchecked")
+            Map<Integer, Integer> sessionCart = (Map<Integer, Integer>) session.getAttribute("sessionCart");
+
+            if (sessionCart != null && !sessionCart.isEmpty()) {
+                cartService.replaceUserCartWithSession(user.getId(), sessionCart);
+                session.removeAttribute("sessionCart");
+            }
+
+            String redirectUrl = (String) session.getAttribute("redirectAfterLogin");
+
+            if (redirectUrl != null) {
+                session.removeAttribute("redirectAfterLogin");
+                resp.sendRedirect(redirectUrl);
+            } else {
+                resp.sendRedirect(req.getContextPath() + "/home");
+            }
         } else {
             req.setAttribute("errorMessage", "Invalid email or password.");
             req.getRequestDispatcher("/views/user/login.jsp").forward(req, resp);
