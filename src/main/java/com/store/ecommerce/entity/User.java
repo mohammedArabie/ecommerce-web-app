@@ -5,6 +5,8 @@ import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "users")
@@ -41,6 +43,9 @@ public class User {
     @Column(name = "created_at")
     @CreationTimestamp
     private LocalDate createdAt;
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    private List<Order> orders = new ArrayList<>();
+
 
     public User() {
     }
@@ -116,5 +121,9 @@ public class User {
     public LocalDate getCreatedAt() {
         return createdAt;
     }
+
+    public List<Order> getOrders() {return orders;}
+
+    public void setOrders(List<Order> orders) {this.orders = orders;}
 
 }

@@ -26,7 +26,7 @@
         <nav class="space-y-4">
             <a href="home.jsp" class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Home</a>
             <a href="${pageContext.request.contextPath}/product" class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Products</a>
-            <a href="#" class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Customers</a>
+            <a href="${pageContext.request.contextPath}/user" class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Customers</a>
             <a href="#" class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Orders</a>
             <a href="#" class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Categories</a>
         </nav>

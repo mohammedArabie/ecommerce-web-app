@@ -1,5 +1,6 @@
 package com.store.ecommerce.service.impl;
 
+import com.store.ecommerce.dto.OrderDto;
 import com.store.ecommerce.dto.UserDto;
 import com.store.ecommerce.entity.User;
 import com.store.ecommerce.entity.enums.UserRole;
@@ -7,6 +8,9 @@ import com.store.ecommerce.persistence.transaction.TransactionManager;
 import com.store.ecommerce.repository.UserRepository;
 import com.store.ecommerce.service.UserService;
 import org.mindrot.jbcrypt.BCrypt;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepository;
@@ -58,6 +62,42 @@ public class UserServiceImpl implements UserService {
        return toUserDto(user);
     }
 
+    @Override
+    public List<UserDto> getAllUsers() {
+        return transactionManager.executeReadOnly(() -> {
+            List<User> users = userRepository.findAll();
+
+            return users.stream()
+                    .map(UserServiceImpl::toUserDto)
+                    .toList();
+        });
+    }
+
+    @Override
+    public UserDto getUserById(Integer id) {
+        return transactionManager.executeReadOnly(() -> {
+            User user = userRepository.findById(id);
+            if(user == null) return null;
+            UserDto dto = UserServiceImpl.toUserDto(user);
+
+            if (user.getOrders() != null) {
+                List<OrderDto> orderDtos = user.getOrders().stream()
+                        .map(order -> new OrderDto(
+                                order.getId(),
+                                null,
+                                order.getTotalAmount(),
+                                order.getStatus(),
+                                order.getCreatedAt(),
+                                new ArrayList<>()
+                        ))
+                        .toList();
+                dto.setOrders(orderDtos);
+            }
+
+            return dto;
+        });
+    }
+
     public static UserDto toUserDto(User entity){
         UserDto dto = new UserDto(
                 entity.getFirstName(),
@@ -65,7 +105,9 @@ public class UserServiceImpl implements UserService {
                 entity.getAddress(),
                 entity.getPhone(),
                 entity.getRole(),
-                entity.getUserId()
+                entity.getUserId(),
+                entity.getCreatedAt(),
+                entity.getEmail()
         );
 
         return dto;
