@@ -1,9 +1,11 @@
 package com.store.ecommerce.service.impl;
 
-import com.store.ecommerce.entity.CartItem;
-import com.store.ecommerce.entity.Order;
-import com.store.ecommerce.entity.OrderItem;
-import com.store.ecommerce.entity.User;
+import com.store.ecommerce.dto.OrderDto;
+import com.store.ecommerce.dto.OrderItemDto;
+import com.store.ecommerce.dto.ProductDTO;
+import com.store.ecommerce.dto.UserDto;
+import com.store.ecommerce.entity.*;
+import com.store.ecommerce.entity.enums.OrderStatus;
 import com.store.ecommerce.persistence.transaction.TransactionManager;
 import com.store.ecommerce.repository.CartItemRepository;
 import com.store.ecommerce.repository.OrderRepository;
@@ -12,19 +14,6 @@ import com.store.ecommerce.service.OrderService;
 
 import java.math.BigDecimal;
 import java.time.Instant;
-import java.util.List;
-
-import com.store.ecommerce.dto.OrderDto;
-import com.store.ecommerce.dto.OrderItemDto;
-import com.store.ecommerce.dto.ProductDTO;
-
-import com.store.ecommerce.entity.Order;
-import com.store.ecommerce.entity.OrderItem;
-import com.store.ecommerce.entity.Product;
-import com.store.ecommerce.persistence.transaction.TransactionManager;
-import com.store.ecommerce.repository.OrderRepository;
-import com.store.ecommerce.service.OrderService;
-
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -107,6 +96,57 @@ public class OrderServiceImpl implements OrderService {
                 product.getDescription(),
                 product.getImageUrl(),
                 product.getPrice()
+        );
+    }
+
+    @Override
+    public List<OrderDto> getAllOrders() {
+        return transactionManager.executeReadOnly(() ->
+                orderRepository.findAllOrders()
+                        .stream()
+                        .map(this::mapToOrderDto)
+                        .collect(Collectors.toList())
+        );
+    }
+
+    @Override
+    public List<OrderDto> searchOrdersByEmail(String email) {
+        return transactionManager.executeReadOnly(() ->
+                orderRepository.findByUserEmail(email)
+                        .stream()
+                        .map(this::mapToOrderDto)
+                        .collect(Collectors.toList())
+        );
+    }
+
+    @Override
+    public void updateOrderStatus(Integer orderId, OrderStatus status) {
+        transactionManager.execute(() -> {
+            Order order = orderRepository.findById(orderId);
+            if (order == null) throw new IllegalArgumentException("Order not found: " + orderId);
+            order.setStatus(status);
+            orderRepository.update(order);
+        });
+    }
+
+    // private helper — replaces the inline mapping scattered above
+    private OrderDto mapToOrderDto(Order order) {
+        UserDto userDto = order.getUser() != null
+                ? new UserDto(order.getUser().getUserId(), order.getUser().getEmail())
+                : null;
+
+        List<OrderItemDto> items = order.getOrderItems().stream()
+                .map(item -> new OrderItemDto(
+                        item.getId(),
+                        fromOrderItemToProductDto(item),
+                        item.getQuantity(),
+                        item.getPriceAtPurchase()
+                ))
+                .collect(Collectors.toList());
+
+        return new OrderDto(
+                order.getId(), userDto, order.getTotalAmount(),
+                order.getStatus(), order.getCreatedAt(), items
         );
     }
 }

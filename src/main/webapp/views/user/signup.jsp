@@ -99,7 +99,7 @@
     </form>
 
     <p class="text-center text-sm text-gray-500 mt-8">
-        Already have an account? <a href="login.jsp" class="text-[#8B2E00] font-bold hover:underline">Sign In</a>
+        Already have an account? <a href="login" class="text-[#8B2E00] font-bold hover:underline">Sign In</a>
     </p>
 </div>
 

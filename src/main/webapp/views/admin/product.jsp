@@ -14,7 +14,7 @@
 
     <div class="flex justify-between items-center mb-6">
         <h1 class="text-3xl font-bold text-orange-800">Products Dashboard</h1>
-        <a href="${pageContext.request.contextPath}/add-product"
+        <a href="${pageContext.request.contextPath}/admin/add-product"
            class="flex items-center bg-orange-300 hover:bg-white-700 text-white px-4 py-2 rounded shadow">
             <i class="fa fa-plus mr-2"></i> Add Product
         </a>
@@ -33,11 +33,12 @@
                     <p class="text-gray-500 text-sm mt-2 truncate">${product.description}</p>
 
                     <div class="mt-4 flex justify-between">
-                        <a href="${pageContext.request.contextPath}/edit?id=${product.id}"
+                        <a href="${pageContext.request.contextPath}/admin/edit-product?id=${product.id}"
                            class="text-indigo-600 hover:text-indigo-900 font-semibold text-sm">
                             <i class="fa fa-edit"></i> Edit
                         </a>
-                        <form action="${pageContext.request.contextPath}/delete" method="post" style="display:inline;">
+                        <form action="${pageContext.request.contextPath}/admin/delete-product" method="post"
+                              style="display:inline;">
                             <input type="hidden" name="id" value="${product.id}">
                             <button type="submit"
                                     class="text-red-600 hover:text-red-900 font-semibold text-sm bg-transparent border-none cursor-pointer">

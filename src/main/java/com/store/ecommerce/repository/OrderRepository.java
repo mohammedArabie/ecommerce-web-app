@@ -6,4 +6,8 @@ import java.util.List;
 
 public interface OrderRepository extends FullRepository<Order, Integer> {
     List<Order> findOrdersByUserId(Integer userId);
+
+    List<Order> findAllOrders();
+
+    List<Order> findByUserEmail(String email);
 }

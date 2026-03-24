@@ -11,7 +11,7 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-@WebServlet("/product")
+@WebServlet("/admin/product")
 public class ProductDashboardServlet extends HttpServlet {
     private ProductService productService;
 

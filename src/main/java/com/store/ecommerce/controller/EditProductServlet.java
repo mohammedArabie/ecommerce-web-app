@@ -17,7 +17,7 @@ import java.math.BigDecimal;
 import java.nio.file.Paths;
 
 @MultipartConfig
-@WebServlet("/edit")
+@WebServlet("/admin/edit-product")
 public class EditProductServlet extends HttpServlet {
 
     private ProductService productService;
@@ -36,7 +36,7 @@ public class EditProductServlet extends HttpServlet {
             req.setAttribute("product", product);
             req.getRequestDispatcher("/views/admin/edit-product.jsp").forward(req, resp);
         } catch (NumberFormatException e) {
-            resp.sendRedirect(req.getContextPath() + "/product?error=invalid-id");
+            resp.sendRedirect(req.getContextPath() + "/admin/product?error=invalid-id");
         }
     }
 
@@ -52,7 +52,7 @@ public class EditProductServlet extends HttpServlet {
         try {
             price = new BigDecimal(req.getParameter("price"));
         } catch (NumberFormatException e) {
-            resp.sendRedirect(req.getContextPath() + "/edit?id=" + id + "&error=invalid-price");
+            resp.sendRedirect(req.getContextPath() + "/admin/edit-product?id=" + id + "&error=invalid-price");
             return;
         }
 
@@ -76,6 +76,6 @@ public class EditProductServlet extends HttpServlet {
         ProductDTO updatedProduct = new ProductDTO(id, name, description, existingProduct.getImageURL(), price);
         productService.updateProduct(updatedProduct, imageStream, extension);
 
-        resp.sendRedirect(req.getContextPath() + "/product");
+        resp.sendRedirect(req.getContextPath() + "/admin/product");
     }
 }

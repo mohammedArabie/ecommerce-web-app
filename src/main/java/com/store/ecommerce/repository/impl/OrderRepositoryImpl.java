@@ -23,4 +23,26 @@ public class OrderRepositoryImpl extends FullRepositoryImpl<Order, Integer>
                 .setParameter("userId", userId)
                 .getResultList();
     }
+
+    @Override
+    public List<Order> findByUserEmail(String email) {
+        return em().createQuery(
+                        "SELECT DISTINCT o FROM Order o " +
+                                "JOIN FETCH o.orderItems oi " +
+                                "JOIN FETCH oi.product p " +
+                                "JOIN FETCH o.user u " +
+                                "WHERE u.email = :email", Order.class)
+                .setParameter("email", email)
+                .getResultList();
+    }
+
+    @Override
+    public List<Order> findAllOrders() {
+        return em().createQuery(
+                        "SELECT DISTINCT o FROM Order o " +
+                                "JOIN FETCH o.orderItems oi " +
+                                "JOIN FETCH oi.product p " +
+                                "ORDER BY o.createdAt DESC", Order.class)
+                .getResultList();
+    }
 }

@@ -161,11 +161,11 @@
             </c:forEach>
         </div>
 
-        <div class="flex justify-center my-8">
+        <a href="shop" class="flex justify-center my-8">
             <button class="border-2 border-orange-700 text-orange-700 px-6 py-3 rounded-lg hover:bg-orange-700 hover:text-white transition">
                 View All Products >
             </button>
-        </div>
+        </a>
 
     </section>
 </div>
