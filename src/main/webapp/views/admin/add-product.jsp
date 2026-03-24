@@ -24,7 +24,7 @@
         <div class="bg-white p-6 rounded-xl shadow mb-6">
             <h2 class="text-lg font-semibold mb-4">Add Product</h2>
 
-            <form action="${pageContext.request.contextPath}/add-product" method="post"
+            <form action="${pageContext.request.contextPath}/admin/add-product" method="post"
                   enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
                 <input type="text" name="name" placeholder="Product Name"

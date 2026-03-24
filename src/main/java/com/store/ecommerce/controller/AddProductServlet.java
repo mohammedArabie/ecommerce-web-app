@@ -58,8 +58,10 @@ public class AddProductServlet extends HttpServlet {
             extension = original.contains(".") ? original.substring(original.lastIndexOf(".")) : ".jpg";
         }
 
+        String savePath = getServletContext().getRealPath("/images/products"); // imgURL
+
         ProductDTO dto = new ProductDTO(null, name, description, null, price);
-        productService.addProduct(dto, imageStream, extension);
+        productService.addProduct(dto, imageStream, extension, savePath);
 
         resp.sendRedirect(req.getContextPath() + "/admin/product");
     }

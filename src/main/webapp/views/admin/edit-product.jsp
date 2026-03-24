@@ -59,7 +59,7 @@
                 <!-- Current Image -->
                 <div class="md:col-span-2">
                     <p class="text-sm text-gray-600 mb-2">Current Image:</p>
-                    <img src="${pageContext.request.contextPath}/${product.imageURL}"
+                    <img src="${pageContext.request.contextPath}/images/products/${product.imageURL}"
                          class="w-32 h-32 object-cover rounded-lg border">
                 </div>
 
