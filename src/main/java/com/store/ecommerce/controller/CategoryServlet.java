@@ -12,7 +12,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet("/categories")
+@WebServlet("/admin/categories")
 public class CategoryServlet extends HttpServlet {
     private CategoryService categoryService;
 
@@ -45,23 +45,23 @@ public class CategoryServlet extends HttpServlet {
         }
     }
 
-    private void listCategories(HttpServletRequest req , HttpServletResponse resp) throws ServletException ,IOException{
+    private void listCategories(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         List<CategoryDto> categories = categoryService.getAllCategories();
-        req.setAttribute("categories",categories);
-        req.getRequestDispatcher("/views/admin/category.jsp").forward(req,resp);
+        req.setAttribute("categories", categories);
+        req.getRequestDispatcher("/views/admin/category.jsp").forward(req, resp);
     }
 
-    private void addCategory(HttpServletRequest req , HttpServletResponse resp) throws ServletException, IOException{
+    private void addCategory(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String name = req.getParameter("name");
         String description = req.getParameter("description");
 
         CategoryDto categoryDto = new CategoryDto(null, name, description);
         categoryService.addCategory(categoryDto);
 
-        resp.sendRedirect(req.getContextPath() + "/categories");
+        resp.sendRedirect(req.getContextPath() + "/admin/categories");
     }
 
-    private void showEditForm(HttpServletRequest req , HttpServletResponse resp)throws ServletException,IOException{
+    private void showEditForm(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         int id = Integer.parseInt(req.getParameter("id"));
         CategoryDto category = categoryService.getCategoryById(id);
 
@@ -69,7 +69,7 @@ public class CategoryServlet extends HttpServlet {
         req.getRequestDispatcher("/views/admin/category.jsp").forward(req, resp);
     }
 
-    private void updateCategory(HttpServletResponse resp ,HttpServletRequest req)throws ServletException,IOException{
+    private void updateCategory(HttpServletResponse resp, HttpServletRequest req) throws ServletException, IOException {
         int id = Integer.parseInt(req.getParameter("id"));
         String name = req.getParameter("name");
         String description = req.getParameter("description");
@@ -77,13 +77,13 @@ public class CategoryServlet extends HttpServlet {
         CategoryDto categoryDto = new CategoryDto(id, name, description);
         categoryService.updateCategory(categoryDto);
 
-        resp.sendRedirect(req.getContextPath() + "/categories");
+        resp.sendRedirect(req.getContextPath() + "/admin/categories");
     }
 
-    private void deleteCategory(HttpServletRequest req ,HttpServletResponse resp)throws ServletException,IOException{
+    private void deleteCategory(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         int id = Integer.parseInt(req.getParameter("id"));
         categoryService.deleteCategory(id);
 
-        resp.sendRedirect(req.getContextPath() + "/categories");
+        resp.sendRedirect(req.getContextPath() + "/admin/categories");
     }
 }

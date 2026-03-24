@@ -7,5 +7,6 @@ import java.util.List;
 
 public interface DashboardService {
     PerformanceDto getPerformance();
+
     List<MonthlyRevenueDto> getMonthlyRevenue();
 }

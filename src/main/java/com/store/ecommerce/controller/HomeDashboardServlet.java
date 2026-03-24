@@ -15,9 +15,10 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.util.List;
 
-@WebServlet("/home-dashboard")
+@WebServlet("/admin/home-dashboard")
 public class HomeDashboardServlet extends HttpServlet {
     private DashboardService dashboardService;
+
     @Override
     public void init(ServletConfig config) throws ServletException {
         dashboardService = ApplicationContext.getInstance().getBean(DashboardService.class);
