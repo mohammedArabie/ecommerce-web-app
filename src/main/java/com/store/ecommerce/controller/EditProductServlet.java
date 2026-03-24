@@ -11,11 +11,10 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
 
-import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.math.BigDecimal;
 import java.nio.file.Paths;
-import java.util.UUID;
 
 @MultipartConfig
 @WebServlet("/edit")
@@ -53,15 +52,15 @@ public class EditProductServlet extends HttpServlet {
         try {
             price = new BigDecimal(req.getParameter("price"));
         } catch (NumberFormatException e) {
-            resp.sendRedirect(req.getContextPath() + "/edit-product?id=" + id + "&error=invalid-price");
+            resp.sendRedirect(req.getContextPath() + "/edit?id=" + id + "&error=invalid-price");
             return;
         }
 
         ProductDTO existingProduct = productService.getProductById(id);
-        String imagePathToStore = existingProduct.getImageURL();
 
+        InputStream imageStream = null;
+        String extension = ".jpg";
         Part filePart = req.getPart("imageFile");
-
         if (filePart != null && filePart.getSize() > 0) {
             if (!filePart.getContentType().startsWith("image/")) {
                 req.setAttribute("product", existingProduct);
@@ -69,30 +68,14 @@ public class EditProductServlet extends HttpServlet {
                 req.getRequestDispatcher("/views/admin/edit-product.jsp").forward(req, resp);
                 return;
             }
-
-            String uploadDir = getUploadDir();
-            File uploadFolder = new File(uploadDir);
-            if (!uploadFolder.exists()) uploadFolder.mkdirs();
-
-            String originalName = Paths.get(filePart.getSubmittedFileName()).getFileName().toString();
-            String extension = originalName.contains(".") ? originalName.substring(originalName.lastIndexOf(".")) : ".jpg";
-            String fileName = UUID.randomUUID().toString() + extension;
-
-            filePart.write(uploadDir + File.separator + fileName);
-
-            imagePathToStore = "/images/products/" + fileName;
-
+            imageStream = filePart.getInputStream();
+            String original = Paths.get(filePart.getSubmittedFileName()).getFileName().toString();
+            extension = original.contains(".") ? original.substring(original.lastIndexOf(".")) : ".jpg";
         }
 
-        ProductDTO updatedProduct = new ProductDTO(id, name, description, imagePathToStore, price);
-        productService.updateProduct(updatedProduct);
+        ProductDTO updatedProduct = new ProductDTO(id, name, description, existingProduct.getImageURL(), price);
+        productService.updateProduct(updatedProduct, imageStream, extension);
 
         resp.sendRedirect(req.getContextPath() + "/product");
-    }
-
-    private String getUploadDir() {
-        return System.getProperty("catalina.home")
-                + File.separator + "uploads"
-                + File.separator + "products";
     }
 }

@@ -4,6 +4,7 @@ import com.store.ecommerce.entity.Product;
 import com.store.ecommerce.persistence.EntityManagerContext;
 import com.store.ecommerce.repository.ProductRepository;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public class ProductRepositoryImpl extends FullRepositoryImpl<Product, Integer> implements ProductRepository {
@@ -56,5 +57,13 @@ public class ProductRepositoryImpl extends FullRepositoryImpl<Product, Integer> 
                         "SELECT p FROM Product p ORDER BY p.price "
                                 + (ascending ? "ASC" : "DESC"), Product.class)
                 .getResultList();
+    }
+
+    @Override
+    public BigDecimal findMaxPrice() {
+        Object result = em().createQuery(
+                        "SELECT MAX(p.price) FROM Product p")
+                .getSingleResult();
+        return result != null ? (BigDecimal) result : BigDecimal.valueOf(500);
     }
 }

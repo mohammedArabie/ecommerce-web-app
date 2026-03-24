@@ -1,22 +1,23 @@
 package com.store.ecommerce.service.impl;
 
 import com.store.ecommerce.dto.CategoryDto;
-import com.store.ecommerce.dto.ProductDTO;
 import com.store.ecommerce.entity.Category;
-import com.store.ecommerce.entity.Product;
 import com.store.ecommerce.persistence.transaction.TransactionManager;
 import com.store.ecommerce.repository.CategoryRepository;
 import com.store.ecommerce.repository.ProductRepository;
 import com.store.ecommerce.service.CategoryService;
 
+import java.util.Collections;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class CategoryServiceImpl implements CategoryService {
 
     private final CategoryRepository categoryRepository;
-    private  final TransactionManager transactionManager;
+    private final TransactionManager transactionManager;
 
-    public CategoryServiceImpl(CategoryRepository categoryRepository, TransactionManager transactionManager) {
+    public CategoryServiceImpl(CategoryRepository categoryRepository,
+                               TransactionManager transactionManager) {
         this.categoryRepository = categoryRepository;
         this.transactionManager = transactionManager;
     }
@@ -80,7 +81,4 @@ public class CategoryServiceImpl implements CategoryService {
 
         );
     }
-
-
-
 }
