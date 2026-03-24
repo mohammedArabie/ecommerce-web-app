@@ -112,11 +112,11 @@
                     Premium quality sunglasses designed for confidence and style.
                 </p>
                 <div class="space-x-4">
-                    <a href="shop.jsp"
+                    <a href="shop"
                        class="bg-white text-orange-800 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
                         Shop Now
                     </a>
-                    <a href="about.jsp"
+                    <a href="about"
                        class="border border-white px-6 py-3 rounded-lg hover:bg-white hover:text-orange-800 transition">
                         Learn More
                     </a>

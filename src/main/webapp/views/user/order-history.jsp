@@ -23,7 +23,6 @@
     <section class="max-w-5xl mx-auto px-6 py-20 flex-grow w-full">
 
         <c:choose>
-            <%-- Empty State --%>
             <c:when test="${empty orders}">
                 <div class="bg-white shadow-sm rounded-2xl border border-gray-200 p-16 text-center">
                     <svg class="mx-auto h-16 w-16 text-gray-400 mb-6" fill="none" viewBox="0 0 24 24"
@@ -33,24 +32,21 @@
                     </svg>
                     <h2 class="text-2xl font-bold text-gray-900 mb-2">You haven't placed any orders yet.</h2>
                     <p class="text-gray-500 mb-8 text-lg">Find your perfect pair of sunglasses today!</p>
-                    <a href="${pageContext.request.contextPath}/views/user/shop.jsp"
+                    <a href="shop"
                        class="bg-orange-600 text-white px-8 py-3.5 rounded-xl font-semibold hover:bg-orange-700 transition duration-200 inline-block shadow-sm">
                         Start Shopping
                     </a>
                 </div>
             </c:when>
 
-            <%-- Orders List --%>
             <c:otherwise>
-                <div class="space-y-12"> <%-- Increased space between different orders --%>
+                <div class="space-y-12">
                     <c:forEach items="${orders}" var="order">
 
                         <div class="bg-white shadow-sm hover:shadow-md transition-shadow duration-300 rounded-2xl overflow-hidden border border-gray-200">
 
-                                <%-- Order Header --%>
                             <div class="bg-gray-50 px-6 py-5 border-b border-gray-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
 
-                                    <%-- FIX 1: Strict flex-row with gap-12 to force them side-by-side beautifully --%>
                                 <div class="flex flex-row flex-wrap items-center gap-8 md:gap-16 w-full md:w-auto">
                                     <div>
                                         <p class="text-gray-500 font-medium uppercase tracking-wider text-xs mb-1">Order
@@ -72,7 +68,6 @@
                                     </div>
                                 </div>
 
-                                    <%-- Status Badge --%>
                                 <div>
                                     <c:choose>
                                         <c:when test="${order.status == 'PENDING'}">
@@ -91,12 +86,11 @@
                                 </div>
                             </div>
 
-                                <%-- Order Items --%>
+
                             <div class="p-0">
                                 <ul class="divide-y divide-gray-100">
                                     <c:forEach items="${order.orderItems}" var="item">
 
-                                        <%-- FIX 2a: gap-8 pushes the text container safely away from the image --%>
                                         <li class="flex flex-col sm:flex-row items-start sm:items-center p-6 sm:p-8 gap-6 sm:gap-8">
 
                                             <div class="w-24 h-24 flex-shrink-0 bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden relative">
@@ -106,7 +100,6 @@
                                             </div>
 
                                             <div class="flex-1 ml-2">
-                                                    <%-- FIX 2b: mb-2 pushes the name safely away from the Qty --%>
                                                 <h3 class="text-xl font-bold text-gray-900 hover:text-orange-600 transition-colors cursor-pointer mb-2">
                                                         ${item.product.name}
                                                 </h3>

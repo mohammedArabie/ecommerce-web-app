@@ -67,6 +67,6 @@ public class ShopServlet extends HttpServlet {
         req.setAttribute("selectedMax",  maxPrice  != null ? maxPrice.intValue()  : maxPossible.intValue());
         req.setAttribute("searchQuery",  search    != null ? search : "");
 
-        req.getRequestDispatcher("/views/common/shop.jsp").forward(req, resp);
+        req.getRequestDispatcher("/views/user/shop.jsp").forward(req, resp);
     }
 }
