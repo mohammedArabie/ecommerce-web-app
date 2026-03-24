@@ -48,9 +48,10 @@
 
                     <c:when test="${not empty sessionScope.user}">
                         <div class="items-center space-x-4 font-medium hidden md:flex">
-                            <span>
+                            <a href="profile"
+                               class="hover:text-orange-600 transition duration-300 font-semibold">
                                 Hello, ${sessionScope.user.firstName}
-                            </span>
+                            </a>
 
                             <a href="logout"
                                class="bg-orange text-white-800 px-4 py-1 rounded-lg hover:bg-gray-100 transition duration-300">
@@ -91,9 +92,15 @@
                 <c:choose>
                     <c:when test="${not empty sessionScope.user}">
 
-                        <span class="block px-3 py-2 text-orange-500 font-medium">Hello, ${sessionScope.user.firstName}</span>
+                        <a href="profile"
+                           class="block px-3 py-2 rounded-md text-orange-600 font-semibold hover:bg-orange-50">
+                            Hello, ${sessionScope.user.firstName}
+                        </a>
+
                         <a href="logout"
-                           class="block px-3 py-2 rounded-md bg-orange-500 text-black font-medium hover:bg-orange-600">Logout</a>
+                           class="block px-3 py-2 rounded-md bg-orange-500 text-black font-medium hover:bg-orange-600">
+                            Logout
+                        </a>
                     </c:when>
                     <c:otherwise>
                         <a href="login" class="block px-3 py-2 rounded-md text-black hover:bg-orange-500 font-medium">Sign
