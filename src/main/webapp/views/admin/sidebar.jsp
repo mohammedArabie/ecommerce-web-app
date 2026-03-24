@@ -26,9 +26,12 @@
         <nav class="space-y-4">
             <a href="${pageContext.request.contextPath}/admin/home-dashboard"
                class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Home</a>
-            <a href="${pageContext.request.contextPath}/product" class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Products</a>
-            <a href="${pageContext.request.contextPath}/user" class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Customers</a>
-            <a href="#" class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Orders</a>
+            <a href="${pageContext.request.contextPath}/admin/product"
+               class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Products</a>
+            <a href="${pageContext.request.contextPath}/admin/user"
+               class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Customers</a>
+            <a href="${pageContext.request.contextPath}/admin/orders"
+               class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Orders</a>
             <a href="${pageContext.request.contextPath}/admin/categories"
                class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Categories</a>
         </nav>

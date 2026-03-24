@@ -29,6 +29,17 @@ public class UserDto implements Serializable {
         this.email = email;
     }
 
+    public UserDto(Integer userId, String email) {
+        this.id = userId;
+        this.email = email;
+        this.firstName = null;
+        this.lastName = null;
+        this.address = null;
+        this.phone = null;
+        this.role = null;
+        this.createdAt = null;
+    }
+
     public String getFirstName() {
         return firstName;
     }

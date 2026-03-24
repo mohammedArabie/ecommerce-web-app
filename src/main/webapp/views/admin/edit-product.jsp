@@ -27,7 +27,7 @@
         <!-- Edit Form -->
         <div class="bg-white p-6 rounded-xl shadow max-w-2xl">
 
-            <form action="${pageContext.request.contextPath}/edit"
+            <form action="${pageContext.request.contextPath}/admin/edit-product"
                   method="post"
                   enctype="multipart/form-data"
                   class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -82,7 +82,7 @@
                         Update Product
                     </button>
 
-                    <a href="${pageContext.request.contextPath}/product"
+                    <a href="${pageContext.request.contextPath}/admin/product"
                        class="bg-gray-400 text-white px-4 py-2 rounded-lg">
                         Cancel
                     </a>

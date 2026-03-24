@@ -4,12 +4,9 @@ import com.store.ecommerce.dto.CategoryDto;
 import com.store.ecommerce.entity.Category;
 import com.store.ecommerce.persistence.transaction.TransactionManager;
 import com.store.ecommerce.repository.CategoryRepository;
-import com.store.ecommerce.repository.ProductRepository;
 import com.store.ecommerce.service.CategoryService;
 
-import java.util.Collections;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class CategoryServiceImpl implements CategoryService {
 
@@ -68,12 +65,12 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     public void deleteCategory(Integer id) {
-        transactionManager.execute(() ->{
+        transactionManager.execute(() -> {
             categoryRepository.deleteById(id);
         });
     }
 
-    private CategoryDto mapToCategoryDto(Category category){
+    private CategoryDto mapToCategoryDto(Category category) {
         return new CategoryDto(
                 category.getId(),
                 category.getName(),

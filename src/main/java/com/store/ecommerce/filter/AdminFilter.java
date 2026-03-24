@@ -1,6 +1,6 @@
 package com.store.ecommerce.filter;
 
-import com.store.ecommerce.entity.User;
+import com.store.ecommerce.dto.UserDto;
 import com.store.ecommerce.entity.enums.UserRole;
 import jakarta.servlet.*;
 import jakarta.servlet.annotation.WebFilter;
@@ -28,9 +28,13 @@ public class AdminFilter implements Filter {
             return;
         }
 
-        User user = (User) session.getAttribute("user");
+        UserDto user = (UserDto) session.getAttribute("user");
+        if (user == null) {
+            resp.sendRedirect(req.getContextPath() + "/login");
+            return;
+        }
 
-        if (user == null || !UserRole.ADMIN.equals(user.getRole())) {
+        if (!UserRole.ADMIN.equals(user.getRole())) {
             resp.sendError(HttpServletResponse.SC_FORBIDDEN);
             return;
         }

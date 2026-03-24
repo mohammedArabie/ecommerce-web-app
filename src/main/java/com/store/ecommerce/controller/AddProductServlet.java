@@ -17,7 +17,7 @@ import java.math.BigDecimal;
 import java.nio.file.Paths;
 
 @MultipartConfig
-@WebServlet("/add-product")
+@WebServlet("/admin/add-product")
 public class AddProductServlet extends HttpServlet {
 
     private ProductService productService;
@@ -61,6 +61,6 @@ public class AddProductServlet extends HttpServlet {
         ProductDTO dto = new ProductDTO(null, name, description, null, price);
         productService.addProduct(dto, imageStream, extension);
 
-        resp.sendRedirect(req.getContextPath() + "/product");
+        resp.sendRedirect(req.getContextPath() + "/admin/product");
     }
 }

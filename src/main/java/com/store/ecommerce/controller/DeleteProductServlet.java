@@ -11,8 +11,8 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-@WebServlet("/delete")
-public class DeleteProductServlet extends HttpServlet {
+@WebServlet("/admin/delete-product")
+public class DeleteProductServlet extends HttpServlet{
     private ProductService productService;
 
     @Override
@@ -24,6 +24,6 @@ public class DeleteProductServlet extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         Integer id = Integer.parseInt(req.getParameter("id"));
         productService.deleteProduct(id);
-        resp.sendRedirect(req.getContextPath() + "/product");
+        resp.sendRedirect(req.getContextPath() + "/admin/product");
     }
 }

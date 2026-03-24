@@ -14,7 +14,7 @@ import java.util.List;
 public class DashboardServiceImpl implements DashboardService {
     private OrderRepository orderRepository;
     private UserRepository userRepository;
-    private  final TransactionManager transactionManager;
+    private final TransactionManager transactionManager;
 
     public DashboardServiceImpl(OrderRepository orderRepository, UserRepository userRepository, TransactionManager transactionManager) {
         this.orderRepository = orderRepository;

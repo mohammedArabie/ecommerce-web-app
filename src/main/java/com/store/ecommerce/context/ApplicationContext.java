@@ -1,22 +1,15 @@
 package com.store.ecommerce.context;
 
 import com.google.gson.Gson;
-import com.store.ecommerce.persistence.*;
+import com.store.ecommerce.persistence.EntityManagerContext;
+import com.store.ecommerce.persistence.ThreadLocalEntityManagerContext;
 import com.store.ecommerce.persistence.provider.EntityManagerFactoryProvider;
-import com.store.ecommerce.persistence.transaction.*;
+import com.store.ecommerce.persistence.transaction.JpaTransactionManager;
+import com.store.ecommerce.persistence.transaction.TransactionManager;
 import com.store.ecommerce.repository.*;
 import com.store.ecommerce.repository.impl.*;
-import com.store.ecommerce.service.CartService;
-import com.store.ecommerce.service.OrderService;
-import com.store.ecommerce.service.ProductService;
-import com.store.ecommerce.service.UserService;
-import com.store.ecommerce.service.impl.CartServiceImpl;
-import com.store.ecommerce.service.impl.OrderServiceImpl;
-import com.store.ecommerce.service.impl.ProductServiceImpl;
-import com.store.ecommerce.service.impl.UserServiceImpl;
-import com.store.ecommerce.service.impl.*;
 import com.store.ecommerce.service.*;
-
+import com.store.ecommerce.service.impl.*;
 import jakarta.persistence.EntityManagerFactory;
 
 import java.util.Map;
@@ -32,8 +25,8 @@ public class ApplicationContext {
     private ApplicationContext() {
     }
 
-    public synchronized  void initialize(){
-        if(isInitialized)
+    public synchronized void initialize() {
+        if (isInitialized)
             return;
         EntityManagerFactory factoryProvider = EntityManagerFactoryProvider
                 .getInstance()
@@ -65,7 +58,7 @@ public class ApplicationContext {
                 userRepository, transactionManager);
         OrderService orderService = new OrderServiceImpl(orderRepository, cartItemRepository, userRepository, transactionManager);
         CategoryService categoryService = new CategoryServiceImpl(categoryRepository, transactionManager);
-        DashboardService dashboardService = new DashboardServiceImpl(orderRepository,userRepository,transactionManager);
+        DashboardService dashboardService = new DashboardServiceImpl(orderRepository, userRepository, transactionManager);
         diContainer.put(UserService.class, userService);
         diContainer.put(ProductService.class, productService);
         diContainer.put(OrderService.class, orderService);
