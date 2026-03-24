@@ -36,11 +36,19 @@ public class ProductServiceImpl implements ProductService {
     @Override
 
 
-    public void addProduct(ProductDTO dto, InputStream imageStream, String fileExtension, String uploadedPath) throws IOException {
+    public void addProduct(ProductDTO dto, InputStream imageStream, String fileExtension) throws IOException {
         String fileName = null;
         if (imageStream != null) {
+            String uploadDir = System.getProperty("catalina.home")
+                    + File.separator + "uploads"
+                    + File.separator + "products";
+            File uploadFolder = new File(uploadDir);
+            if (!uploadFolder.exists()) uploadFolder.mkdirs();
+
             fileName = UUID.randomUUID().toString() + fileExtension;
-            saveImage(imageStream, fileName, uploadedPath);
+            try (OutputStream out = new FileOutputStream(uploadDir + File.separator + fileName)) {
+                imageStream.transferTo(out);
+            }
         }
 
         String finalFileName = fileName;
@@ -55,11 +63,19 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-    public void updateProduct(ProductDTO dto, InputStream imageStream, String fileExtension, String uploadedPath) throws IOException {
+    public void updateProduct(ProductDTO dto, InputStream imageStream, String fileExtension) throws IOException {
         String fileName = dto.getImageURL();
         if (imageStream != null) {
+            String uploadDir = System.getProperty("catalina.home")
+                    + File.separator + "uploads"
+                    + File.separator + "products";
+            File uploadFolder = new File(uploadDir);
+            if (!uploadFolder.exists()) uploadFolder.mkdirs();
+
             fileName = UUID.randomUUID().toString() + fileExtension;
-            saveImage(imageStream,fileName,uploadedPath);
+            try (OutputStream out = new FileOutputStream(uploadDir + File.separator + fileName)) {
+                imageStream.transferTo(out);
+            }
         }
 
         String finalFileName = fileName;
@@ -71,14 +87,6 @@ public class ProductServiceImpl implements ProductService {
             product.setImageUrl(finalFileName);
             productRepository.update(product);
         });
-    }
-
-    private void saveImage(InputStream imageStream, String fileName, String uploadDirPath) throws IOException {
-        File folder = new File(uploadDirPath);
-        if (!folder.exists()) folder.mkdirs();
-        try (OutputStream out = new FileOutputStream(uploadDirPath + File.separator + fileName)) {
-            imageStream.transferTo(out);
-        }
     }
 
     @Override

@@ -10,9 +10,9 @@ import java.util.List;
 public interface ProductService {
     List<ProductDTO> getAllProducts();
 
-    void addProduct(ProductDTO dto, InputStream imageStream, String fileExtension, String uploadedPath) throws IOException;
+    void addProduct(ProductDTO dto, InputStream imageStream, String fileExtension) throws IOException;
 
-    void updateProduct(ProductDTO dto, InputStream imageStream, String fileExtension, String uploadedPath) throws IOException;
+    void updateProduct(ProductDTO dto, InputStream imageStream, String fileExtension) throws IOException;
 
     ProductDTO getProductById(Integer id);
 
