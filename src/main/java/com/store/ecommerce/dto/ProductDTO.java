@@ -12,7 +12,7 @@ public class ProductDTO {
     public ProductDTO() {
     }
 
-    public ProductDTO(Integer id, String name, String description, String imageURL,BigDecimal price) {
+    public ProductDTO(Integer id, String name, String description, String imageURL, BigDecimal price) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -59,4 +59,5 @@ public class ProductDTO {
     public void setPrice(BigDecimal price) {
         this.price = price;
     }
+
 }
