@@ -1,9 +1,11 @@
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Responsive Dashboard</title>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/output.css">
 </head>
 <body class="bg-orange-90 font-sans">
 
@@ -20,57 +22,65 @@
     </button>
 
 
-    <!-- Main Content -->
     <main class="flex-1 p-6 w-full mt-12 md:mt-0">
 
-        <!-- Header -->
         <div class="flex justify-between items-center mb-6">
             <h1 class="text-2xl font-bold text-orange-500">Dashboard</h1>
-            <input type="text" placeholder="Search..." class="px-4 py-2 border rounded-lg">
         </div>
 
-        <!-- Stats -->
         <div class="grid md:grid-cols-3 gap-6 mb-6">
             <div class="bg-white p-4 rounded-xl shadow">
                 <p>Total Sales</p>
-                <h2 class="text-xl font-bold">$8,434</h2>
+                <h2 class="text-xl font-bold">$${performance.totalRevenue}</h2>
             </div>
             <div class="bg-white p-4 rounded-xl shadow">
                 <p>Total Orders</p>
-                <h2 class="text-xl font-bold">1,981</h2>
+                <h2 class="text-xl font-bold">${performance.totalOrder}</h2>
             </div>
             <div class="bg-white p-4 rounded-xl shadow">
                 <p>Total Visitors</p>
-                <h2 class="text-xl font-bold">35,984</h2>
+                <h2 class="text-xl font-bold">${performance.totalVisitor}</h2>
             </div>
         </div>
 
-        <!-- Chart + Target -->
         <div class="grid md:grid-cols-3 gap-6">
-
             <div class="md:col-span-2 bg-white p-6 rounded-xl shadow">
                 <h3 class="mb-4 font-semibold">Performance</h3>
+
+                <c:set var="maxRevenue" value="0"/>
+                <c:forEach var="item" items="${monthlyRevenue}">
+                    <c:if test="${item.revenue > maxRevenue}">
+                        <c:set var="maxRevenue" value="${item.revenue}"/>
+                    </c:if>
+                </c:forEach>
+
                 <div class="h-40 flex items-end gap-2">
-                    <div class="w-6 bg-orange-300 h-10"></div>
-                    <div class="w-6 bg-orange-400 h-20"></div>
-                    <div class="w-6 bg-orange-500 h-32"></div>
-                    <div class="w-6 bg-orange-300 h-16"></div>
-                    <div class="w-6 bg-orange-500 h-28"></div>
+                    <c:forEach var="item" items="${monthlyRevenue}">
+                        <div class="flex flex-col items-center">
+                            <div class="w-8 bg-orange-700 rounded-t"
+                                 style="height: ${item.revenue / maxRevenue * 160}px"
+                                 title="${item.month} - $${item.revenue}">
+                            </div>
+                            <span class="text-xs mt-1 text-gray-700">
+                                    ${item.month.substring(0,3)}
+                            </span>
+                        </div>
+                    </c:forEach>
                 </div>
+
+                <c:if test="${empty monthlyRevenue}">
+                    <p class="text-gray-500">No data available</p>
+                </c:if>
             </div>
 
             <div class="bg-white p-6 rounded-xl shadow flex flex-col items-center justify-center">
                 <p class="mb-2">Monthly Target</p>
                 <div class="w-24 h-24 rounded-full border-8 border-orange-400 flex items-center justify-center">
-                    <span class="font-bold">90%</span>
+                    <span class="font-bold"> ${currentMonthRevenue / 5000 * 100}%</span>
                 </div>
-                <p class="mt-4 text-sm">Revenue: $4,654</p>
+                <p class="mt-4 text-sm">Revenue: $${currentMonthRevenue}</p>
             </div>
-
         </div>
-
     </main>
-</div>
-
 </body>
 </html>

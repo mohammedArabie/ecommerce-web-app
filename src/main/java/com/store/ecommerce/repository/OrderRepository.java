@@ -6,4 +6,7 @@ import java.util.List;
 
 public interface OrderRepository extends FullRepository<Order, Integer> {
     List<Order> findOrdersByUserId(Integer userId);
+    Double getTotalSales();
+    Long countTotalOrders();
+    List<Object[]> getSalesPerformance();
 }

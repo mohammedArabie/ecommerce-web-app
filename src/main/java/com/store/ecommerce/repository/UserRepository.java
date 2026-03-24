@@ -9,4 +9,6 @@ public interface UserRepository extends FullRepository<User, Integer> {
     User findByEmail(String email);
 
     List<User> findByRole(UserRole userRole);
+
+    Long countAllUsers();
 }

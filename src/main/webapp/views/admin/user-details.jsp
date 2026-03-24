@@ -58,8 +58,8 @@
                 <c:forEach var="order" items="${user.orders}">
                     <tr class="hover:bg-gray-50">
                         <td class="px-6 py-4">${order.id}</td>
-                        <td class="px-6 py-4">${order.date}</td>
-                        <td class="px-6 py-4">${order.total}</td>
+                        <td class="px-6 py-4">${order.createdAt}</td>
+                        <td class="px-6 py-4">${order.totalAmount}</td>
                         <td class="px-6 py-4">${order.status}</td>
                     </tr>
                 </c:forEach>

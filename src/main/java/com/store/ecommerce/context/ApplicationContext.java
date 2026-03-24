@@ -53,9 +53,13 @@ public class ApplicationContext {
         UserService userService = new UserServiceImpl(userRepository, transactionManager);
         ProductService productService = new ProductServiceImpl(productRepository, transactionManager);
         OrderService orderService = new OrderServiceImpl(orderRepository,transactionManager);
+        CategoryService categoryService = new CategoryServiceImpl(categoryRepository,transactionManager);
+        DashboardService dashboardService = new DashboardServiceImpl(orderRepository,userRepository,transactionManager);
         diContainer.put(UserService.class, userService);
         diContainer.put(ProductService.class, productService);
         diContainer.put(OrderService.class, orderService);
+        diContainer.put(CategoryService.class, categoryService);
+        diContainer.put(DashboardService.class, dashboardService);
         isInitialized = true;
     }
 
