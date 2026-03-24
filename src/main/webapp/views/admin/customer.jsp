@@ -12,7 +12,7 @@
 
 <div class="flex bg-white-100 min-h-screen">
 
-    <jsp:include page="sidebar.jsp" />
+    <jsp:include page="sidebar.jsp"/>
 
     <div class="flex-1 p-8">
         <h1 class="text-3xl font-bold text-orange-800 mb-6">User Management</h1>

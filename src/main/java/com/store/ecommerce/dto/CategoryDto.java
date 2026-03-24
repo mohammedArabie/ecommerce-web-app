@@ -15,13 +15,11 @@ public class CategoryDto implements Serializable {
     @NotBlank
     private final String name;
     private final String description;
-    private final List<ProductDTO> products;
 
-    public CategoryDto(Integer id, String name, String description, List<ProductDTO> products) {
+    public CategoryDto(Integer id, String name, String description) {
         this.id = id;
         this.name = name;
         this.description = description;
-        this.products = new ArrayList<>(products);
     }
 
     public Integer getId() {
@@ -34,10 +32,6 @@ public class CategoryDto implements Serializable {
 
     public String getDescription() {
         return description;
-    }
-
-    public List<ProductDTO> getProducts() {
-        return products;
     }
 
     @Override
@@ -58,7 +52,7 @@ public class CategoryDto implements Serializable {
         return getClass().getSimpleName() + "(" +
                 "id = " + id + ", " +
                 "name = " + name + ", " +
-                "description = " + description + ", " +
-                "products = " + products + ")";
+                "description = " + description +
+                ")";
     }
 }

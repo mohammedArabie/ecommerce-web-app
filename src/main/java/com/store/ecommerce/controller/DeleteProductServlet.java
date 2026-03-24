@@ -2,7 +2,6 @@ package com.store.ecommerce.controller;
 
 import com.store.ecommerce.context.ApplicationContext;
 import com.store.ecommerce.service.ProductService;
-import com.store.ecommerce.service.impl.ProductServiceImpl;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -13,7 +12,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 @WebServlet("/delete")
-public class DeleteProductServlet extends HttpServlet{
+public class DeleteProductServlet extends HttpServlet {
     private ProductService productService;
 
     @Override

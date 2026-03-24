@@ -32,8 +32,8 @@ public class ApplicationContext {
     private ApplicationContext() {
     }
 
-    public synchronized void initialize() {
-        if (isInitialized)
+    public synchronized  void initialize(){
+        if(isInitialized)
             return;
         EntityManagerFactory factoryProvider = EntityManagerFactoryProvider
                 .getInstance()
@@ -65,12 +65,13 @@ public class ApplicationContext {
                 userRepository, transactionManager);
         OrderService orderService = new OrderServiceImpl(orderRepository, cartItemRepository, userRepository, transactionManager);
         CategoryService categoryService = new CategoryServiceImpl(categoryRepository, transactionManager);
-
+        DashboardService dashboardService = new DashboardServiceImpl(orderRepository,userRepository,transactionManager);
         diContainer.put(UserService.class, userService);
         diContainer.put(ProductService.class, productService);
-        diContainer.put(CartService.class, cartService);
         diContainer.put(OrderService.class, orderService);
+        diContainer.put(CartService.class, cartService);
         diContainer.put(CategoryService.class, categoryService);
+        diContainer.put(DashboardService.class, dashboardService);
         isInitialized = true;
     }
 

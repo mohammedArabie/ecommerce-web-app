@@ -20,7 +20,7 @@ public class HomeServlet extends HttpServlet {
 
     @Override
     public void init() throws ServletException {
-       productService = ApplicationContext.getInstance().getBean(ProductService.class);
+        productService = ApplicationContext.getInstance().getBean(ProductService.class);
     }
 
     @Override
