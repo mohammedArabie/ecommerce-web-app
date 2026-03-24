@@ -11,11 +11,10 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.Part;
 
-import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.math.BigDecimal;
 import java.nio.file.Paths;
-import java.util.UUID;
 
 @MultipartConfig
 @WebServlet("/add-product")
@@ -50,32 +49,18 @@ public class AddProductServlet extends HttpServlet {
             return;
         }
 
-        String newImagePath=null;
+        InputStream imageStream = null;
+        String extension = ".jpg";
         Part filePart = req.getPart("imageFile");
-
         if (filePart != null && filePart.getSize() > 0) {
-            String uploadDir = getUploadDir();
-            File uploadFolder = new File(uploadDir);
-            if (!uploadFolder.exists()) uploadFolder.mkdirs();
-
-            String originalName = Paths.get(filePart.getSubmittedFileName()).getFileName().toString();
-
-            String extension = originalName.contains(".") ? originalName.substring(originalName.lastIndexOf(".")) : ".jpg";
-            String fileName = UUID.randomUUID().toString() + extension;
-
-            filePart.write(uploadDir + File.separator + fileName);
-
-            newImagePath ="/images/products/"+ fileName;
+            imageStream = filePart.getInputStream();
+            String original = Paths.get(filePart.getSubmittedFileName()).getFileName().toString();
+            extension = original.contains(".") ? original.substring(original.lastIndexOf(".")) : ".jpg";
         }
-        ProductDTO productDto = new ProductDTO(null, name, description, newImagePath, price);
-        productService.addProduct(productDto);
+
+        ProductDTO dto = new ProductDTO(null, name, description, null, price);
+        productService.addProduct(dto, imageStream, extension);
 
         resp.sendRedirect(req.getContextPath() + "/product");
-    }
-
-    private String getUploadDir() {
-        return System.getProperty("catalina.home")
-                + File.separator + "uploads"
-                + File.separator + "products";
     }
 }
