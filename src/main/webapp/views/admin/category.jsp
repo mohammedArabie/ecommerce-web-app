@@ -58,7 +58,7 @@
 
             <h2 id="formTitle" class="text-lg font-semibold mb-4">Add New Category</h2>
 
-            <form action="${pageContext.request.contextPath}/categories" method="post">
+            <form action="${pageContext.request.contextPath}/admin/categories" method="post">
 
                 <input type="hidden" name="action" id="actionInput" value="add"/>
                 <input type="hidden" name="id" id="categoryId"/>
@@ -133,7 +133,7 @@
                                 Edit
                             </button>
 
-                            <a href="categories?action=delete&id=${category.id}"
+                            <a href="${pageContext.request.contextPath}/admin/categories?action=delete&id=${category.id}"
                                class="text-red-500 hover:underline"
                                onclick="return confirm('Delete this category?');">
                                 Delete

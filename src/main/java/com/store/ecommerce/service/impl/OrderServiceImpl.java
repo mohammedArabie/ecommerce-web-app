@@ -95,7 +95,9 @@ public class OrderServiceImpl implements OrderService {
                 product.getName(),
                 product.getDescription(),
                 product.getImageUrl(),
-                product.getPrice()
+                product.getPrice(),
+                product.getStockQuantity(),
+                product.getCategory().getName()
         );
     }
 

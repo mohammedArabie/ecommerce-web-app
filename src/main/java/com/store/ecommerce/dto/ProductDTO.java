@@ -8,16 +8,20 @@ public class ProductDTO {
     private String description;
     private String imageURL;
     private BigDecimal price;
+    private Integer stockQuantity;
+    private String categoryName;
 
     public ProductDTO() {
     }
 
-    public ProductDTO(Integer id, String name, String description, String imageURL, BigDecimal price) {
+    public ProductDTO(Integer id, String name, String description, String imageURL, BigDecimal price, Integer stockQuantity, String categoryName) {
         this.id = id;
         this.name = name;
         this.description = description;
         this.imageURL = imageURL;
         this.price = price;
+        this.stockQuantity = stockQuantity;
+        this.categoryName = categoryName;
     }
 
     public Integer getId() {
@@ -60,4 +64,19 @@ public class ProductDTO {
         this.price = price;
     }
 
+    public Integer getStockQuantity() {
+        return stockQuantity;
+    }
+
+    public void setStockQuantity(Integer stockQuantity) {
+        this.stockQuantity = stockQuantity;
+    }
+
+    public String getCategoryName() {
+        return categoryName;
+    }
+
+    public void setCategoryName(String categoryName) {
+        this.categoryName = categoryName;
+    }
 }

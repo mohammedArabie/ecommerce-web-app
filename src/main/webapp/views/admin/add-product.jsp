@@ -25,7 +25,7 @@
         <div class="bg-white p-6 rounded-xl shadow mb-6">
             <h2 class="text-lg font-semibold mb-4">Add Product</h2>
 
-            <form action="${pageContext.request.contextPath}/add-product" method="post"
+            <form action="${pageContext.request.contextPath}/admin/add-product" method="post"
                   enctype="multipart/form-data" class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
                 <input type="text" name="name" placeholder="Product Name"
@@ -36,6 +36,16 @@
 
                 <textarea name="description" placeholder="Description"
                           class="p-2 border rounded-lg md:col-span-2"></textarea>
+
+                <input type="number" name="stockQuantity" placeholder="Quantity"
+                       class="p-2 border rounded-lg" required>
+
+                <select name="categoryName" class="p-2 border rounded-lg" required>
+                    <option value="">-- Select Category --</option>
+                    <c:forEach var="cat" items="${categories}">
+                        <option value="${cat.name}">${cat.name}</option>
+                    </c:forEach>
+                </select>
 
                 <input type="file" id="imageInput" name="imageFile">
                 <img id="preview" class="w-20 mt-2 hidden">
