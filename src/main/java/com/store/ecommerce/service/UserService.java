@@ -11,7 +11,12 @@ public interface UserService {
 
     public UserDto signup(String firstName, String lastName, String email, String pass, String address, String phone);
 
-    List<UserDto>getAllUsers();
+    List<UserDto> getAllUsers();
 
     UserDto getUserById(Integer id);
+
+    UserDto updateProfile(Integer userId, String firstName, String lastName,
+                          String phone, String address);
+
+    boolean changePassword(Integer userId, String oldPassword, String newPassword);
 }
