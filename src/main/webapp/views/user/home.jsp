@@ -1,5 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib uri="jakarta.tags.core" prefix="c" %>
+<%@ taglib uri="jakarta.tags.fmt" prefix="fmt" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,7 +19,6 @@
             gap: .75rem;
             padding: .85rem 1.25rem;
             border-radius: .75rem;
-            font-family: 'Inter', sans-serif;
             font-size: .9rem;
             font-weight: 500;
             box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
@@ -45,16 +45,12 @@
             border-left: 4px solid #dc2626;
             color: #1f2937;
         }
-
-        #toast svg {
-            shrink: 0;
-        }
     </style>
     <script>
         function showToast(message, type) {
             const toast = document.getElementById('toast');
-            const icon = document.getElementById('toast-icon');
-            const text = document.getElementById('toast-text');
+            const icon  = document.getElementById('toast-icon');
+            const text  = document.getElementById('toast-text');
 
             toast.className = 'show ' + type;
             text.textContent = message;
@@ -79,7 +75,7 @@
                 body: 'productId=' + productId
             }).then(res => {
                 if (res.ok) showToast('Added to cart!', 'success');
-                else showToast('Failed to add to cart.', 'error');
+                else        showToast('Failed to add to cart.', 'error');
             }).catch(() => showToast('Failed to add to cart.', 'error'));
         }
 
@@ -93,13 +89,14 @@
     </script>
 </head>
 <body class="bg-gray-50 flex flex-col min-h-screen">
-<div>
-    <%@ include file="../common/navbar.jsp" %>
-</div>
+
+<%@ include file="../common/navbar.jsp" %>
+
 <div id="toast">
     <span id="toast-icon"></span>
     <span id="toast-text"></span>
 </div>
+
 <div class="flex-1">
     <section class="bg-gradient-to-r from-orange-700 to-orange-900 text-white">
         <div class="max-w-7xl mx-auto px-6 py-20 flex flex-col md:flex-row items-center">
@@ -113,11 +110,13 @@
                 </p>
                 <div class="space-x-4">
                     <a href="shop"
-                       class="bg-white text-orange-800 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">
+                       class="bg-white text-orange-800 px-6 py-3 rounded-lg font-semibold
+                              hover:bg-gray-100 transition">
                         Shop Now
                     </a>
                     <a href="about"
-                       class="border border-white px-6 py-3 rounded-lg hover:bg-white hover:text-orange-800 transition">
+                       class="border border-white px-6 py-3 rounded-lg
+                              hover:bg-white hover:text-orange-800 transition">
                         Learn More
                     </a>
                 </div>
@@ -135,44 +134,65 @@
 
         <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">Featured Collection</h2>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             <c:forEach items="${products}" var="product">
-                <div class="bg-white shadow-lg rounded-xl p-6 text-center hover:shadow-xl transition flex flex-col h-full">
 
-                    <div class="w-full mb-4 flex items-center justify-center overflow-hidden rounded-lg bg-gray-50"
-                         style="height: 240px;">
+                <div class="bg-white rounded-2xl border border-gray-200 shadow-sm
+                            hover:shadow-md hover:border-orange-200
+                            transition-all duration-200 flex flex-col overflow-hidden group">
+
+                    <div class="w-full bg-gray-50 overflow-hidden flex items-center
+                                justify-center" style="height:200px;">
                         <img src="${pageContext.request.contextPath}/images/products/${product.imageURL}"
                              alt="${product.name}"
-                             class="w-full h-full mix-blend-multiply"
-                             style="object-fit: contain;">
+                             class="w-full h-full object-contain mix-blend-multiply p-4
+                                    group-hover:scale-105 transition-transform duration-300">
                     </div>
 
-                    <h3 class="font-semibold text-lg">${product.name}</h3>
-
-                    <div class="mt-auto">
-                        <p class="text-orange-600 font-bold mt-2">$${product.price}</p>
-                        <button onclick="addToCart(${product.id})"
-                                class="mt-4 w-full bg-orange-600 text-white px-5 py-2 rounded-lg hover:bg-orange-700 transition">
-                            Add to Cart
-                        </button>
+                    <div class="flex flex-col flex-1 p-4">
+                        <h3 class="text-sm font-semibold text-gray-800 leading-snug mb-1 truncate">
+                                ${product.name}
+                        </h3>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-3"
+                           style="display:-webkit-box;-webkit-line-clamp:2;
+                                  -webkit-box-orient:vertical;overflow:hidden;">
+                                ${product.description}
+                        </p>
+                        <div class="mt-auto flex items-center justify-between gap-3">
+                            <span class="text-base font-bold text-orange-600">
+                                $<fmt:formatNumber value="${product.price}" pattern="#,##0.00"/>
+                            </span>
+                            <button onclick="addToCart(${product.id})"
+                                    class="flex items-center gap-1.5 bg-orange-600 hover:bg-orange-700
+                                           text-white text-xs font-semibold px-4 py-2 rounded-lg
+                                           transition-colors duration-150 flex-shrink-0">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor"
+                                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                     viewBox="0 0 24 24">
+                                    <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                                    <line x1="3" y1="6" x2="21" y2="6"/>
+                                    <path d="M16 10a4 4 0 01-8 0"/>
+                                </svg>
+                                Add to Cart
+                            </button>
+                        </div>
                     </div>
-
                 </div>
+
             </c:forEach>
         </div>
 
         <a href="shop" class="flex justify-center my-8">
-            <button class="border-2 border-orange-700 text-orange-700 px-6 py-3 rounded-lg hover:bg-orange-700 hover:text-white transition">
-                View All Products >
+            <button class="border-2 border-orange-700 text-orange-700 px-6 py-3 rounded-lg
+                           hover:bg-orange-700 hover:text-white transition">
+                View All Products &gt;
             </button>
         </a>
 
     </section>
 </div>
 
-<div class="">
-    <%@ include file="../common/footer.jsp" %>
-</div>
+<%@ include file="../common/footer.jsp" %>
 
 </body>
 </html>
