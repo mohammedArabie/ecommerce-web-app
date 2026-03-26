@@ -1,4 +1,5 @@
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -76,9 +77,15 @@
             <div class="bg-white p-6 rounded-xl shadow flex flex-col items-center justify-center">
                 <p class="mb-2">Monthly Target</p>
                 <div class="w-24 h-24 rounded-full border-8 border-orange-400 flex items-center justify-center">
-                    <span class="font-bold"> ${currentMonthRevenue / 5000 * 100}%</span>
+        <span class="font-bold">
+            <fmt:formatNumber value="${(currentMonthRevenue / 5000) * 100}"
+                              maxFractionDigits="2" />%
+        </span>
                 </div>
-                <p class="mt-4 text-sm">Revenue: $${currentMonthRevenue}</p>
+                <p class="mt-4 text-sm">
+                    Revenue: $
+                    <fmt:formatNumber value="${currentMonthRevenue}" maxFractionDigits="2"/>
+                </p>
             </div>
         </div>
     </main>

@@ -33,6 +33,25 @@
                     <h2 class="text-lg font-semibold text-gray-800">${product.name}</h2>
                     <p class="text-gray-600 mt-1">$${product.price}</p>
                     <p class="text-gray-500 text-sm mt-2 truncate">${product.description}</p>
+                    <c:choose>
+                        <c:when test="${product.stockQuantity != null && product.stockQuantity > 0}">
+                            <p class="text-green-700  hover:text-grey-500 transition duration-300">in stock(${product.stockQuantity})</p>
+                        </c:when>
+                        <c:otherwise>
+                            <p class="text-red-700  hover:text-grey-500 transition duration-300">out of stock</p>
+                        </c:otherwise>
+                    </c:choose>
+                    <p class="inline-flex items-center gap-1 text-xs bg-orange-100 text-orange-600 px-2 py-1 rounded-md">
+                        <c:choose>
+                            <c:when test="${not empty product.categoryName}">
+                                ${product.categoryName}
+                            </c:when>
+                            <c:otherwise>
+                                uncategorized
+                            </c:otherwise>
+                        </c:choose>
+                    </p>
+                    <div class="border-t border-gray-200 my-3"></div>
 
                     <div class="mt-4 flex justify-between">
                         <a href="${pageContext.request.contextPath}/admin/edit-product?id=${product.id}"

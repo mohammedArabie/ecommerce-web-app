@@ -53,7 +53,7 @@ public class ApplicationContext {
         diContainer.put(UserRepository.class, userRepository);
 
         UserService userService = new UserServiceImpl(userRepository, transactionManager);
-        ProductService productService = new ProductServiceImpl(productRepository, transactionManager);
+        ProductService productService = new ProductServiceImpl(productRepository,categoryRepository, transactionManager);
         CartService cartService = new CartServiceImpl(cartItemRepository, productRepository,
                 userRepository, transactionManager);
         OrderService orderService = new OrderServiceImpl(orderRepository, cartItemRepository, userRepository, transactionManager);

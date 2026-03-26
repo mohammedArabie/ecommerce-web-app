@@ -37,6 +37,16 @@
                 <textarea name="description" placeholder="Description"
                           class="p-2 border rounded-lg md:col-span-2"></textarea>
 
+                <input type="number" name="stockQuantity" placeholder="Quantity"
+                       class="p-2 border rounded-lg" required>
+
+                <select name="categoryName" class="p-2 border rounded-lg" required>
+                    <option value="">-- Select Category --</option>
+                    <c:forEach var="cat" items="${categories}">
+                        <option value="${cat.name}">${cat.name}</option>
+                    </c:forEach>
+                </select>
+
                 <input type="file" id="imageInput" name="imageFile">
                 <img id="preview" class="w-20 mt-2 hidden">
 

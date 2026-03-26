@@ -2,6 +2,7 @@ package com.store.ecommerce.controller;
 
 import com.store.ecommerce.context.ApplicationContext;
 import com.store.ecommerce.dto.ProductDTO;
+import com.store.ecommerce.service.CategoryService;
 import com.store.ecommerce.service.ProductService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.MultipartConfig;
@@ -21,16 +22,19 @@ import java.nio.file.Paths;
 public class AddProductServlet extends HttpServlet {
 
     private ProductService productService;
+    private CategoryService categoryService;
 
     @Override
     public void init() throws ServletException {
         productService = ApplicationContext.getInstance().getBean(ProductService.class);
+        categoryService = ApplicationContext.getInstance().getBean(CategoryService.class);
     }
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
         req.setAttribute("products", productService.getAllProducts());
+        req.setAttribute("categories", categoryService.getAllCategories());
         req.getRequestDispatcher("/views/admin/add-product.jsp").forward(req, resp);
     }
 
@@ -48,6 +52,8 @@ public class AddProductServlet extends HttpServlet {
             resp.sendRedirect(req.getContextPath() + "/add-product?error=invalid-price");
             return;
         }
+        int stockQuantity = Integer.parseInt(req.getParameter("stockQuantity"));
+        String categoryName = req.getParameter("categoryName");
 
         InputStream imageStream = null;
         String extension = ".jpg";
@@ -58,7 +64,7 @@ public class AddProductServlet extends HttpServlet {
             extension = original.contains(".") ? original.substring(original.lastIndexOf(".")) : ".jpg";
         }
 
-        ProductDTO dto = new ProductDTO(null, name, description, null, price);
+        ProductDTO dto = new ProductDTO(null, name, description, null, price,stockQuantity,categoryName);
         productService.addProduct(dto, imageStream, extension);
 
         resp.sendRedirect(req.getContextPath() + "/admin/product");

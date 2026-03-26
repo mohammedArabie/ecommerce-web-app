@@ -1,10 +1,13 @@
 package com.store.ecommerce.service.impl;
 
 import com.store.ecommerce.dto.ProductDTO;
+import com.store.ecommerce.entity.Category;
 import com.store.ecommerce.entity.Product;
 import com.store.ecommerce.persistence.transaction.TransactionManager;
+import com.store.ecommerce.repository.CategoryRepository;
 import com.store.ecommerce.repository.ProductRepository;
 import com.store.ecommerce.service.ProductService;
+import jakarta.persistence.NoResultException;
 
 import java.io.*;
 import java.util.List;
@@ -15,10 +18,12 @@ import java.util.stream.Collectors;
 
 public class ProductServiceImpl implements ProductService {
     private final ProductRepository productRepository;
+    private final CategoryRepository categoryRepository;
     private final TransactionManager transactionManager;
 
-    public ProductServiceImpl(ProductRepository productRepository, TransactionManager transactionManager) {
+    public ProductServiceImpl(ProductRepository productRepository,CategoryRepository categoryRepository, TransactionManager transactionManager) {
         this.productRepository = productRepository;
+        this.categoryRepository = categoryRepository;
         this.transactionManager = transactionManager;
     }
 
@@ -34,8 +39,6 @@ public class ProductServiceImpl implements ProductService {
     }
 
     @Override
-
-
     public void addProduct(ProductDTO dto, InputStream imageStream, String fileExtension) throws IOException {
         String fileName = null;
         if (imageStream != null) {
@@ -58,6 +61,12 @@ public class ProductServiceImpl implements ProductService {
             product.setDescription(dto.getDescription());
             product.setPrice(dto.getPrice());
             product.setImageUrl(finalFileName);
+            product.setStockQuantity(dto.getStockQuantity());
+            Category category = categoryRepository.findByName(dto.getCategoryName());
+            if (category == null) {
+                category = categoryRepository.findByName("Uncategorized");
+            }
+            product.setCategory(category);
             productRepository.save(product);
         });
     }
@@ -80,11 +89,17 @@ public class ProductServiceImpl implements ProductService {
 
         String finalFileName = fileName;
         transactionManager.execute(() -> {
-            Product product = productRepository.findById(dto.getId());
+            Product product = new Product();
             product.setName(dto.getName());
             product.setDescription(dto.getDescription());
             product.setPrice(dto.getPrice());
             product.setImageUrl(finalFileName);
+            product.setStockQuantity(dto.getStockQuantity());
+            Category category = categoryRepository.findByName(dto.getCategoryName());
+            if (category == null) {
+                category = categoryRepository.findByName("Uncategorized"); // fallback
+            }
+            product.setCategory(category);
             productRepository.update(product);
         });
     }
@@ -150,7 +165,9 @@ public class ProductServiceImpl implements ProductService {
                 product.getName(),
                 product.getDescription(),
                 product.getImageUrl(),
-                product.getPrice()
+                product.getPrice(),
+                product.getStockQuantity(),
+                product.getCategory() != null ? product.getCategory().getName() : "Uncategorized"
         );
     }
 }
