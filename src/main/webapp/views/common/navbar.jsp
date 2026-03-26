@@ -7,7 +7,11 @@
         <div class="flex justify-between items-center h-16">
 
             <div class="flex items-center space-x-3">
-                <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-orange-500 to-orange-800"></div>
+                <div class="w-12 h-12">
+                    <img src="${pageContext.request.contextPath}/images/icon2.png"
+                         alt="SunGlaze Logo"
+                         class="size-full object-contain">
+                </div>
                 <a href="home" class="text-orange text-2xl font-bold tracking-wide">
                     SunGlaze
                 </a>
