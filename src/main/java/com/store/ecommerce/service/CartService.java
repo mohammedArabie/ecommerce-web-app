@@ -17,7 +17,7 @@ public interface CartService {
 
     void clearCart(Integer userId);
 
-    CartSummary getSessionCartSummary(Map<Integer, Integer> sessionCart);
+    CartSummary syncAndGetSessionCartSummary(Map<Integer, Integer> sessionCart);
 
     void replaceUserCartWithSession(Integer userId, Map<Integer, Integer> sessionCart);
 

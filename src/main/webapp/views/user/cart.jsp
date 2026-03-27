@@ -367,6 +367,12 @@
 
         return false;
     }
+
+    <c:if test="${not empty errorMessage}">
+    window.addEventListener('DOMContentLoaded', function () {
+        showToast('${errorMessage}', 'error');
+    });
+    </c:if>
 </script>
 
 </body>
