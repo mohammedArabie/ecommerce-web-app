@@ -49,8 +49,8 @@
     <script>
         function showToast(message, type) {
             const toast = document.getElementById('toast');
-            const icon  = document.getElementById('toast-icon');
-            const text  = document.getElementById('toast-text');
+            const icon = document.getElementById('toast-icon');
+            const text = document.getElementById('toast-text');
 
             toast.className = 'show ' + type;
             text.textContent = message;

@@ -37,7 +37,7 @@ public class CartServlet extends HttpServlet {
         if (userId != null) {
             summary = cartService.getCartSummary(userId);
         } else {
-            summary = cartService.getSessionCartSummary(getSessionCart(request));
+            summary = cartService.syncAndGetSessionCartSummary(getSessionCart(request));
         }
 
         request.setAttribute("cartItems", summary.getItems());
@@ -77,6 +77,10 @@ public class CartServlet extends HttpServlet {
         } catch (IllegalStateException e) {
             response.setStatus(HttpServletResponse.SC_CONFLICT);
             response.getWriter().write(e.getMessage());
+            return;
+        } catch (NumberFormatException e) {
+            response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
+            response.getWriter().write("Invalid product ID");
             return;
         }
 

@@ -9,6 +9,7 @@ import com.store.ecommerce.entity.enums.OrderStatus;
 import com.store.ecommerce.persistence.transaction.TransactionManager;
 import com.store.ecommerce.repository.CartItemRepository;
 import com.store.ecommerce.repository.OrderRepository;
+import com.store.ecommerce.repository.ProductRepository;
 import com.store.ecommerce.repository.UserRepository;
 import com.store.ecommerce.service.OrderService;
 
@@ -22,15 +23,18 @@ public class OrderServiceImpl implements OrderService {
     private final OrderRepository orderRepository;
     private final CartItemRepository cartItemRepository;
     private final UserRepository userRepository;
+    private final ProductRepository productRepository;
     private final TransactionManager transactionManager;
 
     public OrderServiceImpl(OrderRepository orderRepository,
                             CartItemRepository cartItemRepository,
                             UserRepository userRepository,
+                            ProductRepository productRepository,
                             TransactionManager transactionManager) {
         this.orderRepository = orderRepository;
         this.cartItemRepository = cartItemRepository;
         this.userRepository = userRepository;
+        this.productRepository = productRepository;
         this.transactionManager = transactionManager;
     }
 
@@ -42,7 +46,24 @@ public class OrderServiceImpl implements OrderService {
                 throw new IllegalStateException("Cannot place order: cart is empty.");
             }
 
+            for (CartItem cartItem : cartItems) {
+                Product product = cartItem.getProduct();
+                Integer stock = product.getStockQuantity();
+                int requestedQty = cartItem.getQuantity();
+
+                if (stock == null || stock < requestedQty) {
+                    throw new IllegalStateException(
+                            "Insufficient stock for product: " + product.getName() +
+                                    ". Available: " + (stock != null ? stock : 0) +
+                                    ", Requested: " + requestedQty
+                    );
+                }
+            }
+
             User user = userRepository.findById(userId);
+            if (user == null) {
+                throw new IllegalStateException("Cannot place order: user not found for id " + userId);
+            }
 
             BigDecimal total = cartItems.stream()
                     .map(ci -> ci.getProduct().getPrice()
@@ -55,10 +76,15 @@ public class OrderServiceImpl implements OrderService {
             order.setCreatedAt(Instant.now());
 
             for (CartItem cartItem : cartItems) {
+                Product product = cartItem.getProduct();
+
+                product.setStockQuantity(product.getStockQuantity() - cartItem.getQuantity());
+                productRepository.update(product);
+
                 OrderItem item = new OrderItem();
-                item.setProduct(cartItem.getProduct());
+                item.setProduct(product);
                 item.setQuantity(cartItem.getQuantity());
-                item.setPriceAtPurchase(cartItem.getProduct().getPrice());
+                item.setPriceAtPurchase(product.getPrice());
                 order.addOrderItem(item);
             }
 
@@ -69,26 +95,31 @@ public class OrderServiceImpl implements OrderService {
 
     @Override
     public List<OrderDto> getOrderHistory(Integer userId) {
-        List<Order> rawOrders = transactionManager.executeReadOnly(() -> {
-            return orderRepository.findOrdersByUserId(userId);
+        return transactionManager.executeReadOnly(() -> {
+            List<Order> rawOrders = orderRepository.findOrdersByUserId(userId);
+            return rawOrders.stream().map(order -> {
+                UserDto userDto = order.getUser() != null
+                        ? new UserDto(order.getUser().getUserId(), order.getUser().getEmail())
+                        : null;
+
+                return new OrderDto(
+                        order.getId(),
+                        userDto,
+                        order.getTotalAmount(),
+                        order.getStatus(),
+                        order.getCreatedAt(),
+                        order.getOrderItems().stream().map(item -> new OrderItemDto(
+                                item.getId(),
+                                fromOrderItemToProductDto(item),
+                                item.getQuantity(),
+                                item.getPriceAtPurchase()
+                        )).collect(Collectors.toList())
+                );
+            }).collect(Collectors.toList());
         });
-        return rawOrders.stream().map(order -> new OrderDto(
-                order.getId(),
-                null,
-                order.getTotalAmount(),
-                order.getStatus(),
-                order.getCreatedAt(),
-                order.getOrderItems().stream().map(item -> new OrderItemDto(
-                        item.getId(),
-                        fromOrderItemToProductDto(item),
-                        item.getQuantity(),
-                        item.getPriceAtPurchase()
-                )).collect(Collectors.toList())
-        )).collect(Collectors.toList());
     }
 
     public static ProductDTO fromOrderItemToProductDto(OrderItem item) {
-
         Product product = item.getProduct();
         return new ProductDTO(
                 product.getId(),

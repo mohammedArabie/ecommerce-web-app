@@ -39,9 +39,27 @@ public class CartServiceImpl implements CartService {
 
     @Override
     public CartSummary getCartSummary(Integer userId) {
-        return transactionManager.executeReadOnly(() -> {
+        return transactionManager.execute(() -> {
             List<CartItem> items = cartItemRepository.findByUserId(userId);
-            List<CartItemDto> dtos = items.stream().map(this::toDTO).toList();
+
+            List<CartItem> validItems = new ArrayList<>();
+            for (CartItem item : items) {
+                Product product = item.getProduct();
+                Integer stock = product.getStockQuantity();
+                int currentQty = item.getQuantity();
+
+                if (stock == null || stock <= 0) {
+                    cartItemRepository.deleteById(item.getId());
+                } else if (currentQty > stock) {
+                    item.setQuantity(stock);
+                    cartItemRepository.update(item);
+                    validItems.add(item);
+                } else {
+                    validItems.add(item);
+                }
+            }
+
+            List<CartItemDto> dtos = validItems.stream().map(this::toDTO).toList();
 
             int itemCount = dtos.stream().mapToInt(CartItemDto::getQuantity).sum();
             double subtotal = dtos.stream().mapToDouble(d -> d.getPrice().doubleValue() * d.getQuantity()).sum();
@@ -72,6 +90,12 @@ public class CartServiceImpl implements CartService {
                 cartItem.setQuantity(cartItem.getQuantity() + 1);
                 cartItemRepository.update(cartItem);
             } else {
+                Integer stock = product.getStockQuantity();
+                if (stock == null || stock <= 0) {
+                    throw new IllegalStateException(
+                            stock == null ? "Product unavailable" : "Only " + stock + " in stock"
+                    );
+                }
                 User user = userRepository.findById(userId);
                 cartItem = new CartItem();
                 cartItem.setId(id);
@@ -90,8 +114,7 @@ public class CartServiceImpl implements CartService {
             CartItem item = cartItemRepository.findById(id);
             if (item == null) throw new IllegalArgumentException("Cart item not found");
 
-            Integer stock = productRepository.findById(productId).getStockQuantity();
-            System.out.println("DEBUG stock check: qty=" + item.getQuantity() + " stock=" + stock);
+            Integer stock = item.getProduct().getStockQuantity();
             if (stock == null || item.getQuantity() >= stock) {
                 throw new IllegalStateException(
                         stock == null ? "Product stock unavailable" : "Only " + stock + " in stock"
@@ -134,22 +157,40 @@ public class CartServiceImpl implements CartService {
     }
 
     @Override
-    public CartSummary getSessionCartSummary(Map<Integer, Integer> sessionCart) {
-        return transactionManager.executeReadOnly(() -> {
+    public CartSummary syncAndGetSessionCartSummary(Map<Integer, Integer> sessionCart) {
+        return transactionManager.execute(() -> {
             if (sessionCart == null || sessionCart.isEmpty()) {
                 return new CartSummary(List.of(), 0, 0.0, 0.0, 0.0, 0.0);
             }
-            System.out.println("DEBUG: session cart contents = " + sessionCart);
 
             List<CartItemDto> dtos = new ArrayList<>();
+            List<Integer> itemsToRemove = new ArrayList<>();
+
             for (Map.Entry<Integer, Integer> entry : sessionCart.entrySet()) {
                 Product p = productRepository.findById(entry.getKey());
                 if (p != null) {
-                    dtos.add(new CartItemDto(
-                            p.getId(), p.getName(), p.getCategory().getName(),
-                            p.getPrice(), entry.getValue(), p.getImageUrl()
-                    ));
+                    Integer stock = p.getStockQuantity();
+                    int requestedQty = entry.getValue();
+
+                    if (stock == null || stock <= 0) {
+                        itemsToRemove.add(entry.getKey());
+                    } else {
+                        int actualQty = Math.min(requestedQty, stock);
+
+                        if (actualQty != requestedQty) {
+                            sessionCart.put(entry.getKey(), actualQty);
+                        }
+
+                        dtos.add(new CartItemDto(
+                                p.getId(), p.getName(), p.getCategory().getName(),
+                                p.getPrice(), actualQty, p.getImageUrl()
+                        ));
+                    }
                 }
+            }
+
+            for (Integer productId : itemsToRemove) {
+                sessionCart.remove(productId);
             }
 
             int itemCount = dtos.stream().mapToInt(CartItemDto::getQuantity).sum();
@@ -168,16 +209,25 @@ public class CartServiceImpl implements CartService {
             cartItemRepository.clearCartByUserId(userId);
 
             if (sessionCart != null && !sessionCart.isEmpty()) {
+                User user = userRepository.findById(userId);
+
                 for (Map.Entry<Integer, Integer> entry : sessionCart.entrySet()) {
-                    User user = userRepository.findById(userId);
                     Product product = productRepository.findById(entry.getKey());
 
-                    CartItem cartItem = new CartItem();
-                    cartItem.setId(new CartItemId(userId, entry.getKey()));
-                    cartItem.setUser(user);
-                    cartItem.setProduct(product);
-                    cartItem.setQuantity(entry.getValue());
-                    cartItemRepository.save(cartItem);
+                    if (product != null) {
+                        Integer stock = product.getStockQuantity();
+                        int requestedQty = entry.getValue();
+                        int actualQty = (stock != null && requestedQty > stock) ? stock : requestedQty;
+
+                        if (stock == null || actualQty <= 0) continue;
+
+                        CartItem cartItem = new CartItem();
+                        cartItem.setId(new CartItemId(userId, entry.getKey()));
+                        cartItem.setUser(user);
+                        cartItem.setProduct(product);
+                        cartItem.setQuantity(actualQty);
+                        cartItemRepository.save(cartItem);
+                    }
                 }
             }
         });
@@ -197,40 +247,20 @@ public class CartServiceImpl implements CartService {
 
     @Override
     public void addSessionItem(Map<Integer, Integer> sessionCart, Integer productId) {
-        transactionManager.executeReadOnly(() -> {
-            Product product = productRepository.findById(productId);
-            if (product == null) throw new IllegalArgumentException("Product not found");
+        Integer stock = getProductStock(productId);
+        int currentQty = sessionCart.getOrDefault(productId, 0);
 
-            Integer stock = product.getStockQuantity();
-            int currentQty = sessionCart.getOrDefault(productId, 0);
-
-            if (stock == null || currentQty >= stock) {
-                throw new IllegalStateException(
-                        stock == null ? "Product unavailable" : "Only " + stock + " in stock"
-                );
-            }
-            sessionCart.put(productId, currentQty + 1);
-            return null;
-        });
+        if (stock == null || currentQty >= stock) {
+            throw new IllegalStateException(
+                    stock == null ? "Product unavailable" : "Only " + stock + " in stock"
+            );
+        }
+        sessionCart.put(productId, currentQty + 1);
     }
 
     @Override
     public void increaseSessionQuantity(Map<Integer, Integer> sessionCart, Integer productId) {
-        transactionManager.executeReadOnly(() -> {
-            Product product = productRepository.findById(productId);
-            if (product == null) throw new IllegalArgumentException("Product not found");
-
-            Integer stock = product.getStockQuantity();
-            int currentQty = sessionCart.getOrDefault(productId, 0);
-
-            if (stock == null || currentQty >= stock) {
-                throw new IllegalStateException(
-                        stock == null ? "Product unavailable" : "Only " + stock + " in stock"
-                );
-            }
-            sessionCart.put(productId, currentQty + 1);
-            return null;
-        });
+        addSessionItem(sessionCart, productId);
     }
 
     @Override
