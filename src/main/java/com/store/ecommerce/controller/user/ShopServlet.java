@@ -1,4 +1,4 @@
-package com.store.ecommerce.controller;
+package com.store.ecommerce.controller.user;
 
 import com.store.ecommerce.context.ApplicationContext;
 import com.store.ecommerce.dto.CategoryDto;

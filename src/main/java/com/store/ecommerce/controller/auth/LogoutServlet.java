@@ -1,4 +1,4 @@
-package com.store.ecommerce.controller;
+package com.store.ecommerce.controller.auth;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;

@@ -1,4 +1,4 @@
-package com.store.ecommerce.controller;
+package com.store.ecommerce.controller.auth;
 
 import com.google.gson.Gson;
 import com.store.ecommerce.context.ApplicationContext;
