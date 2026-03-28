@@ -357,7 +357,10 @@
             body: data
         }).then(res => {
             if (res.ok) {
-                location.reload();
+                res.json().then(data => {
+                    updateCartBadge(data.count);
+                    location.reload();
+                });
             } else if (res.status === 409) {
                 res.text().then(msg => showToast(msg, 'error'));
             } else {

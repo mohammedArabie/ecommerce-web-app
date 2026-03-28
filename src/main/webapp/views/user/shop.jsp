@@ -420,8 +420,14 @@
             },
             body: 'productId=' + productId
         }).then(res => {
-            if (res.ok) showToast('Added to cart!', 'success');
-            else        showToast('Failed to add to cart.', 'error');
+            if (res.ok) {
+                res.json().then(data => {
+                    showToast('Added to cart!', 'success');
+                    updateCartBadge(data.count);
+                });
+            } else {
+                res.text().then(msg => showToast(msg || 'Failed to add to cart.', 'error'));
+            }
         }).catch(() => showToast('Failed to add to cart.', 'error'));
     }
 

@@ -239,4 +239,20 @@ public class CartServiceImpl implements CartService {
         if (qty <= 0) sessionCart.remove(productId);
         else sessionCart.put(productId, qty);
     }
+
+    private Integer getProductStock(Integer productId) {
+        return transactionManager.executeReadOnly(() -> {
+            Product product = productRepository.findById(productId);
+            if (product == null) throw new IllegalArgumentException("Product not found");
+            return product.getStockQuantity();
+        });
+    }
+
+    @Override
+    public int getCartCount(Integer userId) {
+        return transactionManager.executeReadOnly(() ->
+                cartItemRepository.findByUserId(userId)
+                        .stream().mapToInt(CartItem::getQuantity).sum()
+        );
+    }
 }
