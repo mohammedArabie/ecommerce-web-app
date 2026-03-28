@@ -1,5 +1,6 @@
 package com.store.ecommerce.controller;
 
+import com.google.gson.Gson;
 import com.store.ecommerce.context.ApplicationContext;
 import com.store.ecommerce.dto.CartSummary;
 import com.store.ecommerce.service.CartService;
@@ -18,10 +19,12 @@ import java.util.Map;
 public class CartServlet extends HttpServlet {
 
     private CartService cartService;
+    private Gson gson;
 
     @Override
     public void init() {
         cartService = ApplicationContext.getInstance().getBean(CartService.class);
+        gson = ApplicationContext.getInstance().getBean(Gson.class);
     }
 
     @Override
@@ -43,6 +46,7 @@ public class CartServlet extends HttpServlet {
         request.setAttribute("shipping", summary.getShipping());
         request.setAttribute("tax", summary.getTax());
         request.setAttribute("total", summary.getTotal());
+        request.getSession().setAttribute("cartCount", summary.getItemCount());
         String flashError = (String) request.getSession().getAttribute("flashError");
         if (flashError != null) {
             request.setAttribute("errorMessage", flashError);
@@ -80,9 +84,19 @@ public class CartServlet extends HttpServlet {
             return;
         }
 
+        int newCount;
+        if (userId != null) {
+            newCount = cartService.getCartCount(userId);
+        } else {
+            Map<Integer, Integer> cart = getSessionCart(request);
+            newCount = cart.values().stream().mapToInt(Integer::intValue).sum();
+        }
+        request.getSession().setAttribute("cartCount", newCount);
+
         String requestedWith = request.getHeader("X-Requested-With");
         if ("XMLHttpRequest".equals(requestedWith)) {
-            response.getWriter().write("success");
+            response.setContentType("application/json");
+            response.getWriter().write(gson.toJson(Map.of("count", newCount)));
         } else {
             response.sendRedirect(request.getContextPath() + "/cart");
         }

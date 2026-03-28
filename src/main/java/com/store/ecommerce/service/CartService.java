@@ -26,4 +26,6 @@ public interface CartService {
     void increaseSessionQuantity(Map<Integer, Integer> sessionCart, Integer productId);
 
     void decreaseSessionQuantity(Map<Integer, Integer> sessionCart, Integer productId);
+
+    int getCartCount(Integer userId);
 }

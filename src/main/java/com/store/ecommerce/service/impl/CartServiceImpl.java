@@ -277,4 +277,12 @@ public class CartServiceImpl implements CartService {
             return product.getStockQuantity();
         });
     }
+
+    @Override
+    public int getCartCount(Integer userId) {
+        return transactionManager.executeReadOnly(() ->
+                cartItemRepository.findByUserId(userId)
+                        .stream().mapToInt(CartItem::getQuantity).sum()
+        );
+    }
 }
