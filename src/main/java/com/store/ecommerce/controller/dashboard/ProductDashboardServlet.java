@@ -1,4 +1,4 @@
-package com.store.ecommerce.controller;
+package com.store.ecommerce.controller.dashboard;
 
 import com.store.ecommerce.context.ApplicationContext;
 import com.store.ecommerce.service.ProductService;
@@ -11,8 +11,8 @@ import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
-@WebServlet("/admin/delete-product")
-public class DeleteProductServlet extends HttpServlet{
+@WebServlet("/admin/product")
+public class ProductDashboardServlet extends HttpServlet {
     private ProductService productService;
 
     @Override
@@ -21,9 +21,9 @@ public class DeleteProductServlet extends HttpServlet{
     }
 
     @Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        Integer id = Integer.parseInt(req.getParameter("id"));
-        productService.deleteProduct(id);
-        resp.sendRedirect(req.getContextPath() + "/admin/product");
+    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        req.setAttribute("products", productService.getAllProducts());
+        req.getRequestDispatcher("/views/admin/product.jsp")
+                .forward(req, resp);
     }
 }
