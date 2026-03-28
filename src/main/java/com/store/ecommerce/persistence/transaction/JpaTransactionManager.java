@@ -34,6 +34,25 @@ public class JpaTransactionManager implements TransactionManager {
     }
 
     @Override
+    public <T> T execute(Supplier<T> action) {
+        EntityManager entityManager = entityManagerFactory.createEntityManager();
+        EntityTransaction tx = entityManager.getTransaction();
+        try {
+            ThreadLocalEntityManagerContext.bind(entityManager);
+            tx.begin();
+            T result = action.get();
+            tx.commit();
+            return result;
+        } catch (Exception e) {
+            tx.rollback();
+            throw e;
+        } finally {
+            entityManager.close();
+            ThreadLocalEntityManagerContext.unbind();
+        }
+    }
+
+    @Override
     public <T> T executeReadOnly(Supplier<T> action) {
         EntityManager entityManager = entityManagerFactory.createEntityManager();
         try {

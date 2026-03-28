@@ -62,6 +62,7 @@ public class CheckoutServlet extends HttpServlet {
             orderService.placeOrder(userId);
             response.sendRedirect(request.getContextPath() + "/home?orderSuccess=true");
         } catch (IllegalStateException e) {
+            request.getSession().setAttribute("flashError", e.getMessage());
             response.sendRedirect(request.getContextPath() + "/cart");
         } catch (Exception e) {
             request.setAttribute("errorMessage", "Something went wrong placing your order. Please try again.");
