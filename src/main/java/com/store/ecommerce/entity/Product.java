@@ -48,6 +48,7 @@ public class Product {
     @ColumnDefault("CURRENT_TIMESTAMP")
     @Column(name = "created_at")
     private Instant createdAt;
+    private Boolean benchmark;
 
     public Product() {
     }
@@ -116,4 +117,11 @@ public class Product {
         this.createdAt = createdAt;
     }
 
+    public Boolean getBenchmark() {
+        return benchmark;
+    }
+
+    public void setBenchmark(Boolean benchmark) {
+        this.benchmark = benchmark;
+    }
 }

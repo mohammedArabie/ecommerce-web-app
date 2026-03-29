@@ -10,11 +10,12 @@ public class ProductDTO {
     private BigDecimal price;
     private Integer stockQuantity;
     private String categoryName;
+    private Boolean benchmark;
 
     public ProductDTO() {
     }
 
-    public ProductDTO(Integer id, String name, String description, String imageURL, BigDecimal price, Integer stockQuantity, String categoryName) {
+    public ProductDTO(Integer id, String name, String description, String imageURL, BigDecimal price, Integer stockQuantity, String categoryName, Boolean benchmark) {
         this.id = id;
         this.name = name;
         this.description = description;
@@ -22,6 +23,7 @@ public class ProductDTO {
         this.price = price;
         this.stockQuantity = stockQuantity;
         this.categoryName = categoryName;
+        this.benchmark = benchmark;
     }
 
     public Integer getId() {
@@ -78,5 +80,13 @@ public class ProductDTO {
 
     public void setCategoryName(String categoryName) {
         this.categoryName = categoryName;
+    }
+
+    public Boolean getBenchmark() {
+        return benchmark;
+    }
+
+    public void setBenchmark(Boolean benchmark) {
+        this.benchmark = benchmark;
     }
 }

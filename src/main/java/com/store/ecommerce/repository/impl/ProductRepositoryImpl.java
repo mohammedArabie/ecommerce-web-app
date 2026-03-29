@@ -66,4 +66,11 @@ public class ProductRepositoryImpl extends FullRepositoryImpl<Product, Integer> 
                 .getSingleResult();
         return result != null ? (BigDecimal) result : BigDecimal.valueOf(500);
     }
+
+    @Override
+    public List<Product> findByBenchmarkTrue() {
+        return em().createQuery(
+                        "SELECT p FROM Product p WHERE p.benchmark = true", Product.class)
+                .getResultList();
+    }
 }

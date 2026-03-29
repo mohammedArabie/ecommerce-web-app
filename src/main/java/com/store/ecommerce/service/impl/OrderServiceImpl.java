@@ -128,7 +128,8 @@ public class OrderServiceImpl implements OrderService {
                 product.getImageUrl(),
                 product.getPrice(),
                 product.getStockQuantity(),
-                product.getCategory().getName()
+                product.getCategory().getName(),
+                product.getBenchmark()
         );
     }
 

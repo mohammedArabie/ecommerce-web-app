@@ -27,7 +27,7 @@ public class HomeServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        List<ProductDTO> products = productService.getAllProducts();
+        List<ProductDTO> products = productService.getBenchmarkProducts();
         request.setAttribute("products", products);
         request.getRequestDispatcher("/views/user/home.jsp").forward(request, response);
     }

@@ -158,6 +158,26 @@ public class ProductServiceImpl implements ProductService {
         );
     }
 
+    @Override
+    public List<ProductDTO> getBenchmarkProducts() {
+        return transactionManager.executeReadOnly(() -> {
+            List<Product> products = productRepository.findByBenchmarkTrue();
+
+            return products.stream()
+                    .map(this::mapToCardDto)
+                    .toList();
+        });
+    }
+
+    @Override
+    public void markAsBenchmark(Integer id) {
+        transactionManager.execute(()->{
+            Product product = productRepository.findById(id);
+            product.setBenchmark(!Boolean.TRUE.equals(product.getBenchmark()));
+            productRepository.save(product);
+                });
+    }
+
 
     private ProductDTO mapToCardDto(Product product) {
         return new ProductDTO(
@@ -167,7 +187,8 @@ public class ProductServiceImpl implements ProductService {
                 product.getImageUrl(),
                 product.getPrice(),
                 product.getStockQuantity(),
-                product.getCategory() != null ? product.getCategory().getName() : "Uncategorized"
+                product.getCategory() != null ? product.getCategory().getName() : "Uncategorized",
+                product.getBenchmark()
         );
     }
 }
