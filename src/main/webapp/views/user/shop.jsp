@@ -9,32 +9,61 @@
     <title>SunGlaze - Shop</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/css/output.css">
     <style>
-        input[type=range] {
+        .range-wrap {
+            position: relative;
+            height: 18px;
+            margin-bottom: 4px;
+        }
+        .range-wrap .track-bg,
+        .range-wrap .track-fill {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 4px;
+            border-radius: 9999px;
+            pointer-events: none;
+        }
+        .range-wrap .track-bg   { left: 0; right: 0; background: #e5e7eb; }
+        .range-wrap .track-fill { background: #c2410c; }
+
+        .range-wrap input[type=range] {
             -webkit-appearance: none;
             appearance: none;
             position: absolute;
+            top: 0; left: 0;
             width: 100%;
-            height: 4px;
+            height: 100%;
             background: transparent;
             pointer-events: none;
             outline: none;
+            margin: 0; padding: 0;
         }
-        input[type=range]::-webkit-slider-thumb {
+        .range-wrap input[type=range]::-webkit-slider-runnable-track {
+            height: 18px;
+            background: transparent;
+        }
+        .range-wrap input[type=range]::-webkit-slider-thumb {
             -webkit-appearance: none;
-            width: 18px; height: 18px;
+            width: 18px;
+            height: 18px;
             border-radius: 50%;
             background: #c2410c;
             border: 2px solid #fff;
-            box-shadow: 0 1px 4px rgba(0,0,0,.2);
+            box-shadow: 0 1px 4px rgba(0,0,0,.25);
             cursor: pointer;
             pointer-events: all;
         }
-        input[type=range]::-moz-range-thumb {
-            width: 18px; height: 18px;
+        .range-wrap input[type=range]::-moz-range-track {
+            height: 4px;
+            background: transparent;
+        }
+        .range-wrap input[type=range]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
             border-radius: 50%;
             background: #c2410c;
-            border: none;
-            box-shadow: 0 1px 4px rgba(0,0,0,.2);
+            border: 2px solid #fff;
+            box-shadow: 0 1px 4px rgba(0,0,0,.25);
             cursor: pointer;
             pointer-events: all;
         }
@@ -43,9 +72,7 @@
             transform: translateX(-100%);
             transition: transform .3s ease;
         }
-        #sidebar-drawer.open {
-            transform: translateX(0);
-        }
+        #sidebar-drawer.open { transform: translateX(0); }
 
         #toast {
             position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9999;
@@ -66,12 +93,10 @@
 
 <%@ include file="/views/common/navbar.jsp" %>
 
-
 <div id="toast">
     <span id="toast-icon"></span>
     <span id="toast-text"></span>
 </div>
-
 
 <div id="overlay"
      class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden"
@@ -86,18 +111,15 @@
     </div>
 </section>
 
-
 <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-grow w-full flex gap-6 items-start">
 
     <aside class="hidden lg:block w-60 flex-shrink-0 sticky top-6">
         <div class="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
-
             <form action="${pageContext.request.contextPath}/shop" method="GET"
                   class="flex flex-col gap-6">
+
                 <div>
-                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 block">
-                        Search
-                    </label>
+                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 block">Search</label>
                     <div class="relative">
                         <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                              fill="none" stroke="currentColor" stroke-width="2"
@@ -107,16 +129,12 @@
                         <input type="text" name="search" value="${searchQuery}"
                                placeholder="Search products…"
                                class="w-full pl-9 pr-3 py-2.5 text-sm bg-gray-50 border border-gray-200
-                                      rounded-xl focus:outline-none focus:border-orange-400
-                                      focus:bg-white transition">
+                                      rounded-xl focus:outline-none focus:border-orange-400 focus:bg-white transition">
                     </div>
                 </div>
 
-                <%-- Category --%>
                 <div>
-                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 block">
-                        Category
-                    </label>
+                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 block">Category</label>
                     <div class="flex flex-col gap-2">
                         <label class="flex items-center gap-2.5 cursor-pointer group">
                             <input type="radio" name="categoryId" value=""
@@ -142,16 +160,14 @@
                 </div>
 
                 <div>
-                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 block">
-                        Price Range
-                    </label>
+                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 block">Price Range</label>
                     <div class="flex justify-between text-xs font-medium text-gray-600 mb-3">
                         <span id="minDisplay">$${selectedMin}</span>
                         <span id="maxDisplay">$${selectedMax}</span>
                     </div>
-                    <div class="relative h-5 mb-1">
-                        <div class="absolute inset-y-0 my-auto h-1 w-full rounded-full bg-gray-200"></div>
-                        <div id="range-fill" class="absolute inset-y-0 my-auto h-1 rounded-full bg-orange-600"></div>
+                    <div class="range-wrap">
+                        <div class="track-bg"></div>
+                        <div class="track-fill" id="range-fill"></div>
                         <input type="range" id="minSlider" min="0" max="${maxPossible}" step="1" value="${selectedMin}">
                         <input type="range" id="maxSlider" min="0" max="${maxPossible}" step="1" value="${selectedMax}">
                     </div>
@@ -168,10 +184,10 @@
                    class="w-full text-center text-xs text-gray-400 hover:text-orange-600 transition">
                     Reset all filters
                 </a>
-
             </form>
         </div>
     </aside>
+
 
     <aside id="sidebar-drawer"
            class="fixed top-0 left-0 h-full w-72 bg-white shadow-xl z-40 lg:hidden overflow-y-auto">
@@ -191,11 +207,8 @@
             <form action="${pageContext.request.contextPath}/shop" method="GET"
                   class="flex flex-col gap-6">
 
-
                 <div>
-                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 block">
-                        Search
-                    </label>
+                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 block">Search</label>
                     <div class="relative">
                         <svg class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                              fill="none" stroke="currentColor" stroke-width="2"
@@ -205,16 +218,12 @@
                         <input type="text" name="search" value="${searchQuery}"
                                placeholder="Search products…"
                                class="w-full pl-9 pr-3 py-2.5 text-sm bg-gray-50 border border-gray-200
-                                      rounded-xl focus:outline-none focus:border-orange-400
-                                      focus:bg-white transition">
+                                      rounded-xl focus:outline-none focus:border-orange-400 focus:bg-white transition">
                     </div>
                 </div>
 
-
                 <div>
-                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 block">
-                        Category
-                    </label>
+                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2 block">Category</label>
                     <div class="flex flex-col gap-2">
                         <label class="flex items-center gap-2.5 cursor-pointer group">
                             <input type="radio" name="categoryId" value=""
@@ -239,18 +248,15 @@
                     </div>
                 </div>
 
-
                 <div>
-                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 block">
-                        Price Range
-                    </label>
+                    <label class="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-3 block">Price Range</label>
                     <div class="flex justify-between text-xs font-medium text-gray-600 mb-3">
                         <span id="mobileMinDisplay">$${selectedMin}</span>
                         <span id="mobileMaxDisplay">$${selectedMax}</span>
                     </div>
-                    <div class="relative h-5 mb-1">
-                        <div class="absolute inset-y-0 my-auto h-1 w-full rounded-full bg-gray-200"></div>
-                        <div id="mobile-range-fill" class="absolute inset-y-0 my-auto h-1 rounded-full bg-orange-600"></div>
+                    <div class="range-wrap">
+                        <div class="track-bg"></div>
+                        <div class="track-fill" id="mobile-range-fill"></div>
                         <input type="range" id="mobileMinSlider" min="0" max="${maxPossible}" step="1" value="${selectedMin}">
                         <input type="range" id="mobileMaxSlider" min="0" max="${maxPossible}" step="1" value="${selectedMax}">
                     </div>
@@ -267,14 +273,12 @@
                    class="w-full text-center text-xs text-gray-400 hover:text-orange-600 transition">
                     Reset all filters
                 </a>
-
             </form>
         </div>
     </aside>
 
 
     <div class="flex-1 min-w-0">
-
 
         <div class="flex items-center justify-between mb-5 gap-3 flex-wrap">
             <p class="text-sm text-gray-500">
@@ -295,7 +299,6 @@
             </button>
         </div>
 
-
         <c:if test="${not empty searchQuery or selectedCat != null}">
             <div class="flex flex-wrap gap-2 mb-5">
                 <c:if test="${not empty searchQuery}">
@@ -315,13 +318,11 @@
                     </c:forEach>
                 </c:if>
                 <a href="${pageContext.request.contextPath}/shop"
-                   class="inline-flex items-center gap-1 text-xs text-gray-400
-                          hover:text-red-500 transition">
+                   class="inline-flex items-center gap-1 text-xs text-gray-400 hover:text-red-500 transition">
                     Clear all ×
                 </a>
             </div>
         </c:if>
-
 
         <c:choose>
             <c:when test="${empty products}">
@@ -410,7 +411,6 @@
         window._toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
     }
 
-
     function addToCart(productId) {
         fetch(ctx + '/cart/add', {
             method: 'POST',
@@ -478,12 +478,11 @@
         update('min');
     }
 
-
-    initRange('minSlider', 'maxSlider', 'range-fill',
-              'minDisplay', 'maxDisplay', 'minHidden', 'maxHidden');
+    initRange('minSlider',       'maxSlider',       'range-fill',
+              'minDisplay',      'maxDisplay',      'minHidden',        'maxHidden');
 
     initRange('mobileMinSlider', 'mobileMaxSlider', 'mobile-range-fill',
-              'mobileMinDisplay', 'mobileMaxDisplay', 'mobileMinHidden', 'mobileMaxHidden');
+              'mobileMinDisplay','mobileMaxDisplay','mobileMinHidden',  'mobileMaxHidden');
 </script>
 
 </body>
