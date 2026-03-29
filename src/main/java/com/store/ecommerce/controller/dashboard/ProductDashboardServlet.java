@@ -26,4 +26,14 @@ public class ProductDashboardServlet extends HttpServlet {
         req.getRequestDispatcher("/views/admin/product.jsp")
                 .forward(req, resp);
     }
+
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        String action = req.getParameter("action");
+
+        if ("benchmark".equals(action)) {
+            int id = Integer.parseInt(req.getParameter("id"));
+            productService.markAsBenchmark(id);
+        }
+    }
 }

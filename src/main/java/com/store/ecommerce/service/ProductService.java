@@ -21,4 +21,8 @@ public interface ProductService {
     List<ProductDTO> getFilteredProducts(Integer categoryId, Double minPrice, Double maxPrice, String search);
 
     BigDecimal getMaxPrice();
+
+    List<ProductDTO> getBenchmarkProducts();
+
+    void markAsBenchmark(Integer id);
 }

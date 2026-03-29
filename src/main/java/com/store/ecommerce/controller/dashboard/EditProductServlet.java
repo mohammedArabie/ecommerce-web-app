@@ -75,7 +75,7 @@ public class EditProductServlet extends HttpServlet {
             extension = original.contains(".") ? original.substring(original.lastIndexOf(".")) : ".jpg";
         }
 
-        ProductDTO updatedProduct = new ProductDTO(id, name, description, existingProduct.getImageURL(), price, stockQuantity,categoryName);
+        ProductDTO updatedProduct = new ProductDTO(id, name, description, existingProduct.getImageURL(), price, stockQuantity,categoryName,null);
         productService.updateProduct(updatedProduct, imageStream, extension);
 
         resp.sendRedirect(req.getContextPath() + "/admin/product");

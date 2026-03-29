@@ -64,7 +64,7 @@ public class AddProductServlet extends HttpServlet {
             extension = original.contains(".") ? original.substring(original.lastIndexOf(".")) : ".jpg";
         }
 
-        ProductDTO dto = new ProductDTO(null, name, description, null, price,stockQuantity,categoryName);
+        ProductDTO dto = new ProductDTO(null, name, description, null, price,stockQuantity,categoryName,null);
         productService.addProduct(dto, imageStream, extension);
 
         resp.sendRedirect(req.getContextPath() + "/admin/product");
