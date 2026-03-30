@@ -7,13 +7,12 @@ import com.store.ecommerce.persistence.transaction.TransactionManager;
 import com.store.ecommerce.repository.CategoryRepository;
 import com.store.ecommerce.repository.ProductRepository;
 import com.store.ecommerce.service.ProductService;
-import jakarta.persistence.NoResultException;
 
 import java.io.*;
+import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import java.math.BigDecimal;
-import java.util.List;
 import java.util.stream.Collectors;
 
 public class ProductServiceImpl implements ProductService {
@@ -90,6 +89,7 @@ public class ProductServiceImpl implements ProductService {
         String finalFileName = fileName;
         transactionManager.execute(() -> {
             Product product = new Product();
+            product.setId(dto.getId());
             product.setName(dto.getName());
             product.setDescription(dto.getDescription());
             product.setPrice(dto.getPrice());
@@ -129,8 +129,7 @@ public class ProductServiceImpl implements ProductService {
                                                 Double maxPrice,
                                                 String search) {
         return transactionManager.executeReadOnly(() -> {
-            List<Product> result;
-            result = productRepository.findByAvailable(true);
+            List<Product> result = new ArrayList<>(productRepository.findByAvailable(true));
             if (categoryId != null) {
                 List<Product> byCat = productRepository.findByCategory(categoryId);
                 result.retainAll(byCat);

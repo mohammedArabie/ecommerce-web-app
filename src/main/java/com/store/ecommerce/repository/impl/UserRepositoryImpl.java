@@ -26,7 +26,7 @@ public class UserRepositoryImpl extends FullRepositoryImpl<User, Integer>
 
     @Override
     public List<User> findByRole(UserRole userRole) {
-        return em().createQuery("select u from User u where u.role = :role", User.class)
+        return em().createQuery("select u from User u where u.userRole = :role", User.class)
                 .setParameter("role", userRole)
                 .getResultList();
     }
