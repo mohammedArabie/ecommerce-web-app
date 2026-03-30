@@ -29,7 +29,11 @@ public class DashboardServiceImpl implements DashboardService {
             Long totalOrder = orderRepository.countTotalOrders();
             Long totalVisitor = userRepository.countAllUsers();
 
-            return new PerformanceDto(totalRevenue, totalOrder, totalVisitor);
+            double safeRevenue = (totalRevenue != null) ? totalRevenue : 0.0;
+            long safeOrders = (totalOrder != null) ? totalOrder : 0L;
+            long safeVisitors = (totalVisitor != null) ? totalVisitor : 0L;
+
+            return new PerformanceDto(safeRevenue, safeOrders, safeVisitors);
         });
     }
 

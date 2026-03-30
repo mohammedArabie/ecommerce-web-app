@@ -63,7 +63,7 @@ public class CartServiceImpl implements CartService {
 
             int itemCount = dtos.stream().mapToInt(CartItemDto::getQuantity).sum();
             double subtotal = dtos.stream().mapToDouble(d -> d.getPrice().doubleValue() * d.getQuantity()).sum();
-            double shipping = subtotal >= FREE_SHIPPING_MIN ? 0 : SHIPPING_FEE;
+            double shipping = (itemCount == 0 || subtotal >= FREE_SHIPPING_MIN) ? 0 : SHIPPING_FEE;
             double tax = subtotal * TAX_RATE;
             double total = subtotal + shipping + tax;
 
@@ -195,7 +195,7 @@ public class CartServiceImpl implements CartService {
 
             int itemCount = dtos.stream().mapToInt(CartItemDto::getQuantity).sum();
             double subtotal = dtos.stream().mapToDouble(d -> d.getPrice().doubleValue() * d.getQuantity()).sum();
-            double shipping = subtotal >= FREE_SHIPPING_MIN ? 0 : SHIPPING_FEE;
+            double shipping = (itemCount == 0 || subtotal >= FREE_SHIPPING_MIN) ? 0 : SHIPPING_FEE;
             double tax = subtotal * TAX_RATE;
             double total = subtotal + shipping + tax;
 
