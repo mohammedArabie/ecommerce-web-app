@@ -14,9 +14,7 @@
 <body class="bg-orange-90 font-sans">
 
 <div class="flex min-h-screen">
-
     <%@ include file="sidebar.jsp" %>
-
     <!-- Mobile menu button -->
     <button onclick="toggleSidebar()"
             class="md:hidden fixed top-4 left-4 z-50 bg-orange-800 text-white p-2 rounded-lg shadow-lg">
@@ -34,7 +32,7 @@
             <h1 class="text-3xl font-bold text-orange-800">Orders Dashboard</h1>
 
             <!-- Search -->
-            <form method="get" action="${pageContext.request.contextPath}/orders"
+            <form method="get" action="${pageContext.request.contextPath}/admin/orders"
                   class="flex items-center gap-2 w-full sm:w-auto">
                 <input type="email"
                        name="email"
@@ -142,7 +140,7 @@
 
                                 <!-- Status update form -->
                                 <td class="px-5 py-4">
-                                    <form action="${pageContext.request.contextPath}/orders"
+                                    <form action="${pageContext.request.contextPath}/admin/orders"
                                           method="post"
                                           class="flex items-center gap-2">
                                         <input type="hidden" name="orderId" value="${order.id}">
@@ -175,7 +173,7 @@
                                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                                         <c:forEach var="item" items="${order.orderItems}">
                                             <div class="flex items-center gap-3 bg-white rounded-lg p-3 shadow-sm border border-orange-100">
-                                                <img src="${pageContext.request.contextPath}${item.product.imageURL}"
+                                                <img src="${pageContext.request.contextPath}/images/products/${item.product.imageURL}"
                                                      alt="${item.product.name}"
                                                      class="w-12 h-12 object-cover rounded-md border">
                                                 <div>

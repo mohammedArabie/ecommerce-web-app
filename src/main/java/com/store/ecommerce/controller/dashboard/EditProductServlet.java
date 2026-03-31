@@ -55,11 +55,17 @@ public class EditProductServlet extends HttpServlet {
             resp.sendRedirect(req.getContextPath() + "/admin/edit-product?id=" + id + "&error=invalid-price");
             return;
         }
-        int stockQuantity = Integer.parseInt(req.getParameter("stockQuantity"));
-       String categoryName = req.getParameter("categoryName");
 
         ProductDTO existingProduct = productService.getProductById(id);
 
+        String stockParam = req.getParameter("stock");
+        int stockQuantity;
+        if (stockParam != null && !stockParam.trim().isEmpty()) {
+            stockQuantity = Integer.parseInt(stockParam);
+        } else {
+            stockQuantity = existingProduct.getStockQuantity();
+        }
+        String categoryName = existingProduct.getCategoryName();
         InputStream imageStream = null;
         String extension = ".jpg";
         Part filePart = req.getPart("imageFile");
@@ -75,7 +81,7 @@ public class EditProductServlet extends HttpServlet {
             extension = original.contains(".") ? original.substring(original.lastIndexOf(".")) : ".jpg";
         }
 
-        ProductDTO updatedProduct = new ProductDTO(id, name, description, existingProduct.getImageURL(), price, stockQuantity,categoryName,null);
+        ProductDTO updatedProduct = new ProductDTO(id, name, description, existingProduct.getImageURL(), price, stockQuantity, categoryName, null);
         productService.updateProduct(updatedProduct, imageStream, extension);
 
         resp.sendRedirect(req.getContextPath() + "/admin/product");
