@@ -39,7 +39,7 @@ public class OrderServiceImpl implements OrderService {
     }
 
     @Override
-    public void placeOrder(Integer userId) {
+    public synchronized void placeOrder(Integer userId) {
         transactionManager.execute(() -> {
             List<CartItem> cartItems = cartItemRepository.findByUserId(userId);
             if (cartItems == null || cartItems.isEmpty()) {
@@ -159,6 +159,13 @@ public class OrderServiceImpl implements OrderService {
             Order order = orderRepository.findById(orderId);
             if (order == null) throw new IllegalArgumentException("Order not found: " + orderId);
             order.setStatus(status);
+            if (status == OrderStatus.CANCELLED) {
+                order.getOrderItems().stream().forEach(i -> {
+                    Product byId = productRepository.findById(i.getProduct().getId());
+                    if (byId== null) return;
+                    byId.setStockQuantity(byId.getStockQuantity() + i.getQuantity());
+                });
+            }
             orderRepository.update(order);
         });
     }
