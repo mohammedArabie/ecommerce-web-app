@@ -1,6 +1,7 @@
 package com.store.ecommerce.service;
 
 import com.store.ecommerce.dto.UserDto;
+import com.store.ecommerce.entity.enums.UserRole;
 
 import java.util.List;
 
@@ -19,4 +20,6 @@ public interface UserService {
                           String phone, String address);
 
     boolean changePassword(Integer userId, String oldPassword, String newPassword);
+
+    void updateUserRole(int userId, UserRole newRole);
 }

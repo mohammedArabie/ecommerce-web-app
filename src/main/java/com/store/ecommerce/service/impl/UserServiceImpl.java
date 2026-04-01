@@ -74,6 +74,18 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
+    public void updateUserRole(int userId, UserRole newRole) {
+        transactionManager.execute(() -> {
+            User user = userRepository.findById(userId);
+            if (user == null) {
+                throw new RuntimeException("User not found with ID: " + userId);
+            }
+            user.setRole(newRole);
+            userRepository.update(user);
+        });
+    }
+
+    @Override
     public UserDto getUserById(Integer id) {
         return transactionManager.executeReadOnly(() -> {
             User user = userRepository.findById(id);

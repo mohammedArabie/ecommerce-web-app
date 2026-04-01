@@ -34,7 +34,10 @@
                class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Orders</a>
             <a href="${pageContext.request.contextPath}/admin/categories"
                class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Categories</a>
-            <a href="${pageContext.request.contextPath}/logout" class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Logout</a>
+            <a href="${pageContext.request.contextPath}/logout"
+               class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Logout</a>
+            <a href="${pageContext.request.contextPath}/admin/manage-roles"
+               class="block px-4 py-2 hover:bg-orange-400 rounded-lg">Manage Roles</a>
         </nav>
     </aside>
 
